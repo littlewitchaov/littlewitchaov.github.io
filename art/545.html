@@ -36,5 +36,31 @@
 
 </div>
   </section>
-  <footer>LITTLE WITCH AOV <span>·</span> ART LIBRARY</footer>
-</main><script src="../assets/js/main.js"></script></body></html>
+    <footer>LITTLE WITCH AOV <span>·</span> ART LIBRARY</footer>
+</main>
+
+<!-- JAVASCRIPT CHUYỂN ẢNH TRANG PHỤC -->
+<script>
+const mainImage = document.getElementById("mainArtImage");
+const cards = document.querySelectorAll(".skin-card");
+
+cards.forEach(card => {
+    card.addEventListener("click", () => {
+
+        const id = card.dataset.artId;
+
+        mainImage.src =
+            `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`;
+
+        cards.forEach(item => item.classList.remove("active"));
+
+        card.classList.add("active");
+    });
+});
+</script>
+
+<!-- JAVASCRIPT MENU -->
+<script src="../assets/js/main.js"></script>
+
+</body>
+</html>
