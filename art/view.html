@@ -2,86 +2,183 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Little Witch AOV - Art Viewer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>Little Witch - Art Viewer</title>
 
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            background: #080914;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 10px;
-        }
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #080914;
+}
 
-        #artImage {
-            display: block;
-            max-width: 100%;
-            max-height: 96vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
 
-        #error {
-            color: #d8c18c;
-            text-align: center;
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-    </style>
+#artImage {
+    display: none;
+    max-width: 100%;
+    max-height: 96vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+#status {
+    color: #d8c18c;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+#source {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    color: #888;
+    font: 11px Arial, sans-serif;
+}
+</style>
 </head>
 
 <body>
 
-    <img id="artImage" alt="Hero Art" style="display:none;">
+<img id="artImage" alt="Hero Art">
 
-    <div id="error" style="display:none;">
-        Không tìm thấy ID ảnh hoặc ảnh không tồn tại.
-    </div>
+<div id="status">Đang tìm kiếm hình ảnh...</div>
 
-    <script>
-        // Lấy ID từ URL
-        const params = new URLSearchParams(window.location.search);
-        const id = params.get("id");
+<div id="source"></div>
 
-        const image = document.getElementById("artImage");
-        const error = document.getElementById("error");
+<script>
 
-        // Kiểm tra ID
-        if (id && /^\d+$/.test(id)) {
+// ===================================
+// 1. LẤY ID TỪ URL
+// ===================================
 
-            // Tự động tạo URL ảnh gốc
-            const imageURL =
-                `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`;
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
 
-            image.src = imageURL;
+const image = document.getElementById("artImage");
+const status = document.getElementById("status");
+const source = document.getElementById("source");
 
-            image.onload = () => {
-                image.style.display = "block";
-            };
 
-            image.onerror = () => {
-                error.style.display = "block";
-            };
+// ===================================
+// 2. DANH SÁCH MÁY CHỦ
+// ===================================
 
-        } else {
-            error.style.display = "block";
+const servers = [
+
+    {
+        name: "Taiwan",
+        url: id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`
+    },
+
+    {
+        name: "Thailand",
+        url: id => `https://dl.ops.kgth.garenanow.com/TH/HeroTrainingLoading36/${id}.jpg`
+    },
+
+    {
+        name: "Vietnam",
+        url: id => `https://dl.ops.kgvn.garenanow.com/hok/VN/SkinShowPic_B36/${id}.jpg`
+    },
+
+    {
+        name: "Indonesia",
+        url: id => `https://dl.ops.kgid.garenanow.com/ID/HeroTrainingLoadingNew/${id}.jpg`
+    },
+
+    {
+        name: "Global EU",
+        url: id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/HeroTrainingLoading/${id}.jpg`
+    },
+
+    {
+        name: "Japan",
+        url: id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroTrainingLoading/${id}.jpg`
+    },
+
+    {
+        name: "India",
+        url: id => `https://image.game.actozsg.com/INDIA/HI/HeroTrainingLoading/${id}.jpg`
+    }
+
+];
+
+
+// ===================================
+// 3. KIỂM TRA ID
+// ===================================
+
+if (!id || !/^\d+$/.test(id)) {
+
+    status.textContent = "ID không hợp lệ.";
+
+} else {
+
+    let currentServer = 0;
+
+    // ===================================
+    // 4. TỰ ĐỘNG THỬ TỪNG MÁY CHỦ
+    // ===================================
+
+    function loadNextServer() {
+
+        if (currentServer >= servers.length) {
+
+            image.style.display = "none";
+            status.textContent = "Không tìm thấy ảnh trên tất cả máy chủ.";
+            source.textContent = "";
+
+            return;
         }
-    </script>
+
+        const server = servers[currentServer];
+
+        status.textContent =
+            `Đang kiểm tra máy chủ ${server.name}...`;
+
+        image.onload = function() {
+
+            image.style.display = "block";
+            status.style.display = "none";
+
+            source.textContent =
+                "Source: " + server.name;
+
+        };
+
+        image.onerror = function() {
+
+            currentServer++;
+
+            loadNextServer();
+
+        };
+
+        image.src = server.url(id);
+
+    }
+
+    loadNextServer();
+
+}
+
+</script>
 
 </body>
 </html>
