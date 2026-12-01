@@ -24,3 +24,40 @@ html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial
         aspect-ratio: 1 / 1;
     }
 }
+/* =================================
+   FULL ART DISPLAY - MOBILE
+================================= */
+
+.main-art-image {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    background: #090912;
+}
+
+.main-art-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .main-art-image {
+        width: 100%;
+        height: auto;
+        max-height: none;
+    }
+
+    .main-art-image img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+    }
+
+}
