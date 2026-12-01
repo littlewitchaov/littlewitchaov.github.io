@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090912"><title>Yue · Art Library</title><link rel="stylesheet" href="../assets/css/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>LITTLE WITCH <small>AOV ARCHIVE</small></span></a><button class="menu-button" aria-label="Mở menu" aria-expanded="false">☰</button></header>
+<nav class="drawer" aria-hidden="true"><button class="drawer-close" aria-label="Đóng menu">×</button><div class="drawer-brand">LITTLE WITCH <small>AOV ARCHIVE</small></div><a class="nav-link" href="../index.html">⌂ <span>Trang chủ</span></a><a class="nav-link active" href="../art.html">▧ <span>Art</span></a></nav><div class="scrim"></div>
+<main class="detail-wrap">
+  <a class="back-link" href="../art.html">← <span>Quay lại Art</span></a>
+  <header class="character-heading"><span class="ornament">✧</span><h1>Toro</h1><p>HERO · ID 105</p></header>
+  <div class="main-art-image">
+    <img id="mainArtImage"
+         src="https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/10500.jpg"
+         alt="Toro Splash Art">
+</div>
+  <section class="skins-section"><div class="section-heading"><span></span><h2>Trang phục</h2></div>
+    <div class="skin-strip">
+
+    <button class="skin-card active" data-art-id="10500">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301050head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10501">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301051head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10502">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301052head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10503">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301053head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10504">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301054head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10505">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301055head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10506">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301056head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10507">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301057head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10508">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301058head.jpg">
+    </button>
+
+    <button class="skin-card" data-art-id="10509">
+        <img class="skin-thumb"
+             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/301059head.jpg">
+    </button>
+
+</div>
+
+</div>
+  </section>
+    <footer>LITTLE WITCH AOV <span>·</span> ART LIBRARY</footer>
+</main>
+
+<!-- JAVASCRIPT CHUYỂN ẢNH TRANG PHỤC -->
+<script>
+const mainImage = document.getElementById("mainArtImage");
+const cards = document.querySelectorAll(".skin-card");
+
+cards.forEach(card => {
+    card.addEventListener("click", () => {
+
+        const id = card.dataset.artId;
+
+        mainImage.src =
+            `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`;
+
+        cards.forEach(item => item.classList.remove("active"));
+
+        card.classList.add("active");
+    });
+});
+</script>
+
+<!-- JAVASCRIPT MENU -->
+<script src="../assets/js/main.js"></script>
+
+</body>
+</html>
