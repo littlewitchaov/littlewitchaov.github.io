@@ -1,57 +1,87 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Splash Art</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Witch AOV - Art Viewer</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-html, body {
-    margin: 0;
-    width: 100%;
-    min-height: 100%;
-    background: #000;
-}
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background: #080914;
+        }
 
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
 
-img {
-    display: block;
-    width: 100%;
-    height: 100vh;
-    object-fit: contain;
-}
-</style>
+        #artImage {
+            display: block;
+            max-width: 100%;
+            max-height: 96vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        #error {
+            color: #d8c18c;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
-<img id="artImage" alt="Splash Art">
+    <img id="artImage" alt="Hero Art" style="display:none;">
 
-<script>
-const images = {
-    "54500": "https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/54500.jpg",
-    "54501": "https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/54501.jpg"
-};
+    <div id="error" style="display:none;">
+        Không tìm thấy ID ảnh hoặc ảnh không tồn tại.
+    </div>
 
-const id = new URLSearchParams(location.search).get("id");
-const image = images[id];
+    <script>
+        // Lấy ID từ URL
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
 
-if (image) {
-    document.getElementById("artImage").src = image;
-} else {
-    document.body.textContent = "Không tìm thấy hình ảnh.";
-}
-</script>
+        const image = document.getElementById("artImage");
+        const error = document.getElementById("error");
+
+        // Kiểm tra ID
+        if (id && /^\d+$/.test(id)) {
+
+            // Tự động tạo URL ảnh gốc
+            const imageURL =
+                `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`;
+
+            image.src = imageURL;
+
+            image.onload = () => {
+                image.style.display = "block";
+            };
+
+            image.onerror = () => {
+                error.style.display = "block";
+            };
+
+        } else {
+            error.style.display = "block";
+        }
+    </script>
 
 </body>
 </html>
