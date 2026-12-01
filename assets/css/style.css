@@ -869,3 +869,42 @@ footer span {
         gap: 10px;
     }
 }
+
+/* =====================================
+   FIX: REMOVE EMPTY SPACE BELOW MAIN ART
+===================================== */
+
+.main-art-image {
+    display: contents !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: none !important;
+    overflow: visible !important;
+}
+
+.main-art-image img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    vertical-align: top;
+}
+
+/* Xóa khoảng cách thừa trước phần trang phục */
+
+.skins-section {
+    margin-top: 0 !important;
+    padding-top: 20px !important;
+}
