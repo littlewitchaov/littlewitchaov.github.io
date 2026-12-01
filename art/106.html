@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#090912">
+    <title>Yue · Art Library</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="../index.html">
+        <span class="brand-mark">✦</span>
+        <span>LITTLE WITCH <small>AOV ARCHIVE</small></span>
+    </a>
+    <button class="menu-button"
+            aria-label="Mở menu"
+            aria-expanded="false">☰</button>
+</header>
+<nav class="drawer" aria-hidden="true">
+    <button class="drawer-close" aria-label="Đóng menu">×</button>
+    <div class="drawer-brand">
+        LITTLE WITCH <small>AOV ARCHIVE</small>
+    </div>
+    <a class="nav-link" href="../index.html">
+        ⌂ <span>Trang chủ</span>
+    </a>
+    <a class="nav-link active" href="../art.html">
+        ▧ <span>Art</span>
+    </a>
+</nav>
+<div class="scrim"></div>
+<main class="detail-wrap">
+    <a class="back-link" href="../art.html">
+        ← <span>Quay lại Art</span>
+    </a>
+    <header class="character-heading">
+        <span class="ornament">✧</span>
+        <h1>Krixi</h1>
+        <p>HERO · ID 106</p>
+    </header>
+    <div class="main-art-image">
+        <img
+            id="mainArtImage"
+            src="https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/10600.jpg"
+            alt="Toro Splash Art">
+    </div>
+    <section class="skins-section">
+        <div class="section-heading">
+            <span></span>
+            <h2>Trang phục</h2>
+        </div>
+        <!-- TỰ ĐỘNG TẠO SKIN -->
+        <div class="skin-strip" id="skinStrip"></div>
+    </section>
+    <footer>
+        LITTLE WITCH AOV <span>·</span> ART LIBRARY
+    </footer>
+</main>
+<!-- JAVASCRIPT TỰ ĐỘNG TẠO ID VÀ CHUYỂN ẢNH -->
+<script>
+const mainImage = document.getElementById("mainArtImage");
+const skinStrip = document.getElementById("skinStrip");
+// ==============================
+// CẤU HÌNH ID
+// ==============================
+const startId = 10600;
+const startThumbId = 301060;
+const totalSkins = 15;
+// ==============================
+// TỰ ĐỘNG TẠO DANH SÁCH SKIN
+// ==============================
+for (let i = 0; i < totalSkins; i++) {
+    const id = startId + i;
+    const thumbId = startThumbId + i;
+    const card = document.createElement("button");
+    card.className = "skin-card";
+    // Skin đầu tiên được chọn mặc định
+    if (i === 0) {
+        card.classList.add("active");
+    }
+    card.dataset.artId = id;
+    card.innerHTML = `
+        <img
+            class="skin-thumb"
+            src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg"
+            alt="Skin ${id}">
+    `;
+    // Sự kiện chuyển ảnh khi nhấn skin
+    card.addEventListener("click", () => {
+        mainImage.src =
+            `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`;
+        // Xóa trạng thái active cũ
+        document.querySelectorAll(".skin-card").forEach(item => {
+            item.classList.remove("active");
+        });
+        // Chọn skin hiện tại
+        card.classList.add("active");
+    });
+    // Thêm card vào giao diện
+    skinStrip.appendChild(card);
+}
+</script>
+<!-- JAVASCRIPT MENU -->
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
