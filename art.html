@@ -1,63 +1,758 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090912"><title>Art Library · Little Witch AOV</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+
+<title>Art Library | Little Witch AOV</title>
+
+<style>
+:root {
+    --bg: #090914;
+    --panel: #151522;
+    --panel-hover: #222033;
+    --gold: #dfc58f;
+    --text: #e9e5f0;
+    --muted: #a5a0b5;
+    --border: rgba(210, 195, 160, 0.20);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.header {
+    height: 68px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9, 9, 20, 0.97);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 980px;
+    height: 100%;
+    margin: auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-star {
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.logo-name {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo-sub {
+    display: block;
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+/* MENU */
+
+.menu-button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 12px;
+    color: var(--gold);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.menu-button:hover {
+    background: var(--panel-hover);
+}
+
+.menu-panel {
+    display: none;
+    position: absolute;
+    right: max(calc((100% - 980px) / 2), 16px);
+    top: 76px;
+    width: 190px;
+    background: #171624;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 12px 35px #0009;
+}
+
+.menu-panel.active {
+    display: block;
+}
+
+.menu-panel a {
+    display: block;
+    padding: 13px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.menu-panel a:hover {
+    background: var(--panel-hover);
+    color: var(--gold);
+}
+
+/* MAIN */
+
+.container {
+    width: 100%;
+    max-width: 980px;
+    margin: auto;
+    padding: 28px 16px 50px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 14px;
+    color: white;
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 50px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 16px;
+    margin-bottom: 16px;
+}
+
+.search-icon {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #89859c;
+}
+
+/* ROLE FILTER */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+.filter-btn {
+    padding: 10px 15px;
+    border-radius: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.filter-btn.active {
+    background: #302b3b;
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+/* HERO LIST HEADER */
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.hero-count {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.list-label {
+    color: #77728a;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* HERO GRID */
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px 16px;
+}
+
+.hero-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text);
+    min-width: 0;
+}
+
+.hero-icon {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(215, 190, 140, 0.3);
+    background: linear-gradient(145deg, #344d69, #27213b, #483044);
+    transition: 0.25s;
+}
+
+.hero-card:hover .hero-icon {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 5px 20px rgba(220, 190, 130, 0.15);
+}
+
+.hero-name {
+    margin-top: 9px;
+    font-size: 13px;
+    color: #b9b3c8;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.hero-card:hover .hero-name {
+    color: var(--gold);
+}
+
+/* EMPTY RESULT */
+
+.empty-result {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 50px 10px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 20px 10px 0;
+    color: #77728a;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .container {
+        padding-top: 24px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .hero-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 23px 14px;
+    }
+
+    .hero-icon {
+        border-radius: 10px;
+    }
+
+    .hero-name {
+        font-size: 12px;
+    }
+
+    .filters {
+        gap: 7px;
+    }
+
+    .filter-btn {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .list-label {
+        display: none;
+    }
+}
+
+@media (min-width: 450px) and (max-width: 700px) {
+    .hero-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 350px) {
+    .hero-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+</style>
 </head>
+
 <body>
-<header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>LITTLE WITCH <small>AOV ARCHIVE</small></span></a>
-  <button class="menu-button" aria-label="Mở menu" aria-expanded="false">☰</button>
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="header-inner">
+
+        <a href="index.html" class="logo">
+            <span class="logo-star">✦</span>
+
+            <div>
+                <div class="logo-name">LITTLE WITCH</div>
+                <span class="logo-sub">AOV ARCHIVE</span>
+            </div>
+        </a>
+
+        <button class="menu-button"
+                id="menuButton"
+                aria-label="Mở menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+    </div>
+
+    <nav class="menu-panel" id="menuPanel">
+        <a href="index.html">⌂ Trang chủ</a>
+        <a href="art.html">▧ Art Library</a>
+    </nav>
 </header>
-<nav class="drawer" aria-hidden="true">
-  <button class="drawer-close" aria-label="Đóng menu">×</button>
-  <div class="drawer-brand">LITTLE WITCH <small>AOV ARCHIVE</small></div>
-  <a class="nav-link" href="index.html">⌂ <span>Trang chủ</span></a>
-  <a class="nav-link active" href="art.html">▧ <span>Art</span></a>
-</nav>
-<div class="scrim"></div>
-<main class="page-wrap">
-  <div class="page-title"><p class="eyebrow">LITTLE WITCH COLLECTION</p><h1>Art <span>Library</span></h1><p>Chọn tướng để khám phá bộ sưu tập hình ảnh.</p></div>
-  <div class="search-row"><span>⌕</span><input id="heroSearch" type="search" placeholder="Tìm kiếm tướng..." autocomplete="off"></div>
-  <div class="role-strip" id="roleFilters">
-    <button class="role-chip selected" data-role="all">Tất cả</button>
-    <button class="role-chip" data-role="warrior">⚔ Đấu sĩ</button>
-    <button class="role-chip" data-role="tank">⬟ Đỡ đòn</button>
-    <button class="role-chip" data-role="mage">♜ Pháp sư</button>
-    <button class="role-chip" data-role="assassin">⚒ Sát thủ</button>
-    <button class="role-chip" data-role="support">✧ Trợ thủ</button>
-    <button class="role-chip" data-role="marksman">➶ Xạ thủ</button>
-  </div>
-  <div class="results-line"><span id="resultCount">24 tướng</span><span>CHỌN MỘT TƯỚNG</span></div>
-  <section class="hero-grid" id="heroGrid">
-    <a class="hero-card" href="art/545.html" data-name="Yue" data-role="mage"><span class="hero-avatar avatar-yue">Y</span><span>Yue</span></a>
-    <a class="hero-card" href="art/105.html" data-name="Toro" data-role="tank"><span class="hero-avatar">TO</span><span>Toro</span></a>
-    <a class="hero-card" href="art/106.html" data-name="Krixi" data-role="mage"><span class="hero-avatar">KR</span><span>Krixi</span></a>
-    <a class="hero-card" href="art/107.html" data-name="Zephys" data-role="assassin"><span class="hero-avatar">ZE</span><span>Zephys</span></a>
-    <a class="hero-card" href="art/108.html" data-name="Gildur" data-role="tank"><span class="hero-avatar">GI</span><span>Gildur</span></a>
-    <a class="hero-card" href="art/109.html" data-name="Veera" data-role="mage"><span class="hero-avatar">VE</span><span>Veera</span></a>
-    <a class="hero-card" href="art/110.html" data-name="Kahlii" data-role="mage"><span class="hero-avatar">KA</span><span>Kahlii</span></a>
-    <a class="hero-card" href="art/111.html" data-name="Violet" data-role="marksman"><span class="hero-avatar">VI</span><span>Violet</span></a>
-    <a class="hero-card" href="art/112.html" data-name="Yorn" data-role="marksman"><span class="hero-avatar">YO</span><span>Yorn</span></a>
-    <a class="hero-card" href="art/113.html" data-name="Chaugnar" data-role="support"><span class="hero-avatar">CH</span><span>Chaugnar</span></a>
-    <a class="hero-card" href="art/114.html" data-name="Omega" data-role="tank"><span class="hero-avatar">OM</span><span>Omega</span></a>
-    <a class="hero-card" href="art/115.html" data-name="Jinna" data-role="mage"><span class="hero-avatar">JI</span><span>Jinna</span></a>
-    <a class="hero-card" href="art/116.html" data-name="Butterfly" data-role="assassin"><span class="hero-avatar">BU</span><span>Butterfly</span></a>
-    <a class="hero-card" href="art/117.html" data-name="Ormarr" data-role="warrior"><span class="hero-avatar">OR</span><span>Ormarr</span></a>
-    <a class="hero-card" href="art/118.html" data-name="Alice" data-role="support"><span class="hero-avatar">AL</span><span>Alice</span></a>
-    <a class="hero-card" href="art/119.html" data-name="Mganga" data-role="mage"><span class="hero-avatar">MG</span><span>Mganga</span></a>
-    <a class="hero-card" href="art/120.html" data-name="Mina" data-role="tank"><span class="hero-avatar">MI</span><span>Mina</span></a>
-    <a class="hero-card" href="art/121.html" data-name="Marja" data-role="mage"><span class="hero-avatar">MA</span><span>Marja</span></a>
-    <a class="hero-card" href="art/123.html" data-name="Maloch" data-role="warrior"><span class="hero-avatar">ML</span><span>Maloch</span></a>
-    <a class="hero-card" href="art/124.html" data-name="Ignis" data-role="mage"><span class="hero-avatar">IG</span><span>Ignis</span></a>
-    <a class="hero-card" href="art/126.html" data-name="Arduin" data-role="warrior"><span class="hero-avatar">AR</span><span>Arduin</span></a>
-    <a class="hero-card" href="art/127.html" data-name="Azzen'Ka" data-role="mage"><span class="hero-avatar">AZ</span><span>Azzen'Ka</span></a>
-    <a class="hero-card" href="art/128.html" data-name="Lu Bu" data-role="warrior"><span class="hero-avatar">LB</span><span>Lu Bu</span></a>
-    <a class="hero-card" href="art/129.html" data-name="Zanis" data-role="warrior"><span class="hero-avatar">ZA</span><span>Zanis</span></a>
-  </section>
-  <p class="empty-state" id="emptyState" hidden>Không tìm thấy tướng phù hợp.</p>
-  <footer>LITTLE WITCH AOV <span>·</span> ART LIBRARY</footer>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="eyebrow">LITTLE WITCH COLLECTION</div>
+
+    <h1>Art <span>Library</span></h1>
+
+    <p class="description">
+        Chọn tướng để khám phá bộ sưu tập hình ảnh.
+    </p>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+        <span class="search-icon">⌕</span>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm kiếm tướng..."
+            autocomplete="off"
+        >
+    </div>
+
+
+    <!-- ROLE FILTER -->
+
+    <div class="filters" id="filters">
+
+        <button class="filter-btn active" data-role="all">
+            Tất cả
+        </button>
+
+        <button class="filter-btn" data-role="fighter">
+            ⚔ Đấu sĩ
+        </button>
+
+        <button class="filter-btn" data-role="tank">
+            ◆ Đỡ đòn
+        </button>
+
+        <button class="filter-btn" data-role="mage">
+            ♟ Pháp sư
+        </button>
+
+        <button class="filter-btn" data-role="assassin">
+            ⚔ Sát thủ
+        </button>
+
+        <button class="filter-btn" data-role="support">
+            ✧ Trợ thủ
+        </button>
+
+        <button class="filter-btn" data-role="marksman">
+            ➶ Xạ thủ
+        </button>
+
+    </div>
+
+
+    <!-- HERO LIST -->
+
+    <div class="list-header">
+
+        <span class="hero-count" id="heroCount">
+            24 tướng
+        </span>
+
+        <span class="list-label">
+            CHỌN MỘT TƯỚNG
+        </span>
+
+    </div>
+
+    <div class="hero-grid" id="heroGrid"></div>
+
+    <div class="empty-result" id="emptyResult">
+        Không tìm thấy tướng phù hợp.
+    </div>
+
+
+    <footer class="footer">
+        LITTLE WITCH AOV &nbsp; • &nbsp; ART LIBRARY
+    </footer>
+
 </main>
-<script src="assets/js/main.js"></script><script src="assets/js/art.js"></script>
-</body></html>
+
+
+<script>
+
+// ==========================================
+// 1. DANH SÁCH TƯỚNG
+// ==========================================
+
+const heroes = [
+
+    { id: "545", name: "Yue", role: "mage" },
+
+    { id: "105", name: "Toro", role: "tank" },
+
+    { id: "106", name: "Krixi", role: "mage" },
+
+    { id: "107", name: "Zephys", role: "fighter" },
+
+    { id: "108", name: "Gildur", role: "tank" },
+
+    { id: "109", name: "Veera", role: "mage" },
+
+    { id: "110", name: "Kahlii", role: "mage" },
+
+    { id: "111", name: "Violet", role: "marksman" },
+
+    { id: "112", name: "Yorn", role: "marksman" },
+
+    { id: "113", name: "Chaugnar", role: "support" },
+
+    { id: "114", name: "Omega", role: "tank" },
+
+    { id: "115", name: "Jinna", role: "mage" },
+
+    { id: "116", name: "Butterfly", role: "assassin" },
+
+    { id: "117", name: "Ormarr", role: "tank" },
+
+    { id: "118", name: "Alice", role: "support" },
+
+    { id: "119", name: "Mganga", role: "mage" },
+
+    { id: "120", name: "Mina", role: "tank" },
+
+    { id: "122", name: "Marja", role: "mage" },
+
+    { id: "123", name: "Maloch", role: "fighter" },
+
+    { id: "124", name: "Ignis", role: "mage" },
+
+    { id: "126", name: "Arduin", role: "fighter" },
+
+    { id: "127", name: "Azzen'Ka", role: "mage" },
+
+    { id: "128", name: "Lu Bu", role: "fighter" },
+
+    { id: "129", name: "Zanis", role: "fighter" }
+
+];
+
+
+// ==========================================
+// 2. TẠO LINK ICON GAR​ENA
+// ==========================================
+
+function getHeroIcon(heroId) {
+
+    return `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/30${heroId}0head.jpg`;
+
+}
+
+
+// ==========================================
+// 3. TẠO THẺ TƯỚNG
+// ==========================================
+
+function createHeroCard(hero) {
+
+    const card = document.createElement("a");
+
+    card.className = "hero-card";
+
+    card.href = `art/${hero.id}.html`;
+
+    card.innerHTML = `
+
+        <img
+            class="hero-icon"
+            src="${getHeroIcon(hero.id)}"
+            alt="${hero.name}"
+            loading="lazy"
+        >
+
+        <span class="hero-name">
+            ${hero.name}
+        </span>
+
+    `;
+
+    // Nếu icon không tồn tại thì hiển thị chữ viết tắt
+    const icon = card.querySelector(".hero-icon");
+
+    icon.onerror = function() {
+
+        this.onerror = null;
+
+        this.style.display = "none";
+
+        const fallback = document.createElement("div");
+
+        fallback.style.cssText = `
+            width:100%;
+            aspect-ratio:1/1;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border:1px solid rgba(215,190,140,0.3);
+            border-radius:12px;
+            background:linear-gradient(145deg,#344d69,#27213b,#483044);
+            color:#dfc58f;
+            font-family:Georgia,serif;
+            font-size:28px;
+        `;
+
+        fallback.textContent = hero.name
+            .split(" ")
+            .map(word => word[0])
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        card.insertBefore(fallback, card.querySelector(".hero-name"));
+
+    };
+
+    return card;
+
+}
+
+
+// ==========================================
+// 4. HIỂN THỊ DANH SÁCH TƯỚNG
+// ==========================================
+
+const heroGrid = document.getElementById("heroGrid");
+
+const heroCount = document.getElementById("heroCount");
+
+const emptyResult = document.getElementById("emptyResult");
+
+let currentRole = "all";
+
+
+function renderHeroes() {
+
+    const keyword = document
+        .getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const filteredHeroes = heroes.filter(hero => {
+
+        const matchesRole =
+            currentRole === "all" ||
+            hero.role === currentRole;
+
+        const matchesSearch =
+            hero.name.toLowerCase().includes(keyword) ||
+            hero.id.includes(keyword);
+
+        return matchesRole && matchesSearch;
+
+    });
+
+
+    heroGrid.innerHTML = "";
+
+    filteredHeroes.forEach(hero => {
+
+        heroGrid.appendChild(createHeroCard(hero));
+
+    });
+
+
+    heroCount.textContent =
+        `${filteredHeroes.length} tướng`;
+
+    emptyResult.style.display =
+        filteredHeroes.length === 0 ? "block" : "none";
+
+}
+
+
+// ==========================================
+// 5. TÌM KIẾM TƯỚNG
+// ==========================================
+
+document
+    .getElementById("searchInput")
+    .addEventListener("input", renderHeroes);
+
+
+// ==========================================
+// 6. LỌC THEO VỊ TRÍ
+// ==========================================
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document
+            .querySelectorAll(".filter-btn")
+            .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        currentRole = this.dataset.role;
+
+        renderHeroes();
+
+    });
+
+});
+
+
+// ==========================================
+// 7. MENU BA GẠCH
+// ==========================================
+
+const menuButton = document.getElementById("menuButton");
+
+const menuPanel = document.getElementById("menuPanel");
+
+menuButton.addEventListener("click", function() {
+
+    const isOpen = menuPanel.classList.toggle("active");
+
+    menuButton.setAttribute("aria-expanded", isOpen);
+
+});
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !menuPanel.contains(event.target) &&
+        !menuButton.contains(event.target)
+    ) {
+
+        menuPanel.classList.remove("active");
+
+        menuButton.setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+
+// ==========================================
+// 8. KHỞI TẠO
+// ==========================================
+
+renderHeroes();
+
+</script>
+
+</body>
+</html>
