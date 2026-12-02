@@ -980,3 +980,39 @@ footer span {
     overflow: hidden;
     padding: 0;
 }
+
+/* =========================
+   NÚT TRANG PHỤC
+========================= */
+
+.skin-buttons-section {
+    margin-top: 32px;
+}
+
+.skin-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.skin-button-card {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #343449;
+    background: #151522;
+}
+
+.skin-button-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1024 / 338;
+    object-fit: contain;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .skin-buttons-grid {
+        grid-template-columns: 1fr;
+    }
+}
