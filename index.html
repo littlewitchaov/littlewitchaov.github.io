@@ -1,27 +1,40 @@
+
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090912"><title>Little Witch AOV</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090912">
+
+  <title>Little Witch AOV</title>
+
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
 
+<!-- HEADER -->
 <header class="topbar">
 
+  <!-- LOGO -->
   <a class="brand" href="index.html">
     <span class="brand-mark">✦</span>
+
     <span>
       LITTLE WITCH
       <small>AOV ARCHIVE</small>
     </span>
   </a>
 
+  <!-- CLOCK + THEME + MENU -->
   <div class="header-tools">
 
+    <!-- CLOCK -->
     <div class="clock-widget">
+
       <span id="live-clock">00:00:00</span>
 
+      <!-- THEME BUTTON -->
       <button
         class="theme-toggle"
         id="theme-toggle"
@@ -29,8 +42,10 @@
         title="Chuyển chế độ sáng tối">
         ☀
       </button>
+
     </div>
 
+    <!-- MENU BUTTON -->
     <button
       class="menu-button"
       aria-label="Mở menu"
@@ -42,48 +57,129 @@
 
 </header>
 
-  <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>LITTLE WITCH <small>AOV ARCHIVE</small></span></a>
-  <button class="menu-button" aria-label="Mở menu" aria-expanded="false">☰</button>
-</header>
+
+<!-- SIDE MENU -->
 <nav class="drawer" aria-hidden="true">
-  <button class="drawer-close" aria-label="Đóng menu">×</button>
-  <div class="drawer-brand">LITTLE WITCH <small>AOV ARCHIVE</small></div>
-  <a class="nav-link active" href="index.html">⌂ <span>Trang chủ</span></a>
-  <a class="nav-link" href="art.html">▧ <span>Splash Art</span></a>
-  <details class="nav-group">
-  <summary class="nav-link">
-    ▧ <span>Avatar &amp; Frame</span>
-    <span class="nav-arrow">⌄</span>
-  </summary>
 
-  <div class="nav-submenu">
-    <a href="avatar.html" class="nav-sublink">
-      Avatar
-    </a>
+  <!-- CLOSE BUTTON -->
+  <button
+    class="drawer-close"
+    aria-label="Đóng menu">
+    ×
+  </button>
 
-    <a href="frame.html" class="nav-sublink">
-      Frame
-    </a>
+  <!-- DRAWER LOGO -->
+  <div class="drawer-brand">
+    LITTLE WITCH
+    <small>AOV ARCHIVE</small>
   </div>
-</details>
+
+  <!-- HOME -->
+  <a class="nav-link active" href="index.html">
+    ⌂ <span>Trang chủ</span>
+  </a>
+
+  <!-- SPLASH ART -->
+  <a class="nav-link" href="art.html">
+    ▧ <span>Splash Art</span>
+  </a>
+
+  <!-- AVATAR & FRAME -->
+  <details class="nav-group">
+
+    <summary class="nav-link">
+      ▧ <span>Avatar &amp; Frame</span>
+      <span class="nav-arrow">⌄</span>
+    </summary>
+
+    <div class="nav-submenu">
+
+      <a href="avatar.html" class="nav-sublink">
+        Avatar
+      </a>
+
+      <a href="frame.html" class="nav-sublink">
+        Frame
+      </a>
+
+    </div>
+
+  </details>
+
 </nav>
+
+
+<!-- MENU BACKGROUND -->
 <div class="scrim"></div>
+
+
+<!-- MAIN CONTENT -->
 <main class="home-wrap">
+
+  <!-- HERO -->
   <section class="hero-home">
-    <p class="eyebrow">ARENA OF VALOR</p>
-    <h1>Little Witch<br><em>AOV Archive</em></h1>
-    <p class="intro">Không gian lưu trữ và khám phá hình ảnh trang phục trong thế giới Liên Quân.</p>
-    <a class="primary-button" href="art.html">Khám phá Art <span>→</span></a>
-  </section>
-  <section class="home-feature">
-    <div class="section-heading"><span></span><h2>Khám phá</h2></div>
-    <a class="feature-card" href="art.html">
-      <div class="feature-symbol">✧</div><div><b>Art Library</b><p>Thư viện ảnh tướng và trang phục</p></div><span class="arrow">↗</span>
+
+    <p class="eyebrow">
+      ARENA OF VALOR
+    </p>
+
+    <h1>
+      Little Witch<br>
+      <em>AOV Archive</em>
+    </h1>
+
+    <p class="intro">
+      Không gian lưu trữ và khám phá hình ảnh trang phục
+      trong thế giới Liên Quân.
+    </p>
+
+    <a class="primary-button" href="art.html">
+      Khám phá Art
+      <span>→</span>
     </a>
+
   </section>
-  <footer> LITTLE WITCH AOV <span>·</span> FAN-MADE ARCHIVE</footer>
+
+
+  <!-- FEATURE -->
+  <section class="home-feature">
+
+    <div class="section-heading">
+      <span></span>
+      <h2>Khám phá</h2>
+    </div>
+
+    <a class="feature-card" href="art.html">
+
+      <div class="feature-symbol">
+        ✧
+      </div>
+
+      <div>
+        <b>Art Library</b>
+        <p>Thư viện ảnh tướng và trang phục</p>
+      </div>
+
+      <span class="arrow">↗</span>
+
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    LITTLE WITCH AOV
+    <span>·</span>
+    FAN-MADE ARCHIVE
+  </footer>
+
 </main>
+
+
+<!-- JAVASCRIPT -->
 <script src="assets/js/main.js"></script>
 <script src="assets/js/theme-clock.js"></script>
+
 </body>
 </html>
