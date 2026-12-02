@@ -59,47 +59,55 @@
 </main>
 <!-- JAVASCRIPT TỰ ĐỘNG TẠO ID VÀ CHUYỂN ẢNH -->
 <script>
+
 const mainImage = document.getElementById("mainArtImage");
 const skinStrip = document.getElementById("skinStrip");
-// ==============================
-// CẤU HÌNH ID
-// ==============================
-const startId = 10600;
-const startThumbId = 301060;
-const totalSkins = 15;
-// ==============================
-// TỰ ĐỘNG TẠO DANH SÁCH SKIN
-// ==============================
+
+// CẤU HÌNH
+const heroId = 106;
+const totalSkins = 25;
+
+// TỰ ĐỘNG TẠO SKIN
 for (let i = 0; i < totalSkins; i++) {
-    const id = startId + i;
-    const thumbId = startThumbId + i;
+
+    const skinId = String(i).padStart(2, "0");
+
+    // ID ảnh lớn
+    const artId = `${heroId}${skinId}`;
+
+    // ID thumbnail
+    const thumbId = `30${heroId}${i}`;
+
     const card = document.createElement("button");
     card.className = "skin-card";
-    // Skin đầu tiên được chọn mặc định
+
     if (i === 0) {
         card.classList.add("active");
     }
-    card.dataset.artId = id;
+
+    card.dataset.artId = artId;
+
     card.innerHTML = `
         <img
             class="skin-thumb"
             src="https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg"
-            alt="Skin ${id}">
+            alt="Skin ${artId}">
     `;
-    // Sự kiện chuyển ảnh khi nhấn skin
+
     card.addEventListener("click", () => {
         mainImage.src =
-            `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`;
-        // Xóa trạng thái active cũ
-        document.querySelectorAll(".skin-card").forEach(item => {
+            `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${artId}.jpg`;
+
+        skinStrip.querySelectorAll(".skin-card").forEach(item => {
             item.classList.remove("active");
         });
-        // Chọn skin hiện tại
+
         card.classList.add("active");
     });
-    // Thêm card vào giao diện
+
     skinStrip.appendChild(card);
 }
+
 </script>
 <!-- JAVASCRIPT MENU -->
 <script src="../assets/js/main.js"></script>
