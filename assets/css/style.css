@@ -976,3 +976,7 @@ footer span {
 .skin-card:active {
     transform: scale(.96);
 }
+.hero-avatar {
+    overflow: hidden;
+    padding: 0;
+}
