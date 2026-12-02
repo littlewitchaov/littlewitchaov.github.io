@@ -31,7 +31,7 @@ function loadMainImage(id, index = 0) {
 
     if (index >= artServers.length) {
         mainImage.onerror = null;
-        mainImage.src = "assets/images/no-image.png";
+        mainImage.src = "assets/image/no-image.png";
         return;
     }
 
@@ -151,7 +151,7 @@ if (!hero) {
         // ẢNH THAY THẾ KHI THUMBNAIL BỊ LỖI
         img.onerror = function () {
             this.onerror = null;
-            this.src = "assets/images/no-image.png";
+            this.src = "assets/image/no-image.png";
         };
 
 
