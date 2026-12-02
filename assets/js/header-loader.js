@@ -45,6 +45,14 @@
         if (currentPage === "art.html") {
             activePage = "art";
         }
+        
+        if (currentPage === "shero.html") {
+            activePage = "art";
+        }
+
+        if (currentPage === "sart.html") {
+            activePage = "art";
+        }
 
         const activeLink = document.querySelector(
             `[data-nav="${activePage.replace(".html", "")}"]`
