@@ -4,6 +4,33 @@ const skinStrip = document.getElementById("skinStrip");
 const heroName = document.getElementById("heroName");
 const heroIdText = document.getElementById("heroId");
 
+// 7 SERVER ẢNH LỚN
+const artServers = [
+    id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`,
+    id => `https://dl.ops.kgth.garenanow.com/TH/HeroTrainingLoading36/${id}.jpg`,
+    id => `https://dl.ops.kgvn.garenanow.com/hok/VN/SkinShowPic_B36/${id}.jpg`,
+    id => `https://dl.ops.kgid.garenanow.com/ID/HeroTrainingLoadingNew/${id}.jpg`,
+    id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/HeroTrainingLoading/${id}.jpg`,
+    id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroTrainingLoading/${id}.jpg`,
+    id => `https://image.game.actozsg.com/INDIA/HI/HeroTrainingLoading/${id}.jpg`
+];
+
+// TỰ ĐỘNG THỬ SERVER CHO ẢNH LỚN
+function loadMainImage(id, index = 0) {
+
+    if (index >= artServers.length) {
+        mainImage.onerror = null;
+        mainImage.src = "assets/images/no-image.png";
+        return;
+    }
+
+    mainImage.onerror = function () {
+        loadMainImage(id, index + 1);
+    };
+
+    mainImage.src = artServers[index](id);
+}
+
 // LẤY ID TƯỚNG TỪ URL
 const params = new URLSearchParams(window.location.search);
 const currentHeroId = Number(params.get("id"));
@@ -33,8 +60,7 @@ if (!hero) {
         `${hero.name} · Art Library`;
 
     // HIỂN THỊ ẢNH SKIN MẶC ĐỊNH
-    mainImage.src =
-        `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${hero.id}00.jpg`;
+    loadMainImage(`${hero.id}00`);
 
     mainImage.alt = `${hero.name} Splash Art`;
 
@@ -69,25 +95,24 @@ if (!hero) {
         img.className = "skin-thumb";
 
         img.src =
-    `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
+            `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
 
-img.alt = `${hero.name} Skin ${skinId}`;
+        img.alt = `${hero.name} Skin ${skinId}`;
 
-img.loading = "lazy";
+        img.loading = "lazy";
 
-// ẢNH THAY THẾ KHI THUMBNAIL BỊ LỖI
-img.onerror = function () {
-    this.onerror = null;
-    this.src = "assets/images/no-image.png";
-};
+        // ẢNH THAY THẾ KHI THUMBNAIL BỊ LỖI
+        img.onerror = function () {
+            this.onerror = null;
+            this.src = "assets/images/no-image.png";
+        };
 
         card.appendChild(img);
 
         // NHẤN ĐỂ CHUYỂN ẢNH LỚN
         card.addEventListener("click", () => {
 
-            mainImage.src =
-                `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${artId}.jpg`;
+            loadMainImage(artId);
 
             mainImage.alt =
                 `${hero.name} Skin ${skinId}`;
