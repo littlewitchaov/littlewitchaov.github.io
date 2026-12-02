@@ -1,61 +1,83 @@
 
 (() => {
-  const clock = document.getElementById("live-clock");
-  const themeButton = document.getElementById("theme-toggle");
 
-  // Đồng hồ thời gian thực
-  function updateClock() {
-    if (!clock) return;
+    const clock = document.getElementById("live-clock");
+    const themeButton = document.getElementById("theme-toggle");
 
-    const now = new Date();
 
-    clock.textContent = now.toLocaleTimeString("vi-VN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    });
-  }
+    // Đồng hồ
+    function updateClock() {
 
-  updateClock();
-  setInterval(updateClock, 1000);
+        if (!clock) return;
 
-  // Đọc theme đã lưu
-  const savedTheme = localStorage.getItem("littlewitch-theme");
+        const now = new Date();
 
-  if (savedTheme === "light") {
-    document.body.classList.add("light-theme");
-  }
+        clock.textContent = now.toLocaleTimeString(
+            "vi-VN",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }
+        );
 
-  // Cập nhật icon theo theme
-  function updateThemeIcon() {
-    if (!themeButton) return;
+    }
 
-    const isLight = document.body.classList.contains("light-theme");
+    updateClock();
 
-    themeButton.textContent = isLight ? "☾" : "☀";
+    setInterval(updateClock, 1000);
 
-    themeButton.setAttribute(
-      "aria-label",
-      isLight ? "Chuyển sang chế độ tối" : "Chuyển sang chế độ sáng"
+
+    // Theme đã lưu
+    const savedTheme = localStorage.getItem(
+        "littlewitch-theme"
     );
-  }
 
-  updateThemeIcon();
+    if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+    }
 
-  // Bấm nút chuyển sáng / tối
-  if (themeButton) {
-    themeButton.addEventListener("click", () => {
-      document.body.classList.toggle("light-theme");
 
-      const isLight = document.body.classList.contains("light-theme");
+    // Icon theme
+    function updateThemeIcon() {
 
-      localStorage.setItem(
-        "littlewitch-theme",
-        isLight ? "light" : "dark"
-      );
+        if (!themeButton) return;
 
-      updateThemeIcon();
+        const isLight = document.body.classList.contains(
+            "light-theme"
+        );
+
+        themeButton.textContent = isLight ? "☾" : "☀";
+
+        themeButton.setAttribute(
+            "aria-label",
+            isLight
+                ? "Chuyển sang chế độ tối"
+                : "Chuyển sang chế độ sáng"
+        );
+
+    }
+
+    updateThemeIcon();
+
+
+    // Chuyển sáng / tối
+    themeButton?.addEventListener("click", () => {
+
+        document.body.classList.toggle("light-theme");
+
+        const isLight = document.body.classList.contains(
+            "light-theme"
+        );
+
+        localStorage.setItem(
+            "littlewitch-theme",
+            isLight ? "light" : "dark"
+        );
+
+        updateThemeIcon();
+
     });
-  }
+
 })();
