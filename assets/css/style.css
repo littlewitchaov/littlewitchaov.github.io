@@ -1293,3 +1293,300 @@ body.light-theme footer {
   background: var(--card, #fff);
   color: var(--accent, #cbb47d);
 }
+
+/* ===== HOMEPAGE PROFILE ===== */
+
+.portfolio-home {
+  width: min(900px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 55px 0 40px;
+}
+
+.profile-hero {
+  text-align: center;
+  padding: 20px 0 65px;
+}
+
+/* Avatar tròn */
+.profile-avatar {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 25px;
+  padding: 5px;
+  border: 3px solid var(--accent, #cbb47d);
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+/* Tên thương hiệu */
+.profile-label {
+  display: inline-block;
+  padding: 8px 25px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border, #454052);
+  border-radius: 50px;
+  background: var(--card, #171522);
+  color: var(--text, #eee);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.profile-intro {
+  margin: 12px 0;
+  color: var(--text, #eee);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.profile-hero h1 {
+  margin: 0;
+  color: var(--text, #eee);
+  font-size: clamp(38px, 8vw, 72px);
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: #2698f3;
+  color: white;
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+.profile-description {
+  margin: 18px 0;
+  color: var(--muted, #aaa);
+  font-size: 19px;
+}
+
+.scroll-hint {
+  margin: 35px 0;
+  color: var(--text, #ddd);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.scroll-hint span {
+  margin-left: 8px;
+}
+
+
+/* ===== STATS ===== */
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(650px, 100%);
+  margin: 40px auto 0;
+  padding: 25px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--border, #34313f);
+  border-radius: 28px;
+  background: var(--card, #171522);
+}
+
+.profile-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.profile-stats div + div {
+  border-left: 1px solid var(--border, #34313f);
+}
+
+.profile-stats strong {
+  color: var(--accent, #cbb47d);
+  font-size: clamp(24px, 5vw, 42px);
+  font-weight: 800;
+}
+
+.profile-stats span {
+  color: var(--text, #ddd);
+  font-size: 16px;
+}
+
+
+/* ===== COLLECTIONS ===== */
+
+.home-collections {
+  padding: 35px 0;
+}
+
+.home-collections .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.home-collections .section-heading > span {
+  width: 6px;
+  height: 45px;
+  border-radius: 5px;
+  background: var(--accent, #cbb47d);
+}
+
+.home-collections .section-heading h2 {
+  margin: 0;
+  color: var(--accent, #cbb47d);
+  font-size: 30px;
+}
+
+/* Thẻ điều hướng */
+.collection-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border, #34313f);
+  border-radius: 24px;
+  background: var(--card, #171522);
+  color: var(--text, #eee);
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: transform .2s ease,
+              border-color .2s ease;
+}
+
+.collection-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent, #cbb47d);
+}
+
+.collection-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: var(--accent-bg, #242033);
+  color: var(--accent, #cbb47d);
+  font-size: 28px;
+}
+
+.collection-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.collection-info strong {
+  display: block;
+  color: var(--text, #eee);
+  font-size: 21px;
+}
+
+.collection-info p {
+  margin: 8px 0 0;
+  color: var(--muted, #999);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.collection-arrow {
+  flex-shrink: 0;
+  color: var(--accent, #cbb47d);
+  font-size: 28px;
+}
+
+
+/* ===== FOOTER ===== */
+
+.portfolio-footer {
+  padding: 50px 0 20px;
+  text-align: center;
+  color: var(--muted, #888);
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.portfolio-footer span {
+  margin: 0 8px;
+  color: var(--accent, #cbb47d);
+}
+
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 600px) {
+
+  .portfolio-home {
+    width: calc(100% - 32px);
+    padding-top: 30px;
+  }
+
+  .profile-avatar {
+    width: 145px;
+    height: 145px;
+  }
+
+  .profile-intro {
+    font-size: 20px;
+  }
+
+  .profile-description {
+    font-size: 16px;
+  }
+
+  .scroll-hint {
+    font-size: 17px;
+  }
+
+  .profile-stats {
+    padding: 20px 5px;
+    border-radius: 24px;
+  }
+
+  .profile-stats span {
+    font-size: 13px;
+  }
+
+  .collection-card {
+    gap: 13px;
+    padding: 17px;
+    border-radius: 20px;
+  }
+
+  .collection-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    font-size: 24px;
+  }
+
+  .collection-info strong {
+    font-size: 17px;
+  }
+
+  .collection-info p {
+    font-size: 13px;
+  }
+
+  .collection-arrow {
+    font-size: 22px;
+  }
+
+}
