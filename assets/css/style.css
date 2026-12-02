@@ -1016,3 +1016,51 @@ footer span {
         grid-template-columns: 1fr;
     }
 }
+
+/* AVATAR & FRAME MENU */
+
+.nav-group {
+    margin: 8px 0;
+}
+
+.nav-group .nav-link {
+    width: 100%;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-arrow {
+    margin-left: auto;
+    transition: transform .2s ease;
+}
+
+.nav-group[open] .nav-arrow {
+    transform: rotate(180deg);
+}
+
+.nav-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0 4px 42px;
+}
+
+.nav-sublink {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #bcb9ca;
+    background: #191927;
+    border: 1px solid #303044;
+    font-size: 14px;
+}
+
+.nav-sublink:hover {
+    color: #f3dcae;
+    background: #28243a;
+    border-color: #4a405c;
+}
