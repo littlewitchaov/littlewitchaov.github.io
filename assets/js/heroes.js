@@ -715,6 +715,12 @@ window.HEROES = [
     totalSkins: 30
 },
 {
+    id: 569,
+    name: "Oswin",
+    role: "Đấu sĩ",
+    totalSkins: 30
+},
+{
     id: 589,
     name: "Evita",
     role: "Pháp sư",
