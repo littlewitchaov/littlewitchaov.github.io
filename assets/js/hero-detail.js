@@ -3,6 +3,9 @@ const mainImage = document.getElementById("mainArtImage");
 const skinStrip = document.getElementById("skinStrip");
 const heroName = document.getElementById("heroName");
 const heroIdText = document.getElementById("heroId");
+const skinButtonsSection = document.getElementById("skinButtonsSection");
+const skinButtonsGrid = document.getElementById("skinButtonsGrid");
+
 
 // 7 SERVER ẢNH LỚN
 const artServers = [
