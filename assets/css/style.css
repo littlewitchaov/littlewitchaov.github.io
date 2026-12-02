@@ -1248,3 +1248,48 @@ body.light-theme .archive-image {
 body.light-theme footer {
   color: #777785;
 }
+
+/* Avatar & Frame submenu */
+
+.nav-group {
+  width: 100%;
+}
+
+.nav-group summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group .nav-arrow {
+  margin-left: auto;
+  transition: transform .2s ease;
+}
+
+.nav-group[open] .nav-arrow {
+  transform: rotate(180deg);
+}
+
+.nav-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0 12px 45px;
+}
+
+.nav-sublink {
+  display: block;
+  padding: 13px 18px;
+  border-radius: 14px;
+  color: var(--muted, #888);
+  text-decoration: none;
+  transition: .2s;
+}
+
+.nav-sublink:hover {
+  background: var(--card, #fff);
+  color: var(--accent, #cbb47d);
+}
