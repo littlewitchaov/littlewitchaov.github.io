@@ -1,0 +1,174 @@
+
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <meta
+        name="theme-color"
+        content="#090912">
+
+    <title>Danh sách Shared Art</title>
+
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css">
+</head>
+
+<body>
+    
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="page-wrap">
+
+    <!-- PAGE TITLE -->
+    <header class="page-title">
+
+        <p class="eyebrow">
+        </p>
+
+        <h1>
+            <span>SHARED SPLASH ART</span>
+        </h1>
+
+        <p>
+            Thư viện Shared Splash Art
+        </p>
+
+    </header>
+
+
+    <!-- =========================
+         SEARCH
+    ========================= -->
+
+    <div class="search-row">
+
+        <span>⌕</span>
+
+        <input
+            type="search"
+            id="heroSearch"
+            placeholder="Tìm kiếm tướng..."
+            autocomplete="off">
+
+    </div>
+
+
+    <!-- =========================
+         ROLE FILTERS
+    ========================= -->
+
+    <div
+        class="role-strip"
+        id="roleFilters">
+
+        <button
+            class="role-chip selected"
+            data-role="all">
+            Tất cả
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Đấu sĩ">
+            ⚔ Đấu sĩ
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Đỡ đòn">
+            ◆ Đỡ đòn
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Pháp sư">
+            ♟ Pháp sư
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Sát thủ">
+            ⚔ Sát thủ
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Trợ thủ">
+            ✧ Trợ thủ
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Xạ thủ">
+            ➶ Xạ thủ
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         RESULTS
+    ========================= -->
+
+    <div class="results-line">
+
+        <span id="heroCount">
+            0 tướng
+        </span>
+
+        <span>
+        </span>
+
+    </div>
+
+
+    <!-- =========================
+         HERO GRID
+    ========================= -->
+
+    <div
+        class="hero-grid"
+        id="heroGrid">
+    </div>
+
+
+    <!-- EMPTY STATE -->
+    <div
+        class="empty-state"
+        id="emptyState"
+        hidden>
+
+        Không tìm thấy tướng.
+
+    </div>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+    LITTLE WITCH AOV
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="assets/js/heroes.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/header-loader.js"></script>
+</body>
+</html>
