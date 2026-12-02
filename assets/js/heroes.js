@@ -3,19 +3,19 @@ window.HEROES = [
     {
     id: 105,
     name: "Toro",
-    role: "",
+    role: "Đỡ đòn",
     totalSkins: 30
 },
 {
     id: 106,
     name: "Krixi",
-    role: "",
+    role: "Pháp sư",
     totalSkins: 30
 },
 {
     id: 107,
     name: "Zephys",
-    role: "",
+    role: ["Đấu sĩ", "Pháp sư"],
     totalSkins: 30
 },
 {
