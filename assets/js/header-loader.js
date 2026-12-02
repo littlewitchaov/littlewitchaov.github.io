@@ -47,11 +47,11 @@
         }
         
         if (currentPage === "shero.html") {
-            activePage = "art";
+            activePage = "sart";
         }
 
         if (currentPage === "sart.html") {
-            activePage = "art";
+            activePage = "sart";
         }
 
         const activeLink = document.querySelector(
