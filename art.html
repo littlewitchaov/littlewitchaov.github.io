@@ -1,87 +1,171 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#090912">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <meta
+        name="theme-color"
+        content="#090912">
 
     <title>Art Library · Little Witch</title>
 
-    <link rel="stylesheet"
-          href="assets/css/style.css">
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css">
 </head>
 
 <body>
 
+<!-- =========================
+     HEADER
+========================= -->
+
 <header class="topbar">
+
+    <!-- LOGO -->
     <a class="brand" href="index.html">
+
         <span class="brand-mark">✦</span>
+
         <span>
             LITTLE WITCH
             <small>AOV ARCHIVE</small>
         </span>
+
     </a>
 
-    <button class="menu-button"
+    <!-- CLOCK + THEME + MENU -->
+    <div class="header-tools">
+
+        <!-- CLOCK -->
+        <div class="clock-widget">
+
+            <span id="live-clock">
+                00:00:00
+            </span>
+
+            <!-- THEME BUTTON -->
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Chuyển chế độ sáng tối"
+                title="Chuyển chế độ sáng tối">
+                ☀
+            </button>
+
+        </div>
+
+        <!-- MENU BUTTON -->
+        <button
+            class="menu-button"
             aria-label="Mở menu"
-            aria-expanded="false">☰</button>
+            aria-expanded="false">
+            ☰
+        </button>
+
+    </div>
+
 </header>
 
-<nav class="drawer" aria-hidden="true">
-    <button class="drawer-close"
-            aria-label="Đóng menu">×</button>
 
+<!-- =========================
+     SIDE MENU
+========================= -->
+
+<nav class="drawer" aria-hidden="true">
+
+    <!-- CLOSE BUTTON -->
+    <button
+        class="drawer-close"
+        aria-label="Đóng menu">
+        ×
+    </button>
+
+    <!-- DRAWER LOGO -->
     <div class="drawer-brand">
         LITTLE WITCH
         <small>AOV ARCHIVE</small>
     </div>
 
+    <!-- HOME -->
     <a class="nav-link" href="index.html">
         ⌂ <span>Trang chủ</span>
     </a>
 
+    <!-- SPLASH ART -->
     <a class="nav-link active" href="art.html">
         ▧ <span>Splash Art</span>
     </a>
-    
-    
-<details class="nav-group">
-  <summary class="nav-link">
-    ▧ <span>Avatar &amp; Frame</span>
-    <span class="nav-arrow">⌄</span>
-  </summary>
 
-  <div class="nav-submenu">
-    <a href="avatar.html" class="nav-sublink">
-      Avatar
-    </a>
+    <!-- AVATAR & FRAME -->
+    <details class="nav-group">
 
-    <a href="frame.html" class="nav-sublink">
-      Frame
-    </a>
-  </div>
-</details>
+        <summary class="nav-link">
+            ▧ <span>Avatar &amp; Frame</span>
+            <span class="nav-arrow">⌄</span>
+        </summary>
+
+        <div class="nav-submenu">
+
+            <a
+                href="avatar.html"
+                class="nav-sublink">
+                Avatar
+            </a>
+
+            <a
+                href="frame.html"
+                class="nav-sublink">
+                Frame
+            </a>
+
+        </div>
+
+    </details>
 
 </nav>
 
+
+<!-- MENU BACKGROUND -->
 <div class="scrim"></div>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
 
 <main class="page-wrap">
 
+    <!-- PAGE TITLE -->
     <header class="page-title">
-        <p class="eyebrow">LITTLE WITCH · COLLECTION</p>
 
-        <h1>Art <span>Library</span></h1>
+        <p class="eyebrow">
+            LITTLE WITCH · COLLECTION
+        </p>
+
+        <h1>
+            Art <span>Library</span>
+        </h1>
 
         <p>
             Chọn tướng để khám phá bộ sưu tập hình ảnh.
         </p>
+
     </header>
 
-    <!-- TÌM KIẾM -->
+
+    <!-- =========================
+         SEARCH
+    ========================= -->
+
     <div class="search-row">
+
         <span>⌕</span>
 
         <input
@@ -89,56 +173,125 @@
             id="heroSearch"
             placeholder="Tìm kiếm tướng..."
             autocomplete="off">
+
     </div>
 
-    <!-- BỘ LỌC VAI TRÒ -->
-    <div class="role-strip" id="roleFilters">
-        <button class="role-chip selected"
-                data-role="all">Tất cả</button>
 
-        <button class="role-chip"
-                data-role="Đấu sĩ">⚔ Đấu sĩ</button>
+    <!-- =========================
+         ROLE FILTERS
+    ========================= -->
 
-        <button class="role-chip"
-                data-role="Đỡ đòn">◆ Đỡ đòn</button>
+    <div
+        class="role-strip"
+        id="roleFilters">
 
-        <button class="role-chip"
-                data-role="Pháp sư">♟ Pháp sư</button>
+        <button
+            class="role-chip selected"
+            data-role="all">
+            Tất cả
+        </button>
 
-        <button class="role-chip"
-                data-role="Sát thủ">⚔ Sát thủ</button>
+        <button
+            class="role-chip"
+            data-role="Đấu sĩ">
+            ⚔ Đấu sĩ
+        </button>
 
-        <button class="role-chip"
-                data-role="Trợ thủ">✧ Trợ thủ</button>
+        <button
+            class="role-chip"
+            data-role="Đỡ đòn">
+            ◆ Đỡ đòn
+        </button>
 
-        <button class="role-chip"
-                data-role="Xạ thủ">➶ Xạ thủ</button>
+        <button
+            class="role-chip"
+            data-role="Pháp sư">
+            ♟ Pháp sư
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Sát thủ">
+            ⚔ Sát thủ
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Trợ thủ">
+            ✧ Trợ thủ
+        </button>
+
+        <button
+            class="role-chip"
+            data-role="Xạ thủ">
+            ➶ Xạ thủ
+        </button>
+
     </div>
 
-    <!-- SỐ LƯỢNG TƯỚNG -->
+
+    <!-- =========================
+         RESULTS
+    ========================= -->
+
     <div class="results-line">
-        <span id="heroCount">0 tướng</span>
-        <span>HERO COLLECTION</span>
+
+        <span id="heroCount">
+            0 tướng
+        </span>
+
+        <span>
+            HERO COLLECTION
+        </span>
+
     </div>
 
-    <!-- DANH SÁCH TƯỚNG -->
-    <div class="hero-grid" id="heroGrid"></div>
 
-    <div class="empty-state"
-         id="emptyState"
-         hidden>
+    <!-- =========================
+         HERO GRID
+    ========================= -->
+
+    <div
+        class="hero-grid"
+        id="heroGrid">
+    </div>
+
+
+    <!-- EMPTY STATE -->
+    <div
+        class="empty-state"
+        id="emptyState"
+        hidden>
+
         Không tìm thấy tướng.
+
     </div>
 
 </main>
 
+
+<!-- =========================
+     FOOTER
+========================= -->
+
 <footer>
-    LITTLE WITCH AOV <span>·</span> ART LIBRARY
+    LITTLE WITCH AOV
+    <span>·</span>
+    ART LIBRARY
 </footer>
 
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
 <script src="assets/js/heroes.js"></script>
+
 <script src="assets/js/art.js"></script>
+
 <script src="assets/js/main.js"></script>
+
 <script src="assets/js/theme-clock.js"></script>
+
 </body>
 </html>
