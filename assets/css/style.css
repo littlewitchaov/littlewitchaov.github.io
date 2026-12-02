@@ -908,3 +908,71 @@ footer span {
     margin-top: 0 !important;
     padding-top: 20px !important;
 }
+
+/* =========================================
+   SKIN CARD - PERFECT SQUARE FIX
+========================================= */
+
+.skin-card {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    height: auto;
+
+    padding: 4px;
+    margin: 0;
+
+    box-sizing: border-box;
+    border: 2px solid #343249;
+    border-radius: 20px;
+
+    background: #191a2c;
+    overflow: hidden;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+/* ẢNH THUMBNAIL */
+
+.skin-card .skin-thumb {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+/* SKIN ĐANG CHỌN */
+
+.skin-card.active {
+    border: 2px solid #e5cc91;
+    padding: 4px;
+
+    background: #292338;
+
+    box-shadow:
+        0 0 0 2px #a88b5e55,
+        0 0 12px #d9bd8325;
+}
+
+/* HIỆU ỨNG NHẤN */
+
+.skin-card:active {
+    transform: scale(.96);
+}
