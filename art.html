@@ -2,834 +2,124 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090914">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090912">
 
-<title>Art Library | Little Witch AOV</title>
+    <title>Art Library · Little Witch</title>
 
-<style>
-:root {
-    --bg: #090914;
-    --panel: #151522;
-    --panel-hover: #222033;
-    --gold: #dfc58f;
-    --text: #e9e5f0;
-    --muted: #a5a0b5;
-    --border: rgba(210, 195, 160, 0.20);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-}
-
-/* HEADER */
-
-.header {
-    height: 68px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(9, 9, 20, 0.97);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.header-inner {
-    max-width: 980px;
-    height: 100%;
-    margin: auto;
-    padding: 0 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-}
-
-.logo-star {
-    color: var(--gold);
-    font-size: 28px;
-}
-
-.logo-name {
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.logo-sub {
-    display: block;
-    color: var(--muted);
-    font-size: 8px;
-    letter-spacing: 3px;
-    margin-top: 4px;
-}
-
-/* MENU */
-
-.menu-button {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    border-radius: 12px;
-    color: var(--gold);
-    font-size: 24px;
-    cursor: pointer;
-}
-
-.menu-button:hover {
-    background: var(--panel-hover);
-}
-
-.menu-panel {
-    display: none;
-    position: absolute;
-    right: max(calc((100% - 980px) / 2), 16px);
-    top: 76px;
-    width: 190px;
-    background: #171624;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 8px;
-    box-shadow: 0 12px 35px #0009;
-}
-
-.menu-panel.active {
-    display: block;
-}
-
-.menu-panel a {
-    display: block;
-    padding: 13px;
-    color: var(--text);
-    text-decoration: none;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.menu-panel a:hover {
-    background: var(--panel-hover);
-    color: var(--gold);
-}
-
-/* MAIN */
-
-.container {
-    width: 100%;
-    max-width: 980px;
-    margin: auto;
-    padding: 28px 16px 50px;
-}
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 16px;
-}
-
-h1 {
-    font-size: 36px;
-    margin-bottom: 14px;
-    color: white;
-}
-
-h1 span {
-    color: var(--gold);
-}
-
-.description {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 24px;
-}
-
-/* SEARCH */
-
-.search-box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    height: 50px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 0 16px;
-    margin-bottom: 16px;
-}
-
-.search-icon {
-    color: var(--gold);
-    font-size: 20px;
-}
-
-.search-box input {
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    font-size: 14px;
-}
-
-.search-box input::placeholder {
-    color: #89859c;
-}
-
-/* ROLE FILTER */
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 26px;
-}
-
-.filter-btn {
-    padding: 10px 15px;
-    border-radius: 25px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.filter-btn:hover {
-    color: var(--gold);
-    border-color: var(--gold);
-}
-
-.filter-btn.active {
-    background: #302b3b;
-    color: var(--gold);
-    border-color: var(--gold);
-}
-
-/* HERO LIST HEADER */
-
-.list-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-}
-
-.hero-count {
-    font-size: 13px;
-    color: var(--text);
-}
-
-.list-label {
-    color: #77728a;
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-/* HERO GRID */
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 24px 16px;
-}
-
-.hero-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: var(--text);
-    min-width: 0;
-}
-
-.hero-icon {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 1px solid rgba(215, 190, 140, 0.3);
-    background: linear-gradient(145deg, #344d69, #27213b, #483044);
-    transition: 0.25s;
-}
-
-.hero-card:hover .hero-icon {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-    box-shadow: 0 5px 20px rgba(220, 190, 130, 0.15);
-}
-
-.hero-name {
-    margin-top: 9px;
-    font-size: 13px;
-    color: #b9b3c8;
-    text-align: center;
-    line-height: 1.3;
-}
-
-.hero-card:hover .hero-name {
-    color: var(--gold);
-}
-
-/* EMPTY RESULT */
-
-.empty-result {
-    display: none;
-    text-align: center;
-    color: var(--muted);
-    padding: 50px 10px;
-    font-size: 14px;
-}
-
-/* FOOTER */
-
-.footer {
-    text-align: center;
-    padding: 20px 10px 0;
-    color: #77728a;
-    font-size: 9px;
-    letter-spacing: 3px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 700px) {
-    .container {
-        padding-top: 24px;
-    }
-
-    h1 {
-        font-size: 29px;
-    }
-
-    .hero-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 23px 14px;
-    }
-
-    .hero-icon {
-        border-radius: 10px;
-    }
-
-    .hero-name {
-        font-size: 12px;
-    }
-
-    .filters {
-        gap: 7px;
-    }
-
-    .filter-btn {
-        padding: 9px 12px;
-        font-size: 11px;
-    }
-
-    .list-label {
-        display: none;
-    }
-}
-
-@media (min-width: 450px) and (max-width: 700px) {
-    .hero-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 350px) {
-    .hero-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    h1 {
-        font-size: 26px;
-    }
-}
-</style>
+    <link rel="stylesheet"
+          href="assets/css/style.css">
 </head>
 
 <body>
 
-<!-- HEADER -->
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">✦</span>
+        <span>
+            LITTLE WITCH
+            <small>AOV ARCHIVE</small>
+        </span>
+    </a>
 
-<header class="header">
-    <div class="header-inner">
-
-        <a href="index.html" class="logo">
-            <span class="logo-star">✦</span>
-
-            <div>
-                <div class="logo-name">LITTLE WITCH</div>
-                <span class="logo-sub">AOV ARCHIVE</span>
-            </div>
-        </a>
-
-        <button class="menu-button"
-                id="menuButton"
-                aria-label="Mở menu"
-                aria-expanded="false">
-            ☰
-        </button>
-
-    </div>
-
-    <nav class="menu-panel" id="menuPanel">
-        <a href="index.html">⌂ Trang chủ</a>
-        <a href="art.html">▧ Art Library</a>
-    </nav>
+    <button class="menu-button"
+            aria-label="Mở menu"
+            aria-expanded="false">☰</button>
 </header>
 
+<nav class="drawer" aria-hidden="true">
+    <button class="drawer-close"
+            aria-label="Đóng menu">×</button>
 
-<!-- MAIN CONTENT -->
+    <div class="drawer-brand">
+        LITTLE WITCH
+        <small>AOV ARCHIVE</small>
+    </div>
 
-<main class="container">
+    <a class="nav-link" href="index.html">
+        ⌂ <span>Trang chủ</span>
+    </a>
 
-    <div class="eyebrow">LITTLE WITCH COLLECTION</div>
+    <a class="nav-link active" href="art.html">
+        ▧ <span>Art</span>
+    </a>
+</nav>
 
-    <h1>Art <span>Library</span></h1>
+<div class="scrim"></div>
 
-    <p class="description">
-        Chọn tướng để khám phá bộ sưu tập hình ảnh.
-    </p>
+<main class="page-wrap">
 
+    <header class="page-title">
+        <p class="eyebrow">LITTLE WITCH · COLLECTION</p>
 
-    <!-- SEARCH -->
+        <h1>Art <span>Library</span></h1>
 
-    <div class="search-box">
-        <span class="search-icon">⌕</span>
+        <p>
+            Chọn tướng để khám phá bộ sưu tập hình ảnh.
+        </p>
+    </header>
+
+    <!-- TÌM KIẾM -->
+    <div class="search-row">
+        <span>⌕</span>
 
         <input
-            type="text"
-            id="searchInput"
+            type="search"
+            id="heroSearch"
             placeholder="Tìm kiếm tướng..."
-            autocomplete="off"
-        >
+            autocomplete="off">
     </div>
 
+    <!-- BỘ LỌC VAI TRÒ -->
+    <div class="role-strip" id="roleFilters">
+        <button class="role-chip selected"
+                data-role="all">Tất cả</button>
 
-    <!-- ROLE FILTER -->
+        <button class="role-chip"
+                data-role="Đấu sĩ">⚔ Đấu sĩ</button>
 
-    <div class="filters" id="filters">
+        <button class="role-chip"
+                data-role="Đỡ đòn">◆ Đỡ đòn</button>
 
-        <button class="filter-btn active" data-role="all">
-            Tất cả
-        </button>
+        <button class="role-chip"
+                data-role="Pháp sư">♟ Pháp sư</button>
 
-        <button class="filter-btn" data-role="fighter">
-            ⚔ Đấu sĩ
-        </button>
+        <button class="role-chip"
+                data-role="Sát thủ">⚔ Sát thủ</button>
 
-        <button class="filter-btn" data-role="tank">
-            ◆ Đỡ đòn
-        </button>
+        <button class="role-chip"
+                data-role="Trợ thủ">✧ Trợ thủ</button>
 
-        <button class="filter-btn" data-role="mage">
-            ♟ Pháp sư
-        </button>
-
-        <button class="filter-btn" data-role="assassin">
-            ⚔ Sát thủ
-        </button>
-
-        <button class="filter-btn" data-role="support">
-            ✧ Trợ thủ
-        </button>
-
-        <button class="filter-btn" data-role="marksman">
-            ➶ Xạ thủ
-        </button>
-
+        <button class="role-chip"
+                data-role="Xạ thủ">➶ Xạ thủ</button>
     </div>
 
-
-    <!-- HERO LIST -->
-
-    <div class="list-header">
-
-        <span class="hero-count" id="heroCount">
-            24 tướng
-        </span>
-
-        <span class="list-label">
-            CHỌN MỘT TƯỚNG
-        </span>
-
+    <!-- SỐ LƯỢNG TƯỚNG -->
+    <div class="results-line">
+        <span id="heroCount">0 tướng</span>
+        <span>HERO COLLECTION</span>
     </div>
 
+    <!-- DANH SÁCH TƯỚNG -->
     <div class="hero-grid" id="heroGrid"></div>
 
-    <div class="empty-result" id="emptyResult">
-        Không tìm thấy tướng phù hợp.
+    <div class="empty-state"
+         id="emptyState"
+         hidden>
+        Không tìm thấy tướng.
     </div>
-
-
-    <footer class="footer">
-        LITTLE WITCH AOV &nbsp; • &nbsp; ART LIBRARY
-    </footer>
 
 </main>
 
-
-<script>
-
-// ==========================================
-// 1. DANH SÁCH TƯỚNG
-// ==========================================
-
-const heroes = [
-
-    { id: "105", name: "Toro", role: "tank" },
-    { id: "106", name: "Krixi", role: "mage" },
-    { id: "107", name: "Zephys", role: "fighter" },
-    { id: "108", name: "Gildur", role: "mage" },
-    { id: "109", name: "Veera", role: "mage" },
-    { id: "110", name: "Kahlii", role: "mage" },
-    { id: "111", name: "Violet", role: "marksman" },
-    { id: "112", name: "Yorn", role: "marksman" },
-    { id: "113", name: "Chaugnar", role: "support" },
-    { id: "114", name: "Omega", role: "tank" },
-    { id: "115", name: "Jinna", role: "mage" },
-    { id: "116", name: "Butterfly", role: "assassin" },
-    { id: "117", name: "Ormarr", role: "tank" },
-    { id: "118", name: "Alice", role: "support" },
-    { id: "119", name: "Mganga", role: "mage" },
-    { id: "120", name: "Mina", role: "tank" },
-    { id: "121", name: "Marja", role: "mage" },
-    { id: "123", name: "Maloch", role: "fighter" },
-    { id: "124", name: "Ignis", role: "mage" },
-    { id: "126", name: "Arduin", role: "tank" },
-    { id: "127", name: "Azzen'Ka", role: "mage" },
-    { id: "128", name: "LuBu", role: "fighter" },
-    { id: "129", name: "Zanis", role: "fighter" },
-    { id: "130", name: "Airi", role: "" },
-    { id: "131", name: "Murad", role: "" },
-    { id: "132", name: "Hayate", role: "" },
-    { id: "133", name: "Valhein", role: "" },
-    { id: "134", name: "Skud", role: "" },
-    { id: "135", name: "Thane", role: "tank" },
-    { id: "136", name: "Ilumia", role: "mage" },
-    { id: "137", name: "Paine", role: "mage" },
-    { id: "139", name: "Kil'Groth", role: "" },
-    { id: "140", name: "Superman", role: "" },
-    { id: "141", name: "Lauriel", role: "mage" },
-    { id: "142", name: "Natalya", role: "mage" },
-    { id: "144", name: "Taara", role: "tank" },
-    { id: "146", name: "Zill", role: "" },
-    { id: "148", name: "Preyta", role: "mage" },
-    { id: "149", name: "Xeniel", role: "" },
-    { id: "150", name: "Nakroth", role: "" },
-    { id: "152", name: "Diao Chan", role: "mage" },
-    { id: "153", name: "Kaine", role: "" },
-    { id: "154", name: "Yena", role: "" },
-    { id: "156", name: "Aleister", role: "mage" },
-    { id: "157", name: "Raz", role: "mage" },
-    { id: "159", name: "Dolia", role: "" },
-    { id: "162", name: "Kriknak", role: "" },
-    { id: "163", name: "Ryoma", role: "" },
-    { id: "166", name: "Arthur", role: "" },
-    { id: "167", name: "Wukong", role: "" },
-    { id: "168", name: "Lumburr", role: "tank" },
-    { id: "169", name: "Slimz", role: "" },
-    { id: "170", name: "Moren", role: "" },
-    { id: "171", name: "Cresht", role: "tank" },
-    { id: "173", name: "Fennik", role: "" },
-    { id: "174", name: "Stuart", role: "" },
-    { id: "175", name: "Grakk", role: "tank" },
-    { id: "177", name: "Lindis", role: "" },
-    { id: "180", name: "Max", role: "" },
-    { id: "184", name: "Helen", role: "" },
-    { id: "186", name: "Teemee", role: "" },
-    { id: "187", name: "Arum", role: "tank" },
-    { id: "189", name: "Krizzik", role: "" },
-    { id: "190", name: "Tulen", role: "mage" },
-    { id: "191", name: "Rouie", role: "" },
-    { id: "192", name: "Celica", role: "" },
-    { id: "193", name: "Amily", role: "" },
-    { id: "194", name: "Wiro", role: "" },
-    { id: "195", name: "Enzo", role: "" },
-    { id: "196", name: "Elsu", role: "" },
-    { id: "199", name: "Eland'orr", role: "" },
-    { id: "206", name: "Charlotte", role: "" },
-    { id: "501", name: "Tel'Annas", role: "" },
-    { id: "502", name: "Astrid", role: "" },
-    { id: "503", name: "Zuka", role: "" },
-    { id: "504", name: "Wonder Woman", role: "" },
-    { id: "505", name: "Baldum", role: "tank" },
-    { id: "506", name: "Omen", role: "" },
-    { id: "507", name: "The Flash", role: "" },
-    { id: "508", name: "Wisp", role: "" },
-    { id: "509", name: "Y'Bneth", role: "tank" },
-    { id: "510", name: "Liliana", role: "mage" },
-    { id: "511", name: "Ata", role: "tank" },
-    { id: "512", name: "Rourke", role: "" },
-    { id: "513", name: "Zata", role: "mage" },
-    { id: "514", name: "Roxie", role: "" },
-    { id: "515", name: "Richter", role: "" },
-    { id: "518", name: "Quillen", role: "" },
-    { id: "519", name: "Annette", role: "" },
-    { id: "520", name: "Veres", role: "" },
-    { id: "521", name: "Florentino", role: "" },
-    { id: "522", name: "Errol", role: "" },
-    { id: "523", name: "D'arcy", role: "mage" },
-    { id: "524", name: "Capheny", role: "" },
-    { id: "525", name: "Zip", role: "" },
-    { id: "526", name: "Ishar", role: "mage" },
-    { id: "527", name: "Sephera", role: "mage" },
-    { id: "528", name: "Qi", role: "" },
-    { id: "529", name: "Volkath", role: "" },
-    { id: "530", name: "Dirak", role: "mage" },
-    { id: "531", name: "Keera", role: "mage" },
-    { id: "532", name: "Thorne", role: "" },
-    { id: "533", name: "Laville", role: "" },
-    { id: "534", name: "Dextra", role: "" },
-    { id: "535", name: "Sinestrea", role: "" },
-    { id: "536", name: "Aoi", role: "" },
-    { id: "537", name: "Allain", role: "" },
-    { id: "538", name: "Iggy", role: "mage" },
-    { id: "539", name: "Lorion", role: "mage" },
-    { id: "540", name: "Bright", role: "" },
-    { id: "541", name: "Bonnie", role: "mage" },
-    { id: "542", name: "Tachi", role: "" },
-    { id: "543", name: "Aya", role: "" },
-    { id: "544", name: "Yan", role: "" },
-    { id: "545", name: "Yue", role: "mage" },
-    { id: "546", name: "Teeri", role: "" },
-    { id: "548", name: "Bijan", role: "" },
-    { id: "567", name: "Erin", role: "" },
-    { id: "568", name: "Ming", role: "" },
-    { id: "589", name: "Evita", role: "mage" },
-    { id: "595", name: "Edras", role: "" },
-    { id: "596", name: "Goverra", role: "mage" },
-    { id: "597", name: "Biron", role: "" },
-    { id: "598", name: "Bolt Baron", role: "mage" },
-    { id: "599", name: "Billow", role: "" }
-];
-
-
-// ==========================================
-// 2. TẠO LINK ICON GAR​ENA
-// ==========================================
-
-function getHeroIcon(heroId) {
-
-    return `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/30${heroId}0head.jpg`;
-
-}
-
-
-// ==========================================
-// 3. TẠO THẺ TƯỚNG
-// ==========================================
-
-function createHeroCard(hero) {
-
-    const card = document.createElement("a");
-
-    card.className = "hero-card";
-
-    card.href = `art/${hero.id}.html`;
-
-    card.innerHTML = `
-
-        <img
-            class="hero-icon"
-            src="${getHeroIcon(hero.id)}"
-            alt="${hero.name}"
-            loading="lazy"
-        >
-
-        <span class="hero-name">
-            ${hero.name}
-        </span>
-
-    `;
-
-    // Nếu icon không tồn tại thì hiển thị chữ viết tắt
-    const icon = card.querySelector(".hero-icon");
-
-    icon.onerror = function() {
-
-        this.onerror = null;
-
-        this.style.display = "none";
-
-        const fallback = document.createElement("div");
-
-        fallback.style.cssText = `
-            width:100%;
-            aspect-ratio:1/1;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            border:1px solid rgba(215,190,140,0.3);
-            border-radius:12px;
-            background:linear-gradient(145deg,#344d69,#27213b,#483044);
-            color:#dfc58f;
-            font-family:Georgia,serif;
-            font-size:28px;
-        `;
-
-        fallback.textContent = hero.name
-            .split(" ")
-            .map(word => word[0])
-            .join("")
-            .substring(0, 2)
-            .toUpperCase();
-
-        card.insertBefore(fallback, card.querySelector(".hero-name"));
-
-    };
-
-    return card;
-
-}
-
-
-// ==========================================
-// 4. HIỂN THỊ DANH SÁCH TƯỚNG
-// ==========================================
-
-const heroGrid = document.getElementById("heroGrid");
-
-const heroCount = document.getElementById("heroCount");
-
-const emptyResult = document.getElementById("emptyResult");
-
-let currentRole = "all";
-
-
-function renderHeroes() {
-
-    const keyword = document
-        .getElementById("searchInput")
-        .value
-        .trim()
-        .toLowerCase();
-
-    const filteredHeroes = heroes.filter(hero => {
-
-        const matchesRole =
-            currentRole === "all" ||
-            hero.role === currentRole;
-
-        const matchesSearch =
-            hero.name.toLowerCase().includes(keyword) ||
-            hero.id.includes(keyword);
-
-        return matchesRole && matchesSearch;
-
-    });
-
-
-    heroGrid.innerHTML = "";
-
-    filteredHeroes.forEach(hero => {
-
-        heroGrid.appendChild(createHeroCard(hero));
-
-    });
-
-
-    heroCount.textContent =
-        `${filteredHeroes.length} tướng`;
-
-    emptyResult.style.display =
-        filteredHeroes.length === 0 ? "block" : "none";
-
-}
-
-
-// ==========================================
-// 5. TÌM KIẾM TƯỚNG
-// ==========================================
-
-document
-    .getElementById("searchInput")
-    .addEventListener("input", renderHeroes);
-
-
-// ==========================================
-// 6. LỌC THEO VỊ TRÍ
-// ==========================================
-
-document.querySelectorAll(".filter-btn").forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        document
-            .querySelectorAll(".filter-btn")
-            .forEach(btn => btn.classList.remove("active"));
-
-        this.classList.add("active");
-
-        currentRole = this.dataset.role;
-
-        renderHeroes();
-
-    });
-
-});
-
-
-// ==========================================
-// 7. MENU BA GẠCH
-// ==========================================
-
-const menuButton = document.getElementById("menuButton");
-
-const menuPanel = document.getElementById("menuPanel");
-
-menuButton.addEventListener("click", function() {
-
-    const isOpen = menuPanel.classList.toggle("active");
-
-    menuButton.setAttribute("aria-expanded", isOpen);
-
-});
-
-document.addEventListener("click", function(event) {
-
-    if (
-        !menuPanel.contains(event.target) &&
-        !menuButton.contains(event.target)
-    ) {
-
-        menuPanel.classList.remove("active");
-
-        menuButton.setAttribute("aria-expanded", "false");
-
-    }
-
-});
-
-
-// ==========================================
-// 8. KHỞI TẠO
-// ==========================================
-
-renderHeroes();
-
-</script>
+<footer>
+    LITTLE WITCH AOV <span>·</span> ART LIBRARY
+</footer>
+
+<script src="assets/js/heroes.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/main.js"></script>
 
 </body>
 </html>
