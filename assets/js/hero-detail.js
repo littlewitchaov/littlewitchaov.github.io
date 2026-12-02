@@ -3,11 +3,15 @@ const mainImage = document.getElementById("mainArtImage");
 const skinStrip = document.getElementById("skinStrip");
 const heroName = document.getElementById("heroName");
 const heroIdText = document.getElementById("heroId");
+
 const skinButtonsSection = document.getElementById("skinButtonsSection");
 const skinButtonsGrid = document.getElementById("skinButtonsGrid");
 
 
+// =========================
 // 7 SERVER ẢNH LỚN
+// =========================
+
 const artServers = [
     id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`,
     id => `https://dl.ops.kgth.garenanow.com/TH/HeroTrainingLoading36/${id}.jpg`,
@@ -18,7 +22,11 @@ const artServers = [
     id => `https://image.game.actozsg.com/INDIA/HI/HeroTrainingLoading/${id}.jpg`
 ];
 
-// TỰ ĐỘNG THỬ SERVER CHO ẢNH LỚN
+
+// =========================
+// TỰ ĐỘNG THỬ SERVER ẢNH LỚN
+// =========================
+
 function loadMainImage(id, index = 0) {
 
     if (index >= artServers.length) {
@@ -34,16 +42,28 @@ function loadMainImage(id, index = 0) {
     mainImage.src = artServers[index](id);
 }
 
+
+// =========================
 // LẤY ID TƯỚNG TỪ URL
+// =========================
+
 const params = new URLSearchParams(window.location.search);
 const currentHeroId = Number(params.get("id"));
 
+
+// =========================
 // TÌM THÔNG TIN TƯỚNG
+// =========================
+
 const hero = window.HEROES.find(
     item => item.id === currentHeroId
 );
 
+
+// =========================
 // KIỂM TRA TƯỚNG
+// =========================
+
 if (!hero) {
 
     heroName.textContent = "Không tìm thấy tướng";
@@ -51,9 +71,16 @@ if (!hero) {
 
     skinStrip.innerHTML = "";
 
+    if (skinButtonsSection) {
+        skinButtonsSection.hidden = true;
+    }
+
 } else {
 
+    // =========================
     // CẬP NHẬT THÔNG TIN
+    // =========================
+
     heroName.textContent = hero.name;
 
     heroIdText.textContent =
@@ -62,12 +89,20 @@ if (!hero) {
     document.title =
         `${hero.name} · Art Library`;
 
+
+    // =========================
     // HIỂN THỊ ẢNH SKIN MẶC ĐỊNH
+    // =========================
+
     loadMainImage(`${hero.id}00`);
 
     mainImage.alt = `${hero.name} Splash Art`;
 
+
+    // =========================
     // TẠO DANH SÁCH SKIN
+    // =========================
+
     for (let i = 0; i < hero.totalSkins; i++) {
 
         // ID SKIN LUÔN CÓ 2 CHỮ SỐ
@@ -77,22 +112,30 @@ if (!hero) {
         const artId = `${hero.id}${skinId}`;
 
         // ID THUMBNAIL
-        // BỎ SỐ 0 Ở ĐẦU SKIN
         const thumbId = `30${hero.id}${i}`;
 
-        // TẠO CARD
+
+        // =========================
+        // TẠO CARD THUMBNAIL
+        // =========================
+
         const card = document.createElement("button");
 
         card.className = "skin-card";
         card.type = "button";
         card.dataset.artId = artId;
 
+
         // SKIN ĐẦU TIÊN ĐƯỢC CHỌN
         if (i === 0) {
             card.classList.add("active");
         }
 
+
+        // =========================
         // TẠO ẢNH THUMBNAIL
+        // =========================
+
         const img = document.createElement("img");
 
         img.className = "skin-thumb";
@@ -104,15 +147,21 @@ if (!hero) {
 
         img.loading = "lazy";
 
+
         // ẢNH THAY THẾ KHI THUMBNAIL BỊ LỖI
         img.onerror = function () {
             this.onerror = null;
             this.src = "assets/images/no-image.png";
         };
 
+
         card.appendChild(img);
 
+
+        // =========================
         // NHẤN ĐỂ CHUYỂN ẢNH LỚN
+        // =========================
+
         card.addEventListener("click", () => {
 
             loadMainImage(artId);
@@ -120,100 +169,233 @@ if (!hero) {
             mainImage.alt =
                 `${hero.name} Skin ${skinId}`;
 
+
             // XÓA ACTIVE CŨ
             skinStrip.querySelectorAll(".skin-card")
                 .forEach(item => {
                     item.classList.remove("active");
                 });
 
+
             // CHỌN SKIN MỚI
             card.classList.add("active");
         });
+
 
         // THÊM VÀO GIAO DIỆN
         skinStrip.appendChild(card);
     }
 }
 
-/* =========================
-   TỰ ĐỘNG TÌM NÚT TRANG PHỤC
-========================= */
 
+// ==================================================
+// TỰ ĐỘNG TÌM NÚT TRANG PHỤC VÀ CÁC THÀNH PHẦN
+// ==================================================
+
+
+// =========================
 // 4 SERVER ẢNH NÚT TRANG PHỤC
+// =========================
+
 const skinButtonServers = [
-    id => `https://dl.ops.kgtw.garenanow.com/CHT/ButtonIntro/${id}/bg.jpg`,
-    id => `https://dl.ops.kgth.garenanow.com/TH/ButtonIntro/${id}/bg.jpg`,
-    id => `https://dl.ops.kgvn.garenanow.com/hok/VN/ButtonIntro/${id}/bg.jpg`,
-    id => `https://dl.ops.kgid.garenanow.com/ID/ButtonIntro/${id}/bg.jpg`
+    id => `https://dl.ops.kgtw.garenanow.com/CHT/ButtonIntro/${id}/`,
+    id => `https://dl.ops.kgth.garenanow.com/TH/ButtonIntro/${id}/`,
+    id => `https://dl.ops.kgvn.garenanow.com/hok/VN/ButtonIntro/${id}/`,
+    id => `https://dl.ops.kgid.garenanow.com/ID/ButtonIntro/${id}/`
 ];
 
-// KIỂM TRA ẢNH TRÊN TỪNG SERVER
-function checkSkinButtonImage(id, serverIndex = 0) {
+
+// =========================
+// 4 LOẠI THÀNH PHẦN NÚT
+// =========================
+
+const skinComponentTypes = [
+    {
+        file: "CustomJoyStick_AttackBtn.png",
+        name: "Attack Button"
+    },
+    {
+        file: "CustomJoyStick_RockingBar.png",
+        name: "Rocking Bar"
+    },
+    {
+        file: "CustomJoyStick_RockingBg.png",
+        name: "Rocking Background"
+    },
+    {
+        file: "CustomJoyStick_RockingArrow.png",
+        name: "Rocking Arrow"
+    }
+];
+
+
+// =========================
+// CACHE BUSTER THEO NGÀY
+// =========================
+
+function getImageCacheKey() {
+
+    const today = new Date();
+
+    return (
+        today.getFullYear() +
+        String(today.getMonth() + 1).padStart(2, "0") +
+        String(today.getDate()).padStart(2, "0")
+    );
+}
+
+
+// =========================
+// KIỂM TRA ẢNH TRÊN 4 SERVER
+// TỰ FALLBACK SERVER TIẾP THEO
+// =========================
+
+function checkSkinButtonImage(id, fileName) {
 
     return new Promise(resolve => {
 
-        // ĐÃ THỬ HẾT SERVER
-        if (serverIndex >= skinButtonServers.length) {
-            resolve(null);
-            return;
+        let serverIndex = 0;
+
+        function tryNextServer() {
+
+            // ĐÃ THỬ HẾT 4 SERVER
+            if (serverIndex >= skinButtonServers.length) {
+                resolve(null);
+                return;
+            }
+
+            const imageUrl =
+                skinButtonServers[serverIndex](id) +
+                fileName +
+                `?v=${getImageCacheKey()}`;
+
+            serverIndex++;
+
+            const img = new Image();
+
+            img.onload = function () {
+                // Trả về URL có cache-buster
+                resolve(imageUrl);
+            };
+
+            img.onerror = function () {
+                // Server hiện tại không có ảnh
+                // Thử server tiếp theo
+                tryNextServer();
+            };
+
+            img.src = imageUrl;
         }
 
-        const imageUrl = skinButtonServers[serverIndex](id);
-
-        const img = new Image();
-
-        img.onload = function () {
-            resolve(imageUrl);
-        };
-
-        img.onerror = function () {
-            // SERVER HIỆN TẠI KHÔNG CÓ
-            // THỬ SERVER TIẾP THEO
-            checkSkinButtonImage(
-                id,
-                serverIndex + 1
-            ).then(resolve);
-        };
-
-        // CHỐNG CACHE ẢNH LỖI CŨ THEO NGÀY
-        const today = new Date();
-
-        const dateKey =
-            `${today.getFullYear()}${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}`;
-
-        img.src = `${imageUrl}?v=${dateKey}`;
+        tryNextServer();
     });
 }
 
-// TẠO ẢNH NÚT TRANG PHỤC
-function createSkinButtonImage(id, imageUrl) {
+
+// =========================
+// TẠO CARD NÚT TRANG PHỤC
+// GỒM BG + 4 Ô THÀNH PHẦN
+// =========================
+
+function createSkinButtonImage(id, bannerUrl, componentUrls) {
 
     const card = document.createElement("div");
 
     card.className = "skin-button-card";
 
-    const img = document.createElement("img");
 
-    img.src = imageUrl;
-    img.alt = `${hero.name} - Nút Trang Phục ${id}`;
-    img.loading = "lazy";
+    // =========================
+    // ẢNH BG.Jpg
+    // =========================
 
-    card.appendChild(img);
+    const banner = document.createElement("img");
 
-    skinButtonsGrid.appendChild(card);
+    banner.className = "skin-button-banner";
+
+    banner.src = bannerUrl;
+
+    banner.alt =
+        `${hero.name} - Nút Trang Phục ${id}`;
+
+    banner.loading = "lazy";
+
+    card.appendChild(banner);
+
+
+    // =========================
+    // KHU VỰC 4 Ô VUÔNG
+    // =========================
+
+    const componentsGrid = document.createElement("div");
+
+    componentsGrid.className = "skin-components-grid";
+
+
+    // TẠO ĐỦ 4 Ô
+    skinComponentTypes.forEach((component, index) => {
+
+        const slot = document.createElement("div");
+
+        slot.className = "skin-component-slot";
+        slot.title = component.name;
+
+
+        // Nếu có ảnh thì hiển thị ảnh
+        const componentUrl = componentUrls[index];
+
+        if (componentUrl) {
+
+            const image = document.createElement("img");
+
+            image.className = "skin-component-image";
+
+            image.src = componentUrl;
+
+            image.alt =
+                `${hero.name} ${id} - ${component.name}`;
+
+            image.loading = "lazy";
+
+            slot.appendChild(image);
+        }
+
+
+        // Nếu không có ảnh thì ô vẫn giữ chỗ trống
+        componentsGrid.appendChild(slot);
+    });
+
+
+    card.appendChild(componentsGrid);
+
+    return card;
 }
 
-// QUÉT ID SKIN
+
+// =========================
+// QUÉT ID SKIN VÀ TẢI NÚT
+// =========================
+
 async function loadSkinButtons() {
 
-    if (!hero) return;
+    if (
+        !hero ||
+        !skinButtonsSection ||
+        !skinButtonsGrid
+    ) {
+        return;
+    }
+
 
     skinButtonsGrid.innerHTML = "";
     skinButtonsSection.hidden = true;
 
+
+    // =========================
+    // TẠO DANH SÁCH ID SKIN
+    // =========================
+
     const skinIds = [];
 
-    // TẠO DANH SÁCH ID
     for (let i = 0; i < hero.totalSkins; i++) {
 
         const skinId = String(i).padStart(2, "0");
@@ -223,8 +405,19 @@ async function loadSkinButtons() {
         skinIds.push(buttonId);
     }
 
-    // GIỚI HẠN 5 YÊU CẦU CÙNG LÚC
+
+    // =========================
+    // LƯU KẾT QUẢ THEO THỨ TỰ
+    // =========================
+
+    const results = new Array(skinIds.length);
+
     let currentIndex = 0;
+
+
+    // =========================
+    // WORKER QUÉT SKIN
+    // =========================
 
     async function worker() {
 
@@ -234,21 +427,56 @@ async function loadSkinButtons() {
 
             const buttonId = skinIds[index];
 
-            const imageUrl =
-                await checkSkinButtonImage(buttonId);
 
-            // CHỈ HIỂN THỊ KHI ẢNH TỒN TẠI
-            if (imageUrl) {
+            // =========================
+            // KIỂM TRA BG.Jpg
+            // =========================
 
-                createSkinButtonImage(
+            const bannerUrl =
+                await checkSkinButtonImage(
                     buttonId,
-                    imageUrl
+                    "bg.jpg"
                 );
 
-                skinButtonsSection.hidden = false;
+
+            // Không có ảnh BG thì bỏ qua skin
+            if (!bannerUrl) {
+
+                results[index] = null;
+
+                continue;
             }
+
+
+            // =========================
+            // KIỂM TRA 4 THÀNH PHẦN
+            // =========================
+
+            const componentUrls = await Promise.all(
+
+                skinComponentTypes.map(async component => {
+
+                    return await checkSkinButtonImage(
+                        buttonId,
+                        component.file
+                    );
+                })
+            );
+
+
+            // LƯU KẾT QUẢ
+            results[index] = {
+                id: buttonId,
+                bannerUrl: bannerUrl,
+                componentUrls: componentUrls
+            };
         }
     }
+
+
+    // =========================
+    // GIỚI HẠN 5 SKIN CÙNG LÚC
+    // =========================
 
     const workers = [];
 
@@ -257,7 +485,38 @@ async function loadSkinButtons() {
     }
 
     await Promise.all(workers);
+
+
+    // =========================
+    // HIỂN THỊ THEO ĐÚNG THỨ TỰ ID
+    // =========================
+
+    results.forEach(result => {
+
+        if (!result) return;
+
+        const card = createSkinButtonImage(
+            result.id,
+            result.bannerUrl,
+            result.componentUrls
+        );
+
+        skinButtonsGrid.appendChild(card);
+    });
+
+
+    // =========================
+    // HIỆN SECTION NẾU CÓ ẢNH
+    // =========================
+
+    if (results.some(result => result !== null)) {
+        skinButtonsSection.hidden = false;
+    }
 }
 
+
+// =========================
 // CHẠY TỰ ĐỘNG
+// =========================
+
 loadSkinButtons();
