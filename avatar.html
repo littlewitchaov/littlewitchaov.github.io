@@ -1,0 +1,172 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090912">
+
+  <title>Avatar | Little Witch AOV</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .archive-page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 16px;
+    }
+
+    .archive-title {
+      color: #dfc17d;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .archive-desc {
+      color: #aaa8ba;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .archive-search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #39364b;
+      background: #151521;
+      color: #fff;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .archive-item {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .archive-image {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+      background: #191927;
+      border: 1px solid #302d40;
+      box-sizing: border-box;
+    }
+
+    .archive-image.empty {
+      visibility: hidden;
+    }
+
+    .archive-name {
+      color: #bcb9ca;
+      font-size: 10px;
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .archive-status {
+      color: #aaa8ba;
+      text-align: center;
+      padding: 24px 0;
+      font-size: 13px;
+    }
+
+    @media (min-width: 700px) {
+      .archive-grid {
+        gap: 16px;
+      }
+
+      .archive-name {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">✦</span>
+    <span>
+      LITTLE WITCH
+      <small>AOV ARCHIVE</small>
+    </span>
+  </a>
+
+  <button class="menu-button"
+          aria-label="Mở menu"
+          aria-expanded="false">
+    ☰
+  </button>
+</header>
+
+<nav class="drawer" aria-hidden="true">
+  <button class="drawer-close" aria-label="Đóng menu">×</button>
+
+  <div class="drawer-brand">
+    LITTLE WITCH
+    <small>AOV ARCHIVE</small>
+  </div>
+
+  <a class="nav-link" href="index.html">
+    ⌂ <span>Trang chủ</span>
+  </a>
+
+  <a class="nav-link" href="art.html">
+    ▧ <span>Splash Art</span>
+  </a>
+
+  <a class="nav-link active" href="avatar.html">
+    ▧ <span>Avatar</span>
+  </a>
+
+  <a class="nav-link" href="frame.html">
+    ▧ <span>Frame</span>
+  </a>
+</nav>
+
+<div class="scrim"></div>
+
+<main class="archive-page" data-archive="avatar">
+
+  <h1 class="archive-title">AVATAR</h1>
+
+  <p class="archive-desc">
+    Thư viện Avatar · Arena of Valor
+  </p>
+
+  <input
+    class="archive-search"
+    type="search"
+    placeholder="Tìm Avatar theo ID..."
+    autocomplete="off"
+  >
+
+  <div class="archive-status">
+    Đang chuẩn bị danh sách Avatar...
+  </div>
+
+  <div class="archive-grid"></div>
+
+</main>
+
+<footer>
+  LITTLE WITCH AOV · FAN-MADE ARCHIVE
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/avatar-frame.js"></script>
+
+</body>
+</html>
