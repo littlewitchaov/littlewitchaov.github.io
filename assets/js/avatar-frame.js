@@ -30,7 +30,7 @@
     const list = [];
 
     // touxiang1 đến touxiang100
-    for (let i = 1; i <= 100; i++) {
+    for (let i = 1; i <= 43; i++) {
       list.push("touxiang" + i);
     }
 
