@@ -69,11 +69,17 @@ if (!hero) {
         img.className = "skin-thumb";
 
         img.src =
-            `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
+    `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
 
-        img.alt = `${hero.name} Skin ${skinId}`;
+img.alt = `${hero.name} Skin ${skinId}`;
 
-        img.loading = "lazy";
+img.loading = "lazy";
+
+// ẢNH THAY THẾ KHI THUMBNAIL BỊ LỖI
+img.onerror = function () {
+    this.onerror = null;
+    this.src = "assets/images/no-image.png";
+};
 
         card.appendChild(img);
 
