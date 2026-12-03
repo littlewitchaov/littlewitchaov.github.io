@@ -84,7 +84,7 @@
 
                 const script = document.createElement("script");
 
-                script.src = src;
+                script.src = src + "?v=20261203";
 
                 script.onload = resolve;
 
