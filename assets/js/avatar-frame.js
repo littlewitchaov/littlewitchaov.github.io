@@ -372,6 +372,6 @@ if (matches) {
     // =====================================================
 
     if (status) {
-        status.textContent = `Đã tạo danh sách ${ids.length} mục`;
+        status.textContent = `Danh sách ${ids.length} mục`;
     }
 });
