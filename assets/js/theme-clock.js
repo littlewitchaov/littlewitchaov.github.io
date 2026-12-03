@@ -40,34 +40,31 @@
 
 
     // Icon theme
-    function updateThemeIcon() {
+function updateThemeIcon() {
+    if (!themeButton) return;
 
-        if (!themeButton) return;
+    const isLight = document.body.classList.contains("light-theme");
 
-        const isLight = document.body.classList.contains(
-            "light-theme"
-        );
+    themeButton.textContent = isLight ? "☾" : "☀";
 
-        themeButton.textContent = isLight ? "☾" : "☀";
+    themeButton.setAttribute(
+        "aria-label",
+        isLight
+            ? "Chuyển sang chế độ tối"
+            : "Chuyển sang chế độ sáng"
+    );
 
-        themeButton.setAttribute(
-            "aria-label",
-            isLight
-                ? "Chuyển sang chế độ tối"
-                : "Chuyển sang chế độ sáng"
-        );
-        const themeColor = document.querySelector(
-    'meta[name="theme-color"]'
-);
+    const themeColor = document.querySelector(
+        'meta[name="theme-color"]'
+    );
 
-themeColor?.setAttribute(
-    "content",
-    isLight ? "#f8f7fb" : "#090912"
-);
+    themeColor?.setAttribute(
+        "content",
+        isLight ? "#f8f7fb" : "#090912"
+    );
+}
 
-    }
-
-    updateThemeIcon();
+updateThemeIcon();
 
 
     // Chuyển sáng / tối
