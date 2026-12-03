@@ -1,0 +1,143 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090912">
+
+  <title>Bảng Thông Báo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .archive-page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 16px;
+    }
+
+    .archive-title {
+      color: #dfc17d;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .archive-desc {
+      color: #aaa8ba;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .archive-search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #39364b;
+      background: #151521;
+      color: #fff;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    /* Danh sách bảng thông báo */
+    .billboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .billboard-item {
+      min-width: 0;
+    }
+
+    /* Tên nằm phía trên ảnh */
+    .billboard-name {
+      color: #dfc17d;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Ảnh ngang 400 x 160 */
+    .billboard-image {
+      width: 100%;
+      aspect-ratio: 400 / 160;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+      background: #191927;
+      border: 1px solid #302d40;
+      box-sizing: border-box;
+    }
+
+    .billboard-image.empty {
+      visibility: hidden;
+    }
+
+    .archive-status {
+      color: #aaa8ba;
+      text-align: center;
+      padding: 24px 0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .billboard-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .billboard-name {
+        font-size: 12px;
+      }
+    }
+
+    @media (min-width: 700px) {
+      .billboard-grid {
+        gap: 22px;
+      }
+
+      .billboard-name {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="archive-page" data-archive="billboard">
+
+  <h1 class="archive-title">BẢNG THÔNG BÁO</h1>
+
+  <p class="archive-desc">
+    Thư viện Bảng Thông Báo
+  </p>
+
+  <input
+    class="archive-search"
+    type="search"
+    placeholder="Tìm Bảng Thông Báo theo ID hoặc tên..."
+    autocomplete="off"
+  >
+
+  <div class="archive-status">
+    Đang chuẩn bị danh sách Bảng Thông Báo...
+  </div>
+
+  <div class="billboard-grid"></div>
+
+</main>
+
+<footer>
+  LITTLE WITCH AOV
+</footer>
+
+<script src="assets/js/avatar-frame.js"></script>
+<script src="assets/js/header-loader.js"></script>
+
+</body>
+</html>
