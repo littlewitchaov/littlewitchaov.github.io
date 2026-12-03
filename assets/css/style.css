@@ -1811,3 +1811,57 @@ body.light-theme .drawer-profile img {
     }
 
 }
+
+/* Billboard: 2 bảng thông báo mỗi hàng */
+.billboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    width: 100%;
+}
+
+/* Mỗi bảng thông báo */
+.billboard-item {
+    min-width: 0;
+    display: block;
+}
+
+/* Tên nằm phía trên ảnh */
+.billboard-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e3c98b;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Ảnh ngang 400 x 160 */
+.billboard-image {
+    width: 100%;
+    aspect-ratio: 400 / 160;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+}
+
+/* Giữ ô trống khi không có ảnh */
+.billboard-item.empty {
+    display: block !important;
+}
+
+.billboard-item.empty .billboard-image {
+    visibility: hidden;
+}
+
+/* Điện thoại vẫn giữ 2 cột */
+@media (max-width: 600px) {
+    .billboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .billboard-name {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+}
