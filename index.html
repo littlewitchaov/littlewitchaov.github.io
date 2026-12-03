@@ -18,9 +18,286 @@
   <link
     rel="stylesheet"
     href="assets/css/style.css">
+
+  <!-- ================= STARTUP CHECK ================= -->
+
+  <script>
+    try {
+      if (!sessionStorage.getItem("littleWitchStartupShown")) {
+        sessionStorage.setItem("littleWitchStartupShown", "true");
+
+        document.documentElement.classList.add("show-startup");
+      }
+    } catch (error) {
+      // Nếu trình duyệt chặn sessionStorage,
+      // website vẫn hoạt động bình thường.
+    }
+  </script>
+
+  <!-- ================= STARTUP STYLE ================= -->
+
+  <style>
+    /* MÀN HÌNH KHỞI ĐỘNG */
+
+    #startupScreen {
+      position: fixed;
+      inset: 0;
+
+      z-index: 999999;
+
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+
+      background:
+        radial-gradient(
+          circle at center,
+          #17172b 0%,
+          #090912 65%,
+          #05050a 100%
+        );
+
+      opacity: 1;
+
+      visibility: visible;
+
+      transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+    }
+
+
+    /* CHỈ HIỆN KHI LẦN ĐẦU MỞ WEBSITE */
+
+    html.show-startup #startupScreen {
+      display: flex;
+    }
+
+
+    /* AVATAR CONTAINER */
+
+    .startup-avatar-wrapper {
+      position: relative;
+
+      width: 150px;
+      height: 150px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 28px;
+    }
+
+
+    /* VIỀN XOAY */
+
+    .startup-avatar-ring {
+      position: absolute;
+
+      inset: -9px;
+
+      border-radius: 50%;
+
+      background:
+        conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          #8b5cf6 45deg,
+          #ec4899 90deg,
+          #ffffff 135deg,
+          #8b5cf6 180deg,
+          transparent 225deg,
+          #ec4899 270deg,
+          #8b5cf6 315deg,
+          transparent 360deg
+        );
+
+      animation: startupSpin 0.65s linear infinite;
+
+      filter:
+        drop-shadow(0 0 8px rgba(139, 92, 246, 0.8))
+        drop-shadow(0 0 18px rgba(236, 72, 153, 0.35);
+    }
+
+
+    /* LỚP CHE GIỮA VIỀN */
+
+    .startup-avatar-ring::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 4px;
+
+      border-radius: 50%;
+
+      background: #090912;
+    }
+
+
+    /* AVATAR */
+
+    .startup-avatar {
+      position: relative;
+
+      z-index: 2;
+
+      width: 140px;
+      height: 140px;
+
+      border-radius: 50%;
+
+      object-fit: cover;
+
+      border: 3px solid #090912;
+
+      box-shadow:
+        0 0 20px rgba(139, 92, 246, 0.35);
+    }
+
+
+    /* CHỮ ĐANG KHỞI ĐỘNG */
+
+    .startup-text {
+      margin: 0;
+
+      color: #ffffff;
+
+      font-size: 15px;
+
+      font-weight: 600;
+
+      letter-spacing: 4px;
+
+      text-align: center;
+
+      text-transform: uppercase;
+
+      animation: startupTextPulse 1s ease-in-out infinite;
+    }
+
+
+    /* DẤU CHẤM */
+
+    .startup-dots {
+      display: inline-block;
+
+      width: 24px;
+
+      text-align: left;
+    }
+
+
+    /* ANIMATION XOAY */
+
+    @keyframes startupSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+
+    /* ANIMATION CHỮ */
+
+    @keyframes startupTextPulse {
+      0% {
+        opacity: 0.45;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.45;
+      }
+    }
+
+
+    /* KHI KẾT THÚC KHỞI ĐỘNG */
+
+    #startupScreen.startup-hidden {
+      opacity: 0;
+
+      visibility: hidden;
+
+      pointer-events: none;
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 480px) {
+      .startup-avatar-wrapper {
+        width: 125px;
+        height: 125px;
+      }
+
+      .startup-avatar {
+        width: 115px;
+        height: 115px;
+      }
+
+      .startup-text {
+        font-size: 13px;
+
+        letter-spacing: 3px;
+      }
+    }
+
+
+    /* TÔN TRỌNG CÀI ĐẶT GIẢM CHUYỂN ĐỘNG */
+
+    @media (prefers-reduced-motion: reduce) {
+      .startup-avatar-ring {
+        animation-duration: 2s;
+      }
+
+      .startup-text {
+        animation: none;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
+
+<!-- ================= STARTUP SCREEN ================= -->
+
+<div id="startupScreen">
+
+  <!-- AVATAR + VIỀN XOAY -->
+
+  <div class="startup-avatar-wrapper">
+
+    <div class="startup-avatar-ring"></div>
+
+    <img
+      class="startup-avatar"
+      src="https://dl.ops.kgtw.garenanow.com/CHT/headicon/valorpass520.png"
+      alt="Little Witch Avatar">
+
+  </div>
+
+
+  <!-- TEXT -->
+
+  <p class="startup-text">
+
+    Đang khởi động<span class="startup-dots">...</span>
+
+  </p>
+
+</div>
+
 
 <!-- ================= MAIN ================= -->
 
@@ -33,6 +310,7 @@
 
 
     <!-- AVATAR -->
+
     <div class="profile-avatar">
 
       <img
@@ -41,7 +319,9 @@
 
     </div>
 
+
     <!-- INTRO -->
+
     <p class="profile-intro">
 
       Hi, I'm
@@ -49,8 +329,8 @@
     </p>
 
 
-
     <!-- NAME -->
+
     <h1>
 
       Little Witch AOV
@@ -60,8 +340,8 @@
     </h1>
 
 
-
     <!-- DESCRIPTION -->
+
     <p class="profile-description">
 
       Thư Viện Liên Quân
@@ -69,8 +349,8 @@
     </p>
 
 
-
     <!-- SCROLL HINT -->
+
     <p class="scroll-hint">
 
       Cuộn xuống để khám phá
@@ -78,7 +358,6 @@
       <span>👇</span>
 
     </p>
-
 
 
     <!-- ================= STATS ================= -->
@@ -125,6 +404,7 @@
 
 
     <!-- SECTION TITLE -->
+
     <div class="section-heading">
 
       <span></span>
@@ -136,6 +416,7 @@
 
 
     <!-- ART LIBRARY -->
+
     <a
       class="collection-card"
       href="art.html">
@@ -171,6 +452,7 @@
 
 
     <!-- AVATAR -->
+
     <a
       class="collection-card"
       href="avatar.html">
@@ -206,6 +488,7 @@
 
 
     <!-- FRAME -->
+
     <a
       class="collection-card"
       href="frame.html">
@@ -259,5 +542,38 @@
 <!-- ================= JAVASCRIPT ================= -->
 
 <script src="assets/js/header-loader.js"></script>
+
+
+<!-- ================= STARTUP TIMER ================= -->
+
+<script>
+  (function () {
+    const startupScreen = document.getElementById("startupScreen");
+
+    if (!startupScreen) return;
+
+    // Nếu không phải lần đầu mở website trong phiên,
+    // không hiển thị màn hình khởi động.
+    if (!document.documentElement.classList.contains("show-startup")) {
+      startupScreen.remove();
+      return;
+    }
+
+    // Hiển thị 2 giây rồi biến mất.
+    setTimeout(function () {
+      startupScreen.classList.add("startup-hidden");
+
+      document.documentElement.classList.remove("show-startup");
+
+      // Xóa màn hình khởi động sau khi animation kết thúc.
+      setTimeout(function () {
+        startupScreen.remove();
+      }, 500);
+
+    }, 2000);
+
+  })();
+</script>
+
 </body>
 </html>
