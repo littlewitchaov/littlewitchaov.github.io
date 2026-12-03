@@ -264,39 +264,6 @@
     }
 
 
-    /* ================= YOUTUBE PLAYER ================= */
-
-    #youtubeMusicPlayer {
-      position: fixed;
-
-      right: 15px;
-      bottom: 15px;
-
-      z-index: 99999;
-
-      width: 240px;
-      aspect-ratio: 16 / 9;
-
-      border-radius: 12px;
-      overflow: hidden;
-
-      background: #000;
-
-      box-shadow:
-        0 5px 25px rgba(0, 0, 0, 0.5);
-    }
-
-
-    #youtubeMusicPlayer iframe {
-      display: block;
-
-      width: 100%;
-      height: 100%;
-
-      border: 0;
-    }
-
-
     /* MOBILE */
 
     @media (max-width: 480px) {
@@ -397,7 +364,11 @@
 
 <!-- ================= YOUTUBE MUSIC ================= -->
 
-<div id="youtubeMusicPlayer"></div>
+<audio
+  id="backgroundMusic"
+  preload="auto"
+  loop>
+</audio>
 
 
 
@@ -782,6 +753,39 @@
 
 })();
 </script>
+
+
+(function () {
+
+  const music = document.getElementById("backgroundMusic");
+
+  if (!music) return;
+
+  // Đường dẫn file nhạc trong repository
+  music.src = "assets/music/background.mp3";
+
+  music.volume = 0.5;
+
+  let started = false;
+
+  function playMusic() {
+    if (started) return;
+
+    started = true;
+
+    music.play().catch(function () {
+      started = false;
+    });
+  }
+
+  // Chạm hoặc nhấn bất cứ đâu trên website
+  document.addEventListener(
+    "pointerdown",
+    playMusic,
+    { once: true }
+  );
+
+})();
 
 
 </body>
