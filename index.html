@@ -291,13 +291,6 @@
         letter-spacing: 1.5px;
       }
 
-      #youtubeMusicPlayer {
-        width: 180px;
-
-        right: 10px;
-        bottom: 10px;
-      }
-
     }
 
 
@@ -362,7 +355,7 @@
 
 
 
-<!-- ================= YOUTUBE MUSIC ================= -->
+<!-- ================= BACKGROUND MUSIC ================= -->
 
 <audio
   id="backgroundMusic"
@@ -624,17 +617,8 @@
   const startupScreen =
     document.getElementById("startupScreen");
 
-  const musicPlayer =
-    document.getElementById("youtubeMusicPlayer");
-
-
-  if (!musicPlayer) return;
-
-
-  // PLAYLIST YOUTUBE
-
-  const playlistID =
-    "PLu4qyzhrvh_r9KfkHy7bnlxTn2lLGU6tv";
+  const music =
+    document.getElementById("backgroundMusic");
 
 
   // ================= MUSIC =================
@@ -642,75 +626,63 @@
   let musicStarted = false;
 
 
-  function startMusic() {
+  if (music) {
 
-    // Không phát nhiều lần
+    // ĐƯỜNG DẪN FILE NHẠC
 
-    if (musicStarted) return;
+    music.src = "assets/music/background.mp3";
 
-    musicStarted = true;
-
-
-    // TẠO TRÌNH PHÁT YOUTUBE
-
-    const iframe = document.createElement("iframe");
+    music.volume = 0.5;
 
 
-    iframe.src =
-      "https://www.youtube.com/embed/videoseries" +
-      "?list=" + playlistID +
-      "&autoplay=1" +
-      "&playsinline=1" +
-      "&controls=1" +
-      "&rel=0";
+    function startMusic() {
+
+      if (musicStarted) {
+        return;
+      }
+
+      // Yêu cầu phát nhạc
+
+      const playPromise = music.play();
 
 
-    iframe.title =
-      "Little Witch AOV Music Playlist";
+      if (playPromise) {
+
+        playPromise.then(function () {
+
+          musicStarted = true;
+
+        }).catch(function (error) {
+
+          console.log("Không thể phát nhạc:", error);
+
+        });
+
+      }
+
+    }
 
 
-    iframe.allow =
-      "autoplay; encrypted-media; picture-in-picture";
+    // CHẠM BẤT CỨ ĐÂU TRÊN WEBSITE
 
-
-    iframe.referrerPolicy =
-      "strict-origin-when-cross-origin";
-
-
-    iframe.setAttribute(
-      "allowfullscreen",
-      ""
+    document.addEventListener(
+      "pointerdown",
+      startMusic
     );
-
-
-    // THÊM TRÌNH PHÁT VÀO WEBSITE
-
-    musicPlayer.appendChild(iframe);
 
   }
 
 
 
-  // ================= TOUCH WEBSITE =================
-
-  // Chạm bất cứ đâu trên trang để phát nhạc.
-  // Không phụ thuộc màn hình startup.
-
-  document.addEventListener(
-    "pointerdown",
-    startMusic,
-    { once: true }
-  );
-
-
-
   // ================= STARTUP =================
 
-  if (!startupScreen) return;
+  if (!startupScreen) {
+    return;
+  }
 
 
-  // Nếu không phải lần hiển thị startup,
-  // xóa startup nhưng vẫn giữ chức năng nhạc.
+  // Nếu startup không được kích hoạt,
+  // xóa màn hình khởi động.
 
   if (
     !document.documentElement.classList.contains(
@@ -723,7 +695,6 @@
     return;
 
   }
-
 
 
   // TỰ ĐỘNG ẨN STARTUP SAU 2 GIÂY
@@ -753,39 +724,6 @@
 
 })();
 </script>
-
-
-(function () {
-
-  const music = document.getElementById("backgroundMusic");
-
-  if (!music) return;
-
-  // Đường dẫn file nhạc trong repository
-  music.src = "assets/music/background.mp3";
-
-  music.volume = 0.5;
-
-  let started = false;
-
-  function playMusic() {
-    if (started) return;
-
-    started = true;
-
-    music.play().catch(function () {
-      started = false;
-    });
-  }
-
-  // Chạm hoặc nhấn bất cứ đâu trên website
-  document.addEventListener(
-    "pointerdown",
-    playMusic,
-    { once: true }
-  );
-
-})();
 
 
 </body>
