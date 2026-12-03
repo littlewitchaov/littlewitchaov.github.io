@@ -84,7 +84,7 @@ if (!hero) {
     heroName.textContent = hero.name;
 
     heroIdText.textContent =
-        `HERO · ID ${hero.id}`;
+        `ID ${hero.id}`;
 
     document.title =
         `${hero.name} · Art Library`;
