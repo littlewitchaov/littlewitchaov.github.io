@@ -294,7 +294,7 @@
     }
 
 
-    /* TÔN TRỌNG CÀI ĐẶT GIẢM CHUYỂN ĐỘNG */
+    /* GIẢM CHUYỂN ĐỘNG */
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -320,8 +320,6 @@
 
 <div id="startupScreen">
 
-  <!-- AVATAR + VIỀN XOAY -->
-
   <div class="startup-avatar-wrapper">
 
     <div class="startup-avatar-ring"></div>
@@ -334,21 +332,13 @@
   </div>
 
 
-  <!-- TEXT -->
-
   <p class="startup-text">
-
     Đang khởi động<span class="startup-dots">...</span>
-
   </p>
 
 
-  <!-- HƯỚNG DẪN -->
-
   <p class="startup-touch-text">
-
     Chạm bất kỳ đâu để phát nhạc
-
   </p>
 
 </div>
@@ -389,38 +379,29 @@
     <!-- INTRO -->
 
     <p class="profile-intro">
-
       Hi, I'm
-
     </p>
 
 
     <!-- NAME -->
 
     <h1>
-
       Little Witch AOV
-
       <span class="verified">✓</span>
-
     </h1>
 
 
     <!-- DESCRIPTION -->
 
     <p class="profile-description">
-
       Thư Viện Liên Quân
-
     </p>
 
 
     <!-- SCROLL HINT -->
 
     <p class="scroll-hint">
-
       Trang Website Chính Thức Của Quýt 🍊
-
     </p>
 
 
@@ -428,33 +409,20 @@
 
     <div class="profile-stats">
 
-
       <div>
-
         <strong>Tiktok</strong>
-
         <span>11.9k Followers</span>
-
       </div>
 
-
       <div>
-
         <strong>Facebook</strong>
-
         <span>89k Followers</span>
-
       </div>
-
 
       <div>
-
         <strong>From</strong>
-
         <span>Juy 2024</span>
-
       </div>
-
 
     </div>
 
@@ -485,13 +453,9 @@
       class="collection-card"
       href="art.html">
 
-
       <div class="collection-icon">
-
         ✧
-
       </div>
-
 
       <div class="collection-info">
 
@@ -503,13 +467,9 @@
 
       </div>
 
-
       <span class="collection-arrow">
-
         ↗
-
       </span>
-
 
     </a>
 
@@ -521,13 +481,9 @@
       class="collection-card"
       href="avatar.html">
 
-
       <div class="collection-icon">
-
         ◉
-
       </div>
-
 
       <div class="collection-info">
 
@@ -539,13 +495,9 @@
 
       </div>
 
-
       <span class="collection-arrow">
-
         ↗
-
       </span>
-
 
     </a>
 
@@ -557,13 +509,9 @@
       class="collection-card"
       href="frame.html">
 
-
       <div class="collection-icon">
-
         ▣
-
       </div>
-
 
       <div class="collection-info">
 
@@ -575,13 +523,9 @@
 
       </div>
 
-
       <span class="collection-arrow">
-
         ↗
-
       </span>
-
 
     </a>
 
@@ -593,9 +537,7 @@
   <!-- ================= FOOTER ================= -->
 
   <footer class="portfolio-footer">
-
     LITTLE WITCH AOV
-
   </footer>
 
 
@@ -621,105 +563,130 @@
     document.getElementById("backgroundMusic");
 
 
-  // ================= MUSIC =================
+  // ==========================================
+  // STARTUP SCREEN
+  // ==========================================
 
-  let musicStarted = false;
-
-
-  if (music) {
-
-    // ĐƯỜNG DẪN FILE NHẠC
-
-    music.src = "assets/music/background.mp3";
-
-    music.volume = 0.5;
-
-
-    function startMusic() {
-
-      if (musicStarted) {
-        return;
-      }
-
-      // Yêu cầu phát nhạc
-
-      const playPromise = music.play();
-
-
-      if (playPromise) {
-
-        playPromise.then(function () {
-
-          musicStarted = true;
-
-        }).catch(function (error) {
-
-          console.log("Không thể phát nhạc:", error);
-
-        });
-
-      }
-
-    }
-
-
-    // CHẠM BẤT CỨ ĐÂU TRÊN WEBSITE
-
-    document.addEventListener(
-      "pointerdown",
-      startMusic
+  const startupActive =
+    document.documentElement.classList.contains(
+      "show-startup"
     );
 
-  }
 
+  function hideStartup() {
 
-
-  // ================= STARTUP =================
-
-  if (!startupScreen) {
-    return;
-  }
-
-
-  // Nếu startup không được kích hoạt,
-  // xóa màn hình khởi động.
-
-  if (
-    !document.documentElement.classList.contains(
-      "show-startup"
-    )
-  ) {
-
-    startupScreen.remove();
-
-    return;
-
-  }
-
-
-  // TỰ ĐỘNG ẨN STARTUP SAU 2 GIÂY
-
-  setTimeout(function () {
+    if (!startupScreen) return;
 
     startupScreen.classList.add(
       "startup-hidden"
     );
-
 
     document.documentElement.classList.remove(
       "show-startup"
     );
 
 
-    // XÓA STARTUP SAU ANIMATION
+    // Xóa startup sau animation 0.5 giây
 
     setTimeout(function () {
 
-      startupScreen.remove();
+      if (startupScreen) {
+        startupScreen.remove();
+      }
 
     }, 500);
 
-  }, 2000);
+  }
+
+
+  // Nếu startup đang được bật
+
+  if (startupScreen && startupActive) {
+
+    // TỰ ĐỘNG TẮT SAU 2 GIÂY
+    // KHÔNG CẦN CHẠM MÀN HÌNH
+
+    setTimeout(function () {
+
+      hideStartup();
+
+    }, 2000);
+
+  } else if (startupScreen) {
+
+    // Nếu không cần startup thì xóa ngay
+
+    startupScreen.remove();
+
+  }
+
+
+
+  // ==========================================
+  // BACKGROUND MUSIC
+  // ==========================================
+
+  if (!music) return;
+
+
+  // File nhạc nền
+
+  music.src = "assets/music/background.mp3";
+
+  music.volume = 0.5;
+
+
+  let musicStarted = false;
+
+
+  function playBackgroundMusic() {
+
+    // Nếu loading vẫn đang hiện,
+    // không phát nhạc
+
+    if (
+      document.documentElement.classList.contains(
+        "show-startup"
+      )
+    ) {
+      return;
+    }
+
+
+    // Không phát lại nếu nhạc đã chạy
+
+    if (musicStarted) {
+      return;
+    }
+
+
+    music.play()
+      .then(function () {
+
+        musicStarted = true;
+
+      })
+      .catch(function (error) {
+
+        console.log(
+          "Không thể phát nhạc:",
+          error
+        );
+
+      });
+
+  }
+
+
+
+  // ==========================================
+  // CHẠM BẤT CỨ ĐÂU TRÊN TRANG CHỦ
+  // ==========================================
+
+  document.addEventListener(
+    "pointerdown",
+    playBackgroundMusic
+  );
 
 
 })();
