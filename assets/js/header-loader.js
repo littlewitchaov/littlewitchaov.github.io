@@ -64,7 +64,8 @@
         // Mở nhóm Avatar & Frame khi đang ở trang con
         if (
             currentPage === "avatar.html" ||
-            currentPage === "frame.html"
+            currentPage === "frame.html" ||
+            currentPage === "billboard.html"
         ) {
             const group = document.getElementById(
                 "avatar-frame-group"
