@@ -1,48 +1,33 @@
 
 (() => {
-    const menuButton = document.querySelector(".menu-button");
     const drawer = document.querySelector(".drawer");
     const scrim = document.querySelector(".scrim");
+    const menuButton = document.querySelector(".menu-button");
     const closeButton = document.querySelector(".drawer-close");
 
-    function setMenu(open) {
-        if (!drawer) return;
+    if (!drawer) return;
 
+    function setMenu(open) {
         drawer.classList.toggle("open", open);
         scrim?.classList.toggle("visible", open);
-
         drawer.setAttribute("aria-hidden", String(!open));
-
-        menuButton?.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
-
+        menuButton?.setAttribute("aria-expanded", String(open));
         document.body.classList.toggle("menu-open", open);
     }
 
-    // Mở / đóng menu
     menuButton?.addEventListener("click", () => {
         setMenu(!drawer.classList.contains("open"));
     });
 
-    // Nút X
-    closeButton?.addEventListener("click", () => {
-        setMenu(false);
-    });
+    closeButton?.addEventListener("click", () => setMenu(false));
+    scrim?.addEventListener("click", () => setMenu(false));
 
-    // Bấm nền tối để đóng
-    scrim?.addEventListener("click", () => {
-        setMenu(false);
-    });
+    // Xử lý điều hướng bằng capture phase
+    document.addEventListener("click", event => {
+        const link = event.target.closest(".drawer a[href]");
 
-    // Chọn mục trong Drawer
-    drawer?.addEventListener("click", event => {
-        const link = event.target.closest("a[href]");
+        if (!link || !drawer.classList.contains("open")) return;
 
-        if (!link) return;
-
-        // Giữ hành vi mở tab mới
         if (
             event.ctrlKey ||
             event.metaKey ||
@@ -52,28 +37,35 @@
             link.hasAttribute("download")
         ) return;
 
-        const url = new URL(link.href);
+        const url = new URL(link.href, location.href);
 
-        // Không can thiệp liên kết ngoài
         if (url.origin !== location.origin) return;
 
         event.preventDefault();
+        event.stopPropagation();
 
-        const destination = link.href;
+        const destination = url.href;
 
-        // Đóng Drawer trước
         setMenu(false);
 
-        // Chuyển trang sau khi animation hoàn tất
-        setTimeout(() => {
-            location.href = destination;
-        }, 280);
-    });
+        // Chờ Drawer trượt đóng xong
+        let navigated = false;
 
-    // Nhấn ESC để đóng
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            setMenu(false);
+        function navigate() {
+            if (navigated) return;
+            navigated = true;
+            location.href = destination;
         }
+
+        drawer.addEventListener("transitionend", event => {
+            if (event.propertyName === "transform") navigate();
+        }, { once: true });
+
+        // Dự phòng cho Safari
+        setTimeout(navigate, 350);
+    }, true);
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setMenu(false);
     });
 })();
