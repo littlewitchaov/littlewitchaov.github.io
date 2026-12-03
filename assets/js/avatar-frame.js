@@ -1,152 +1,300 @@
 
-(() => {
-  const page = document.querySelector("[data-archive]");
-  if (!page) return;
+document.addEventListener("DOMContentLoaded", () => {
+    const archive = document.querySelector("[data-archive]");
 
-  const type = page.dataset.archive;
-  const grid = page.querySelector(".archive-grid");
-  const search = page.querySelector(".archive-search");
-  const status = page.querySelector(".archive-status");
+    if (!archive) return;
 
-  // Các server ảnh theo thứ tự ưu tiên
-  const servers = {
-    avatar: [
-      id => `https://dl.ops.kgtw.garenanow.com/CHT/headicon/${id}.png`,
-      id => `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadicon/${id}.png`,
-      id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadIcon/${id}.png`,
-      id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadIcon/${id}.png`
-    ],
+    const type = archive.dataset.archive;
 
-    frame: [
-      id => `https://dl.ops.kgtw.garenanow.com/CHT/PlayerHeadFrame/${id}.png`,
-      id => `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadFrame/${id}.png`,
-      id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadFrame/${id}.png`,
-      id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadFrame/${id}.png`
-    ]
-  };
+    const grid = archive.querySelector(
+        ".archive-grid, .billboard-grid"
+    );
 
-  // Tạo danh sách ID Avatar
-  function createAvatars() {
-    const list = [];
+    const search = archive.querySelector(
+        ".archive-search, #billboardSearch"
+    );
 
-    // touxiang1 đến touxiang100
+    const status = archive.querySelector(
+        ".archive-status, #billboardStatus"
+    );
+
+    if (!grid) return;
+
+    // =====================================================
+    // TÊN BẢNG THÔNG BÁO
+    // Chưa có tên thì tự hiển thị ID
+    // =====================================================
+
+    const billboardNames = {
+        // "bobao1": "Tên bảng thông báo",
+        // "bobao2": "Tên bảng thông báo",
+        // "bobao3": "Tên bảng thông báo",
+    };
+
+
+    // =====================================================
+    // SERVER ẢNH AVATAR
+    // =====================================================
+
+    const avatarServers = [
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/headicon/${id}.png`,
+        id => `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadicon/${id}.png`,
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadIcon/${id}.png`,
+        id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadIcon/${id}.png`
+    ];
+
+
+    // =====================================================
+    // SERVER ẢNH FRAME
+    // =====================================================
+
+    const frameServers = [
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/PlayerHeadFrame/${id}.png`,
+        id => `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadFrame/${id}.png`,
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadFrame/${id}.png`,
+        id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadFrame/${id}.png`
+    ];
+
+
+    // =====================================================
+    // SERVER ẢNH BẢNG THÔNG BÁO
+    // =====================================================
+
+    const billboardServers = [
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/BoBao/${id}.png`,
+        id => `https://dl.ops.kgth.garenanow.com/TH/BoBao/${id}.png`,
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/BoBao/${id}.png`,
+        id => `https://dl.ops.kgid.garenanow.com/ID/BoBao/${id}.png`
+    ];
+
+
+    // =====================================================
+    // DANH SÁCH ID AVATAR
+    // =====================================================
+
+    const avatarIds = [];
+
+    // Avatar thường
     for (let i = 1; i <= 43; i++) {
-      list.push("touxiang" + i);
+        avatarIds.push(`touxiang${i}`);
     }
 
-    // valorpass01 đến valorpass1500
+    // Avatar Valor Pass
+    // ID không thêm số 0 phía trước
     for (let i = 1; i <= 1500; i++) {
-      const number = String(i).padStart(2, "0");
-      list.push("valorpass" + number);
+        avatarIds.push(`valorpass${i}`);
     }
 
-    return list;
-  }
 
-  // Tạo danh sách ID Frame
-  function createFrames() {
-    const list = [];
+    // =====================================================
+    // DANH SÁCH ID FRAME
+    // =====================================================
 
-    // chushi_HeadFrame101 đến 104
+    const frameIds = [];
+
+    // Frame khởi đầu
     for (let i = 101; i <= 104; i++) {
-      list.push("chushi_HeadFrame" + i);
+        frameIds.push(`chushi_HeadFrame${i}`);
     }
 
-    // huodong_HeadFrame201 đến 630
+    // Frame hoạt động
     for (let i = 201; i <= 630; i++) {
-      list.push("huodong_HeadFrame" + i);
+        frameIds.push(`huodong_HeadFrame${i}`);
     }
 
-    // pifu_HeadFrame201 đến 630
+    // Frame skin
     for (let i = 201; i <= 630; i++) {
-      list.push("pifu_HeadFrame" + i);
+        frameIds.push(`pifu_HeadFrame${i}`);
     }
 
-    // HeadFrame630 đến HeadFrame2000
+    // Frame thường
     for (let i = 630; i <= 2000; i++) {
-      list.push("HeadFrame" + i);
+        frameIds.push(`HeadFrame${i}`);
     }
 
-    return list;
-  }
 
-  const ids = type === "avatar"
-    ? createAvatars()
-    : createFrames();
+    // =====================================================
+    // DANH SÁCH ID BẢNG THÔNG BÁO
+    // bobao1.png đến bobao100.png
+    // =====================================================
 
-  const urlBuilders = servers[type];
+    const billboardIds = [];
 
-  // Tạo một ô ảnh
-  function createItem(id) {
-    const item = document.createElement("div");
-    item.className = "archive-item";
-    item.dataset.id = id.toLowerCase();
+    for (let i = 1; i <= 100; i++) {
+        billboardIds.push(`bobao${i}`);
+    }
 
-    const img = document.createElement("img");
-    img.className = "archive-image";
-    img.alt = id;
-    img.loading = "lazy";
-    img.decoding = "async";
 
-    const label = document.createElement("div");
-    label.className = "archive-name";
-    label.textContent = id;
+    // =====================================================
+    // CHỌN LOẠI DỮ LIỆU THEO TRANG
+    // =====================================================
 
-    item.appendChild(img);
-    item.appendChild(label);
+    let ids = [];
+    let servers = [];
 
-    // Thử lần lượt 4 server
-    let serverIndex = 0;
-
-    function tryNextServer() {
-      if (serverIndex >= urlBuilders.length) {
-        // Không server nào có ảnh: để ô trống
-        img.removeAttribute("src");
-        img.classList.add("empty");
+    if (type === "avatar") {
+        ids = avatarIds;
+        servers = avatarServers;
+    } else if (type === "frame") {
+        ids = frameIds;
+        servers = frameServers;
+    } else if (type === "billboard") {
+        ids = billboardIds;
+        servers = billboardServers;
+    } else {
         return;
-      }
-
-      const url = urlBuilders[serverIndex](id);
-      serverIndex++;
-
-      img.classList.remove("empty");
-      img.src = url;
     }
 
-    img.onerror = tryNextServer;
 
-    tryNextServer();
+    // =====================================================
+    // HIỂN THỊ TRẠNG THÁI
+    // =====================================================
 
-    return item;
-  }
+    if (status) {
+        status.textContent = `Đang tải ${ids.length} mục...`;
+    }
 
-  // Tạo danh sách ảnh
-  const fragment = document.createDocumentFragment();
 
-  ids.forEach(id => {
-    fragment.appendChild(createItem(id));
-  });
+    // =====================================================
+    // TẠO MỘT THẺ ẢNH
+    // =====================================================
 
-  grid.appendChild(fragment);
+    function createItem(id) {
+        const item = document.createElement("div");
 
-  status.textContent =
-    `Tổng cộng ${ids.length.toLocaleString("vi-VN")} ID`;
+        item.className = type === "billboard"
+            ? "archive-item billboard-item"
+            : "archive-item";
 
-  // Tìm kiếm theo ID
-  search.addEventListener("input", () => {
-    const keyword = search.value.trim().toLowerCase();
-    let visibleCount = 0;
+        item.dataset.id = id.toLowerCase();
 
-    grid.querySelectorAll(".archive-item").forEach(item => {
-      const matched = item.dataset.id.includes(keyword);
+        // Tên hiển thị
+        const name = document.createElement("div");
 
-      item.style.display = matched ? "" : "none";
+        name.className = type === "billboard"
+            ? "billboard-name"
+            : "archive-name";
 
-      if (matched) visibleCount++;
+        if (type === "billboard") {
+            name.textContent = billboardNames[id] || id;
+        } else {
+            name.textContent = id;
+        }
+
+        // Ảnh
+        const img = document.createElement("img");
+
+        img.className = type === "billboard"
+            ? "archive-image billboard-image"
+            : "archive-image";
+
+        img.alt = id;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        // Billboard có tên ở phía trên ảnh
+        if (type === "billboard") {
+            item.appendChild(name);
+        }
+
+        item.appendChild(img);
+
+        // =================================================
+        // THỬ SERVER ẢNH LẦN LƯỢT
+        // =================================================
+
+        let serverIndex = 0;
+
+        function loadImage() {
+            if (serverIndex >= servers.length) {
+                item.classList.add("empty");
+                item.style.display = "none";
+                return;
+            }
+
+            img.src = servers[serverIndex](id);
+            serverIndex++;
+        }
+
+        img.onerror = loadImage;
+
+        img.onload = () => {
+            item.classList.remove("empty");
+        };
+
+        loadImage();
+
+        return item;
+    }
+
+
+    // =====================================================
+    // TẠO TOÀN BỘ DANH SÁCH
+    // =====================================================
+
+    const fragment = document.createDocumentFragment();
+
+    ids.forEach(id => {
+        fragment.appendChild(createItem(id));
     });
 
-    status.textContent = keyword
-      ? `Tìm thấy ${visibleCount.toLocaleString("vi-VN")} kết quả`
-      : `Tổng cộng ${ids.length.toLocaleString("vi-VN")} ID`;
-  });
-})();
+    grid.innerHTML = "";
+    grid.appendChild(fragment);
+
+
+    // =====================================================
+    // TÌM KIẾM THEO ID / TÊN
+    // =====================================================
+
+    if (search) {
+        search.addEventListener("input", () => {
+            const keyword = search.value
+                .trim()
+                .toLowerCase();
+
+            const items = grid.querySelectorAll(".archive-item");
+
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const id = item.dataset.id || "";
+                const name = item.querySelector(
+                    ".billboard-name, .archive-name"
+                );
+
+                const title = name
+                    ? name.textContent.toLowerCase()
+                    : "";
+
+                const matches =
+                    id.includes(keyword) ||
+                    title.includes(keyword);
+
+                // Không hiện ảnh đã bị xác định là không tồn tại
+                const isMissing = item.classList.contains("empty");
+
+                if (matches && !isMissing) {
+                    item.style.display = "";
+                    visibleCount++;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            if (status) {
+                status.textContent = keyword
+                    ? `Tìm thấy ${visibleCount} mục`
+                    : `Đang hiển thị ${visibleCount} mục`;
+            }
+        });
+    }
+
+
+    // =====================================================
+    // CẬP NHẬT TRẠNG THÁI SAU KHI TẠO DANH SÁCH
+    // =====================================================
+
+    if (status) {
+        status.textContent = `Đã tạo danh sách ${ids.length} mục`;
+    }
+});
