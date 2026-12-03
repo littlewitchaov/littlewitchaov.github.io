@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================================
 
     const billboardNames = {
-        // "bobao1": "Tên bảng thông báo",
+        "bobao1": "Triệu Vân Thần Tài",
         // "bobao2": "Tên bảng thông báo",
         // "bobao3": "Tên bảng thông báo",
     };
