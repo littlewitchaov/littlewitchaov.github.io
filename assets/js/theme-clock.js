@@ -56,6 +56,14 @@
                 ? "Chuyển sang chế độ tối"
                 : "Chuyển sang chế độ sáng"
         );
+        const themeColor = document.querySelector(
+    'meta[name="theme-color"]'
+);
+
+themeColor?.setAttribute(
+    "content",
+    isLight ? "#f8f7fb" : "#090912"
+);
 
     }
 
