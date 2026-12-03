@@ -161,6 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createItem(id) {
         const item = document.createElement("div");
+        item.className = "archive-item billboard-item";
 
         item.className = type === "billboard"
             ? "archive-item billboard-item"
