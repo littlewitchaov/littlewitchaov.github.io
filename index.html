@@ -76,108 +76,124 @@
     }
 
 
-    /* AVATAR CONTAINER */
 
-    .startup-avatar-wrapper {
-      position: relative;
+/* AVATAR CONTAINER */
 
-      width: 150px;
-      height: 150px;
+.startup-avatar-wrapper {
+  position: relative !important;
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
+  width: 150px !important;
+  height: 150px !important;
 
-      margin-bottom: 28px;
-    }
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 
+  margin-bottom: 28px !important;
 
-    /* VIỀN XOAY */
-
-    .startup-avatar-ring {
-      position: absolute;
-
-      inset: -9px;
-
-      border-radius: 50%;
-
-      background:
-        conic-gradient(
-          from 0deg,
-          transparent 0deg,
-          #8b5cf6 45deg,
-          #ec4899 90deg,
-          #ffffff 135deg,
-          #8b5cf6 180deg,
-          transparent 225deg,
-          #ec4899 270deg,
-          #8b5cf6 315deg,
-          transparent 360deg
-        );
-
-      animation: startupSpin 0.65s linear infinite;
-
-      filter:
-        drop-shadow(0 0 8px rgba(139, 92, 246, 0.8))
-        drop-shadow(0 0 18px rgba(236, 72, 153, 0.35);
-    }
+  flex-shrink: 0;
+}
 
 
-    /* LỚP CHE GIỮA VIỀN */
+/* VIỀN XOAY */
 
-    .startup-avatar-ring::before {
-      content: "";
+.startup-avatar-ring {
+  position: absolute !important;
 
-      position: absolute;
+  inset: -7px !important;
 
-      inset: 4px;
+  width: auto !important;
+  height: auto !important;
 
-      border-radius: 50%;
+  border-radius: 50% !important;
 
-      background: #090912;
-    }
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #8b5cf6 45deg,
+    #ec4899 100deg,
+    #ffffff 150deg,
+    #8b5cf6 210deg,
+    transparent 270deg,
+    #ec4899 320deg,
+    transparent 360deg
+  ) !important;
+
+  /* Chỉ giữ phần viền, bỏ phần giữa */
+
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 5px),
+    #000 calc(100% - 4px)
+  );
+
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 5px),
+    #000 calc(100% - 4px)
+  );
+
+  animation: startupSpin 0.55s linear infinite !important;
+
+  filter:
+    drop-shadow(0 0 5px rgba(139, 92, 246, 0.9))
+    drop-shadow(0 0 12px rgba(236, 72, 153, 0.5));
+}
 
 
-    /* AVATAR */
+/* AVATAR */
 
-    .startup-avatar {
-      position: relative;
+#startupScreen img.startup-avatar {
+  position: relative !important;
 
-      z-index: 2;
+  z-index: 2 !important;
 
-      width: 140px;
-      height: 140px;
+  display: block !important;
 
-      border-radius: 50%;
+  width: 140px !important;
+  height: 140px !important;
 
-      object-fit: cover;
+  min-width: 140px !important;
+  min-height: 140px !important;
 
-      border: 3px solid #090912;
+  max-width: none !important;
+  max-height: none !important;
 
-      box-shadow:
-        0 0 20px rgba(139, 92, 246, 0.35);
-    }
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border-radius: 50% !important;
+
+  object-fit: cover !important;
+  object-position: center !important;
+
+  border: 3px solid #090912 !important;
+
+  box-sizing: border-box !important;
+
+  box-shadow:
+    0 0 20px rgba(139, 92, 246, 0.35) !important;
+}
 
 
-    /* CHỮ ĐANG KHỞI ĐỘNG */
+/* CHỮ ĐANG KHỞI ĐỘNG */
 
-    .startup-text {
-      margin: 0;
+.startup-text {
+  margin: 0 !important;
 
-      color: #ffffff;
+  color: #ffffff !important;
 
-      font-size: 15px;
+  font-size: 15px !important;
+  font-weight: 600 !important;
 
-      font-weight: 600;
+  letter-spacing: 3px !important;
 
-      letter-spacing: 4px;
+  text-align: center !important;
+  text-transform: uppercase !important;
 
-      text-align: center;
+  animation: startupTextPulse 1s ease-in-out infinite;
+}
 
-      text-transform: uppercase;
-
-      animation: startupTextPulse 1s ease-in-out infinite;
-    }
 
 
     /* DẤU CHẤM */
@@ -234,23 +250,29 @@
 
     /* MOBILE */
 
-    @media (max-width: 480px) {
-      .startup-avatar-wrapper {
-        width: 125px;
-        height: 125px;
-      }
+    
+@media (max-width: 480px) {
 
-      .startup-avatar {
-        width: 115px;
-        height: 115px;
-      }
+  .startup-avatar-wrapper {
+    width: 125px !important;
+    height: 125px !important;
+  }
 
-      .startup-text {
-        font-size: 13px;
+  #startupScreen img.startup-avatar {
+    width: 115px !important;
+    height: 115px !important;
 
-        letter-spacing: 3px;
-      }
-    }
+    min-width: 115px !important;
+    min-height: 115px !important;
+  }
+
+  .startup-text {
+    font-size: 13px !important;
+    letter-spacing: 2px !important;
+  }
+
+}
+
 
 
     /* TÔN TRỌNG CÀI ĐẶT GIẢM CHUYỂN ĐỘNG */
