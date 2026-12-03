@@ -279,14 +279,14 @@ if (serverIndex >= servers.length) {
                     title.includes(keyword);
 
                 // Không hiện ảnh đã bị xác định là không tồn tại
-                const isMissing = item.classList.contains("empty");
+                
+if (matches) {
+    item.style.display = "";
+    visibleCount++;
+} else {
+    item.style.display = "none";
+}
 
-                if (matches && !isMissing) {
-                    item.style.display = "";
-                    visibleCount++;
-                } else {
-                    item.style.display = "none";
-                }
             });
 
             if (status) {
