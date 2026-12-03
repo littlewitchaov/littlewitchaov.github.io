@@ -345,16 +345,6 @@
 
 
 
-<!-- ================= BACKGROUND MUSIC ================= -->
-
-<audio
-  id="backgroundMusic"
-  preload="auto"
-  loop>
-</audio>
-
-
-
 <!-- ================= MAIN ================= -->
 
 <main class="portfolio-home">
@@ -545,22 +535,19 @@
 
 
 
-<!-- ================= JAVASCRIPT ================= -->
+<!-- ================= HEADER LOADER ================= -->
 
 <script src="assets/js/header-loader.js"></script>
 
 
 
-<!-- ================= STARTUP TIMER + MUSIC ================= -->
+<!-- ================= STARTUP TIMER ================= -->
 
 <script>
 (function () {
 
   const startupScreen =
     document.getElementById("startupScreen");
-
-  const music =
-    document.getElementById("backgroundMusic");
 
 
   // ==========================================
@@ -599,12 +586,11 @@
   }
 
 
-  // Nếu startup đang được bật
+  // ==========================================
+  // TỰ ĐỘNG TẮT STARTUP SAU 2 GIÂY
+  // ==========================================
 
   if (startupScreen && startupActive) {
-
-    // TỰ ĐỘNG TẮT SAU 2 GIÂY
-    // KHÔNG CẦN CHẠM MÀN HÌNH
 
     setTimeout(function () {
 
@@ -619,75 +605,6 @@
     startupScreen.remove();
 
   }
-
-
-
-  // ==========================================
-  // BACKGROUND MUSIC
-  // ==========================================
-
-  if (!music) return;
-
-
-  // File nhạc nền
-
-  music.src = "assets/music/background.mp3";
-
-  music.volume = 0.5;
-
-
-  let musicStarted = false;
-
-
-  function playBackgroundMusic() {
-
-    // Nếu loading vẫn đang hiện,
-    // không phát nhạc
-
-    if (
-      document.documentElement.classList.contains(
-        "show-startup"
-      )
-    ) {
-      return;
-    }
-
-
-    // Không phát lại nếu nhạc đã chạy
-
-    if (musicStarted) {
-      return;
-    }
-
-
-    music.play()
-      .then(function () {
-
-        musicStarted = true;
-
-      })
-      .catch(function (error) {
-
-        console.log(
-          "Không thể phát nhạc:",
-          error
-        );
-
-      });
-
-  }
-
-
-
-  // ==========================================
-  // CHẠM BẤT CỨ ĐÂU TRÊN TRANG CHỦ
-  // ==========================================
-
-  document.addEventListener(
-    "pointerdown",
-    playBackgroundMusic
-  );
-
 
 })();
 </script>
