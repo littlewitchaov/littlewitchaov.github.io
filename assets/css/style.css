@@ -2155,10 +2155,10 @@ body.light-theme .outline-button {
     border-color: #b69a5d;
 }
 
+
 /* Chuyển màu mượt */
 body,
 body .topbar,
-body .drawer,
 body .profile-stats,
 body .collection-card,
 body .feature-card,
@@ -2169,4 +2169,13 @@ body .role-chip {
         color .25s ease,
         border-color .25s ease,
         box-shadow .25s ease;
+}
+
+/* Giữ animation trượt Drawer */
+body .drawer {
+    transition:
+        transform .25s ease,
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
 }
