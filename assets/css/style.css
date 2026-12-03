@@ -1911,3 +1911,262 @@ main[data-archive="billboard"] .archive-item.empty {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 }
+
+/* ==========================================
+   LITTLE WITCH AOV - LIGHT MODE FIX
+   ========================================== */
+
+html:has(body.light-theme) {
+    color-scheme: light;
+    background: #f4f3f8;
+}
+
+body.light-theme {
+    /* Hệ thống màu chính */
+    --bg: #f4f3f8;
+    --panel: #ffffff;
+    --panel2: #eeedf4;
+    --line: #dedbe8;
+
+    --text: #252333;
+    --muted: #777589;
+
+    --gold: #a98b4f;
+    --violet: #7964ad;
+
+    /* Các biến đang được sử dụng ở Homepage */
+    --accent: #b69a5d;
+    --accent-bg: #eee9f5;
+    --border: #dedbe8;
+    --card: #ffffff;
+
+    color-scheme: light;
+    background: #f4f3f8;
+    color: #252333;
+}
+
+/* Nền trang */
+body.light-theme {
+    background: #f4f3f8 !important;
+    color: #252333;
+}
+
+/* Header */
+body.light-theme .topbar {
+    background: rgba(248, 247, 251, .96);
+    border-bottom-color: #e3e0e9;
+}
+
+body.light-theme .brand {
+    color: #292638;
+}
+
+body.light-theme .brand small {
+    color: #898497;
+}
+
+body.light-theme .brand-mark {
+    color: #b69a5d;
+}
+
+body.light-theme .menu-button {
+    background: #ffffff;
+    color: #383047;
+    border-color: #ded9e8;
+}
+
+/* Homepage */
+body.light-theme .profile-hero h1,
+body.light-theme .profile-intro,
+body.light-theme .scroll-hint {
+    color: #292638;
+}
+
+body.light-theme .profile-description {
+    color: #777589;
+}
+
+body.light-theme .profile-avatar {
+    border-color: #b69a5d;
+    background: #ffffff;
+}
+
+/* Statistics */
+body.light-theme .profile-stats {
+    background: #ffffff;
+    border-color: #e1dce9;
+    box-shadow: 0 8px 28px rgba(40, 30, 65, .05);
+}
+
+body.light-theme .profile-stats div + div {
+    border-color: #e6e2ec;
+}
+
+body.light-theme .profile-stats strong {
+    color: #aa8d50;
+}
+
+body.light-theme .profile-stats span {
+    color: #555264;
+}
+
+/* Tiêu đề khám phá */
+body.light-theme .home-collections .section-heading h2 {
+    color: #aa8d50;
+}
+
+body.light-theme .home-collections .section-heading > span {
+    background: #b69a5d;
+}
+
+/* Các thẻ khám phá */
+body.light-theme .collection-card {
+    background: #ffffff;
+    border-color: #e2deea;
+    color: #292638;
+    box-shadow: 0 5px 20px rgba(40, 30, 65, .04);
+}
+
+body.light-theme .collection-card:hover {
+    border-color: #b69a5d;
+}
+
+body.light-theme .collection-icon {
+    background: #f0edf6;
+    color: #a98b4f;
+}
+
+body.light-theme .collection-info strong {
+    color: #292638;
+}
+
+body.light-theme .collection-info p {
+    color: #777589;
+}
+
+/* Footer */
+body.light-theme .portfolio-footer {
+    color: #898497;
+}
+
+/* Drawer */
+body.light-theme .drawer {
+    background: #f8f7fb;
+    border-color: #e3dfeb;
+}
+
+body.light-theme .drawer-close {
+    color: #292638;
+}
+
+body.light-theme .drawer-profile-info strong {
+    color: #292638;
+}
+
+body.light-theme .nav-link {
+    color: #555264;
+}
+
+body.light-theme .nav-link.active,
+body.light-theme .drawer-menu .nav-sublink.active {
+    background: #eeeaf5;
+    color: #8c7040;
+    border-color: #ded5e9;
+}
+
+body.light-theme .nav-sublink {
+    background: #ffffff;
+    color: #555264;
+    border-color: #e2deea;
+}
+
+/* Search và bộ lọc */
+body.light-theme .search-row,
+body.light-theme .archive-search {
+    background: #ffffff;
+    color: #292638;
+    border-color: #dedbe8;
+}
+
+body.light-theme .search-row input {
+    color: #292638;
+}
+
+body.light-theme .search-row input::placeholder {
+    color: #9290a0;
+}
+
+body.light-theme .role-chip {
+    background: #ffffff;
+    color: #625d70;
+    border-color: #e0dce8;
+}
+
+body.light-theme .role-chip.selected {
+    background: #eee9f5;
+    color: #80643a;
+    border-color: #b69a5d;
+}
+
+/* Tiêu đề và nội dung thư viện */
+body.light-theme .page-title h1 {
+    color: #292638;
+}
+
+body.light-theme .page-title p,
+body.light-theme .results-line {
+    color: #6f6b7e;
+}
+
+body.light-theme .archive-title {
+    color: #aa8d50;
+}
+
+body.light-theme .archive-desc,
+body.light-theme .archive-name,
+body.light-theme .archive-status {
+    color: #777589;
+}
+
+body.light-theme .archive-image,
+body.light-theme .skin-component-slot {
+    background: #eeedf4;
+    border-color: #dedbe8;
+}
+
+/* Đồng hồ */
+body.light-theme .clock-widget {
+    background: #ffffff;
+    border-color: #e8c5ae;
+    color: #393344;
+}
+
+body.light-theme .theme-toggle {
+    color: #df813f;
+}
+
+/* Nút và hiệu ứng */
+body.light-theme .primary-button {
+    color: #292638;
+}
+
+body.light-theme .outline-button {
+    color: #927341;
+    border-color: #b69a5d;
+}
+
+/* Chuyển màu mượt */
+body,
+body .topbar,
+body .drawer,
+body .profile-stats,
+body .collection-card,
+body .feature-card,
+body .search-row,
+body .role-chip {
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
