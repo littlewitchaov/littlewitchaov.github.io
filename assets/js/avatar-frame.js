@@ -206,11 +206,19 @@ document.addEventListener("DOMContentLoaded", () => {
         let serverIndex = 0;
 
         function loadImage() {
-            if (serverIndex >= servers.length) {
-                item.classList.add("empty");
-                item.style.display = "none";
-                return;
-            }
+            
+if (serverIndex >= servers.length) {
+    item.classList.add("empty");
+
+    // Giữ lại ô dù không có ảnh
+    item.style.display = "";
+
+    // Ẩn ảnh lỗi nhưng giữ nguyên khung
+    img.style.visibility = "hidden";
+
+    return;
+}
+
 
             img.src = servers[serverIndex](id);
             serverIndex++;
