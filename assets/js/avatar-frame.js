@@ -122,6 +122,18 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadFrame/${id}.png`,
         id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadFrame/${id}.png`
     ];
+    
+    
+        // =====================================================
+    // SERVER ẢNH EMOTE
+    // =====================================================
+
+    const emoteServers = [
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/ValorPass/InnerBattleEffect/${id}.png`,
+        id => `https://dl.ops.kgth.garenanow.com/TH/InnerBattleEffectNew/${id}.png`,
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/client/InnerBattleEffectNew/${id}.png`,
+        id => `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/.png${id}.png`
+    ];
 
 
     // =====================================================
@@ -179,6 +191,24 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 630; i <= 2000; i++) {
         frameIds.push(`HeadFrame${i}`);
     }
+    
+    
+    // =====================================================
+    // DANH SÁCH ID EMOTE
+    // =====================================================
+
+    const emoteIds = [];
+
+    // Avatar thường
+    for (let i = 41100; i <= 41900; i++) {
+        emoteIds.push(`${i}`);
+    }
+
+    // Avatar Valor Pass
+    // ID không thêm số 0 phía trước
+    for (let i = 1; i <= 1500; i++) {
+        avatarIds.push(`valorpass${i}`);
+    }
 
 
     // =====================================================
@@ -205,6 +235,9 @@ document.addEventListener("DOMContentLoaded", () => {
         servers = avatarServers;
     } else if (type === "frame") {
         ids = frameIds;
+        servers = frameServers;
+    } else if (type === "emote") {
+        ids = emoteIds;
         servers = frameServers;
     } else if (type === "billboard") {
         ids = billboardIds;
