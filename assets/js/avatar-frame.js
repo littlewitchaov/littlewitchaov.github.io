@@ -152,12 +152,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // DANH SÁCH ID AVATAR
     // =====================================================
 
-    const avatarIds = ["41600"];
+    const avatarIds = [];
 
     // Avatar thường
-    //for (let i = 1; i <= 43; i++) {
-        //avatarIds.push(`touxiang${i}`);
-    //}
+    for (let i = 1; i <= 43; i++) {
+        avatarIds.push(`touxiang${i}`);
+    }
 
     // Avatar Valor Pass
     // ID không thêm số 0 phía trước
@@ -197,12 +197,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // DANH SÁCH ID EMOTE
     // =====================================================
 
-    const emoteIds = [];
+    const emoteIds = ["41666"];
 
     // Emote thường
-    for (let i = 41100; i <= 41900; i++) {
-        emoteIds.push(`${i}`);
-    }
+    //for (let i = 41100; i <= 41900; i++) {
+        //emoteIds.push(`${i}`);
+    //}
 
 
     // =====================================================
