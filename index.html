@@ -560,30 +560,27 @@
     );
 
 
-  function hideStartup() {
+  
+function hideStartup() {
 
     if (!startupScreen) return;
 
-    startupScreen.classList.add(
-      "startup-hidden"
-    );
+    // Bắt đầu hiệu ứng mờ dần
+    startupScreen.classList.add("startup-hidden");
 
-    document.documentElement.classList.remove(
-      "show-startup"
-    );
-
-
-    // Xóa startup sau animation 0.5 giây
-
+    // Đợi hiệu ứng hoàn tất rồi mới xóa
     setTimeout(function () {
 
-      if (startupScreen) {
+        document.documentElement.classList.remove(
+            "show-startup"
+        );
+
         startupScreen.remove();
-      }
 
     }, 500);
 
-  }
+}
+
 
 
   // ==========================================
