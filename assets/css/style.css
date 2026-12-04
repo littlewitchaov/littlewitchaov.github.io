@@ -2585,3 +2585,238 @@ body:not(.light-theme) .skin-card.active {
 .skin-card .skin-thumb {
     background-color: transparent;
 }
+
+/* ==========================================
+   LITTLE WITCH - DRAWER REDESIGN
+   ROUNDED ICONS + LIGHT / DARK MODE
+========================================== */
+
+/* DARK MODE */
+.drawer {
+    --drawer-bg: #11111f;
+    --drawer-text: #bcb9ca;
+    --drawer-icon-bg: #242338;
+    --drawer-icon-border: #3c3850;
+    --drawer-icon-color: #c9b68e;
+    --drawer-active-bg: #28243a;
+    --drawer-active-border: #4a405c;
+    --drawer-active-text: #f3dcae;
+    --drawer-footer-border: #353147;
+    --drawer-footer-text: #eeeaf4;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--drawer-bg);
+    color: var(--drawer-text);
+
+    transition:
+        transform .25s ease,
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+/* PROFILE */
+.drawer-profile {
+    gap: 12px;
+    margin: 26px 0 27px;
+}
+
+.drawer-profile img {
+    width: 76px;
+    height: 76px;
+}
+
+/* MENU */
+.drawer-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* MENU ITEM */
+.drawer-menu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 45px;
+    padding: 7px 10px;
+    margin: 0;
+
+    border: 1px solid transparent;
+    border-radius: 13px;
+
+    color: var(--drawer-text);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+/* ROUNDED ICON BOX */
+.nav-icon {
+    width: 30px;
+    height: 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+    border: 1px solid var(--drawer-icon-border);
+
+    background: var(--drawer-icon-bg);
+    color: var(--drawer-icon-color);
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        color .25s ease;
+}
+
+/* SVG ICON */
+.nav-icon svg {
+    width: 16px;
+    height: 16px;
+
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ACTIVE ITEM */
+.drawer-menu .nav-link.active {
+    background: var(--drawer-active-bg);
+    border-color: var(--drawer-active-border);
+    color: var(--drawer-active-text);
+}
+
+.drawer-menu .nav-link.active .nav-icon {
+    background: var(--drawer-active-bg);
+    border-color: var(--drawer-active-border);
+    color: var(--drawer-active-text);
+}
+
+/* SUBMENU */
+.drawer-menu .nav-submenu {
+    padding: 6px 0 6px 41px;
+    gap: 6px;
+}
+
+.drawer-menu .nav-sublink {
+    font-size: 13px;
+    padding: 9px 11px;
+    border-radius: 10px;
+}
+
+/* ARROW */
+.drawer-menu .nav-arrow {
+    margin-left: auto;
+    font-size: 16px;
+}
+
+/* FOOTER */
+.drawer-footer {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-top: auto;
+    padding: 15px 3px 5px;
+
+    border-top: 1px solid var(--drawer-footer-border);
+
+    color: var(--drawer-footer-text);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .1px;
+
+    transition:
+        color .25s ease,
+        border-color .25s ease;
+}
+
+.drawer-footer img {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid var(--drawer-icon-border);
+}
+
+/* ==========================================
+   LIGHT MODE
+========================================== */
+
+body.light-theme .drawer {
+    --drawer-bg: #f8f7fb;
+    --drawer-text: #626071;
+    --drawer-icon-bg: #eeedf4;
+    --drawer-icon-border: #ded9e8;
+    --drawer-icon-color: #947a4d;
+    --drawer-active-bg: #eee9f5;
+    --drawer-active-border: #d8cce5;
+    --drawer-active-text: #927341;
+    --drawer-footer-border: #e2deea;
+    --drawer-footer-text: #292638;
+}
+
+/* LIGHT ACTIVE ICON */
+body.light-theme .drawer-menu .nav-link.active .nav-icon {
+    background: #e7e0f0;
+    border-color: #d8cce5;
+    color: #927341;
+}
+
+/* LIGHT SUBMENU */
+body.light-theme .drawer-menu .nav-sublink.active {
+    background: #eee9f5;
+    color: #927341;
+    border-color: #d8cce5;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+    .drawer {
+        padding: 28px 20px;
+    }
+
+    .drawer-profile img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .drawer-menu .nav-link {
+        min-height: 44px;
+        font-size: 13.5px;
+        padding: 6px 9px;
+    }
+
+    .nav-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .nav-icon svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .drawer-footer {
+        font-size: 14px;
+    }
+}
