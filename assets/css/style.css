@@ -2472,31 +2472,76 @@ body.light-theme .update-card {
     border-color: rgba(0, 0, 0, .12);
 }
 
-/* =========================================
-   CHARACTER HEADING - COMPACT VERSION
-========================================= */
 
+/* ==========================================
+   CHARACTER HEADING - COMPACT + LIGHT/DARK
+========================================== */
+
+/* DARK MODE */
 .character-heading {
+    text-align: center;
     padding: 12px 0 10px;
-    margin: 6px 0 0;
+    margin: 8px 0 0;
+
+    background: repeating-radial-gradient(
+        ellipse at center,
+        #202137 0,
+        #11111f 34%,
+        #0b0b14 70%
+    );
+
+    border-bottom: 1px solid #343247;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease;
 }
 
 .character-heading .ornament {
     font-size: 16px;
     line-height: 1;
     margin-bottom: 2px;
+    color: #b7a174;
 }
 
 .character-heading h1 {
     font-size: 36px;
     line-height: 1.1;
+    color: #e2cf9d;
     margin: 0;
     letter-spacing: 1px;
+    transition: color .25s ease;
 }
 
 .character-heading p {
     font-size: 9px;
     line-height: 1.2;
     letter-spacing: 2px;
+    color: #aaa5b7;
     margin: 4px 0 0;
+    transition: color .25s ease;
+}
+
+/* LIGHT MODE */
+body.light-theme .character-heading {
+    background: repeating-radial-gradient(
+        ellipse at center,
+        #ffffff 0,
+        #f0edf5 38%,
+        #e5e1ed 75%
+    );
+
+    border-bottom: 1px solid #d9d2e2;
+}
+
+body.light-theme .character-heading .ornament {
+    color: #a98b4f;
+}
+
+body.light-theme .character-heading h1 {
+    color: #a98b4f;
+}
+
+body.light-theme .character-heading p {
+    color: #777589;
 }
