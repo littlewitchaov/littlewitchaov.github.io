@@ -147,6 +147,17 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgid.garenanow.com/ID/BoBao/${id}.png`
     ];
 
+    // =====================================================
+    // SERVER ẢNH 
+    // =====================================================
+
+    const flowbornServers = [
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/Dimension/${id}.png`,
+        id => `https://dl.ops.kgth.garenanow.com/TH/Dimension/${id}.png`,
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/Dimension/${id}.png`,
+        id => `https://dl.ops.kgid.garenanow.com/ID/Dimension/${id}.png`
+    ];
+
 
     // =====================================================
     // DANH SÁCH ID AVATAR
@@ -206,6 +217,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================================
+    // DANH SÁCH ID FLOWBORN
+    // =====================================================
+
+    const avatarIds = [];
+
+    // Flowborn 1
+    for (let i = 1; i <= 100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+
+    // Flowborn 2
+    for (let i = 51000001; i <= 510000100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+
+
+    // =====================================================
     // DANH SÁCH ID BẢNG THÔNG BÁO
     // bobao1.png đến bobao100.png
     // =====================================================
@@ -236,6 +264,9 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (type === "billboard") {
         ids = billboardIds;
         servers = billboardServers;
+    } else if (type === "flowborn") {
+        ids = flowbornIds;
+        servers = flowbornServers;
     } else {
         return;
     }
