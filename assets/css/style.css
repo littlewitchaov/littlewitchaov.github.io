@@ -2868,3 +2868,13 @@ body.page-leaving {
         opacity: 1;
     }
 }
+
+/* =========================================
+   FIX BILLBOARD SEARCH
+   Cho phép JavaScript ẩn vật phẩm
+========================================= */
+
+main[data-archive="billboard"] .billboard-item[hidden],
+main[data-archive="billboard"] .archive-item[hidden] {
+    display: none !important;
+}
