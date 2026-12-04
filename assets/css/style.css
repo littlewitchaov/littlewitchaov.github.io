@@ -2545,3 +2545,43 @@ body.light-theme .character-heading h1 {
 body.light-theme .character-heading p {
     color: #777589;
 }
+
+
+/* ==========================================
+   SKIN ICON - LIGHT / DARK MODE
+========================================== */
+
+/* DARK MODE */
+.skin-card {
+    background: #191a2c;
+    border-color: #343249;
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .2s ease;
+}
+
+/* LIGHT MODE */
+body.light-theme .skin-card {
+    background: #ffffff;
+    border-color: #d9d5e3;
+}
+
+/* Icon đang được chọn */
+body.light-theme .skin-card.active {
+    background: #f3edf9;
+    border-color: #b69a5d;
+    box-shadow: 0 0 0 2px #b69a5d33;
+}
+
+/* DARK MODE - Icon đang được chọn */
+body:not(.light-theme) .skin-card.active {
+    background: #292338;
+    border-color: #e5cc91;
+}
+
+/* Ảnh bên trong giữ nguyên */
+.skin-card .skin-thumb {
+    background-color: transparent;
+}
