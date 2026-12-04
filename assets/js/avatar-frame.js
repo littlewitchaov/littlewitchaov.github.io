@@ -320,7 +320,7 @@ if (serverIndex >= servers.length) {
     item.style.display = "";
 
     // Ẩn ảnh lỗi nhưng giữ nguyên khung
-    img.style.visibility = "hidden";
+    img.style.display = "none";
 
     return;
 }
