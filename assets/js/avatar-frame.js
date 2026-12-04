@@ -157,6 +157,18 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgvn.garenanow.com/hok/VN/Dimension/${id}.png`,
         id => `https://dl.ops.kgid.garenanow.com/ID/Dimension/${id}.png`
     ];
+    
+    
+        // =====================================================
+    // SERVER ẢNH LINH BẢO
+    // =====================================================
+
+    const dimensionServers = [
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/Spriteling/Clothes/${id}.png`,
+        id => `https://dl.ops.kgth.garenanow.com/TH/Spriteling/Clothes/${id}.png`,
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/Spriteling/Clothes/${id}.png`,
+        id => `https://dl.ops.kgid.garenanow.com/ID/Spriteling/Clothes/${id}.png`
+    ];
 
 
     // =====================================================
@@ -231,6 +243,62 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 51000001; i <= 51000100; i++) {
         flowbornIds.push(`${i}`);
     }
+    
+    
+    // =====================================================
+    // DANH SÁCH ID LINH BẢO
+    // =====================================================
+
+    const dimensionIds = [];
+
+    // Linh Bảo 1
+    for (let i = 1; i <= 100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 2
+    for (let i = 500000; i <= 500200; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 3
+    for (let i = 504000; i <= 504100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 4
+    for (let i = 508000; i <= 508100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 5
+    for (let i = 512000; i <= 512100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 6
+    for (let i = 700000; i <= 700100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 7
+    for (let i = 704000; i <= 704100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 8
+    for (let i = 708000; i <= 708100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 9
+    for (let i = 709000; i <= 709100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 10
+    for (let i = 712000; i <= 712100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 11
+    for (let i = 10502000; i <= 10502100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // Linh Bảo 12
+    for (let i = 10509000; i <= 10509100; i++) {
+        dimensionIds.push(`${i}`);
+    }
 
 
     // =====================================================
@@ -267,6 +335,9 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (type === "flowborn") {
         ids = flowbornIds;
         servers = flowbornServers;
+    } else if (type === "dimension") {
+        ids = dimensionIds;
+        servers = dimensionServers;
     } else {
         return;
     }
