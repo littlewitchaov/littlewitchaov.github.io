@@ -199,15 +199,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const emoteIds = [];
 
-    // Avatar thường
+    // Emote thường
     for (let i = 41100; i <= 41900; i++) {
         emoteIds.push(`${i}`);
-    }
-
-    // Avatar Valor Pass
-    // ID không thêm số 0 phía trước
-    for (let i = 1; i <= 1500; i++) {
-        avatarIds.push(`valorpass${i}`);
     }
 
 
