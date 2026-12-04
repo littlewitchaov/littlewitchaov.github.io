@@ -2199,3 +2199,50 @@ body .drawer {
 body:not(.light-theme) [data-archive] .archive-image {
     border-color: #ffffff !important;
 }
+
+/* ==========================================
+   HEADER - FULL TRANSPARENT
+========================================== */
+
+/* Xóa hoàn toàn nền header */
+.topbar,
+body.light-theme .topbar {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+/* Đồng hồ trái - Menu phải */
+.topbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    flex: 1;
+}
+
+/* Không còn khoảng trống dành cho logo */
+.brand {
+    display: none !important;
+}
+
+/* Giữ đồng hồ ở bên trái */
+.clock-widget {
+    flex-shrink: 0;
+}
+
+/* Giữ menu ở bên phải */
+.menu-button {
+    flex-shrink: 0;
+    margin-left: auto;
+}
