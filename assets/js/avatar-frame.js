@@ -197,12 +197,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // DANH SÁCH ID EMOTE
     // =====================================================
 
-    const emoteIds = ["41666"];
+    const emoteIds = [];
 
     // Emote thường
-    //for (let i = 41100; i <= 41900; i++) {
-        //emoteIds.push(`${i}`);
-    //}
+    for (let i = 41100; i <= 41900; i++) {
+        emoteIds.push(`${i}`);
+    }
 
 
     // =====================================================
