@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     // =====================================================
-    // SERVER ẢNH 
+    // SERVER ẢNH FLOWBORN
     // =====================================================
 
     const flowbornServers = [
@@ -220,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // DANH SÁCH ID FLOWBORN
     // =====================================================
 
-    const avatarIds = [];
+    const flowbornIds = [];
 
     // Flowborn 1
     for (let i = 1; i <= 100; i++) {
