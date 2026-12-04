@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // DANH SÁCH ID AVATAR
     // =====================================================
 
-    const avatarIds = [41600];
+    const avatarIds = ["41600"];
 
     // Avatar thường
     //for (let i = 1; i <= 43; i++) {
