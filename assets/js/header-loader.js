@@ -67,7 +67,8 @@
             currentPage === "frame.html" ||
             currentPage === "emote.html" ||
             currentPage === "billboard.html" ||
-            currentPage === "flowborn.html"
+            currentPage === "flowborn.html" ||
+            currentPage === "dimension.html"
         ) {
             const group = document.getElementById(
                 "avatar-frame-group"
