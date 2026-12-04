@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgtw.garenanow.com/CHT/ValorPass/InnerBattleEffect/${id}.png`,
         id => `https://dl.ops.kgth.garenanow.com/TH/InnerBattleEffectNew/${id}.png`,
         id => `https://dl.ops.kgvn.garenanow.com/hok/VN/client/InnerBattleEffectNew/${id}.png`,
-        id => `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/.png${id}.png`
+        id => `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/${id}.png`
     ];
 
 
@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
         servers = frameServers;
     } else if (type === "emote") {
         ids = emoteIds;
-        servers = frameServers;
+        servers = emoteServers;
     } else if (type === "billboard") {
         ids = billboardIds;
         servers = billboardServers;
