@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Flowborn 2
-    for (let i = 51000001; i <= 510000100; i++) {
+    for (let i = 51000001; i <= 51000100; i++) {
         flowbornIds.push(`${i}`);
     }
 
