@@ -152,12 +152,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // DANH SÁCH ID AVATAR
     // =====================================================
 
-    const avatarIds = [];
+    const avatarIds = [41600];
 
     // Avatar thường
-    for (let i = 1; i <= 43; i++) {
-        avatarIds.push(`touxiang${i}`);
-    }
+    //for (let i = 1; i <= 43; i++) {
+        //avatarIds.push(`touxiang${i}`);
+    //}
 
     // Avatar Valor Pass
     // ID không thêm số 0 phía trước
