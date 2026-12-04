@@ -200,7 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const emoteIds = [];
 
     // Emote thường
-    for (let i = 41100; i <= 41900; i++) {
+    for (let i = 40000; i <= 41900; i++) {
         emoteIds.push(`${i}`);
     }
 
