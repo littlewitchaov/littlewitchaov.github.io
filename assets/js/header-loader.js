@@ -65,6 +65,7 @@
         if (
             currentPage === "avatar.html" ||
             currentPage === "frame.html" ||
+            currentPage === "emote.html" ||
             currentPage === "billboard.html"
         ) {
             const group = document.getElementById(
