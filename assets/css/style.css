@@ -2471,3 +2471,32 @@ body.light-theme .update-card {
     background: rgba(0, 0, 0, .025);
     border-color: rgba(0, 0, 0, .12);
 }
+
+/* =========================================
+   CHARACTER HEADING - COMPACT VERSION
+========================================= */
+
+.character-heading {
+    padding: 12px 0 10px;
+    margin: 6px 0 0;
+}
+
+.character-heading .ornament {
+    font-size: 16px;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.character-heading h1 {
+    font-size: 36px;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.character-heading p {
+    font-size: 9px;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    margin: 4px 0 0;
+}
