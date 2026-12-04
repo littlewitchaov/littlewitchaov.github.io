@@ -2189,3 +2189,13 @@ body .drawer {
     border: 2px solid #000000 !important;
     box-sizing: border-box;
 }
+/* Viền ảnh theo giao diện */
+[data-archive] .archive-image {
+    border: 2px solid #000000 !important;
+    box-sizing: border-box;
+}
+
+/* Mode tối: đổi viền thành trắng */
+body:not(.light-theme) [data-archive] .archive-image {
+    border-color: #ffffff !important;
+}
