@@ -1,0 +1,40 @@
+
+name: Check New Images
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-new-images
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Scan images
+        run: python scripts/check_new_images.py
+
+      - name: Save update history
+        run: |
+          git config user.name "Little Witch Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/new-images.json
+          git diff --cached --quiet || git commit -m "Update new images history"
+          git push
