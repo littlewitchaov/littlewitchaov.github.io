@@ -2246,3 +2246,68 @@ body.light-theme .topbar {
     flex-shrink: 0;
     margin-left: auto;
 }
+
+/* ==========================================
+   AVATAR / FRAME / EMOTE - ID LABEL
+========================================== */
+
+main[data-archive="avatar"] .archive-name,
+main[data-archive="frame"] .archive-name,
+main[data-archive="emote"] .archive-name {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    letter-spacing: 1px;
+    color: #bcb9ca;
+}
+
+/* Chế độ sáng */
+body.light-theme main[data-archive="avatar"] .archive-name,
+body.light-theme main[data-archive="frame"] .archive-name,
+body.light-theme main[data-archive="emote"] .archive-name {
+    color: #555264;
+}
+
+/* ==========================================
+   EMPTY IMAGE - KEEP BORDER
+========================================== */
+
+/* Ẩn ảnh lỗi */
+main[data-archive="avatar"] .archive-item.empty .archive-image,
+main[data-archive="frame"] .archive-item.empty .archive-image,
+main[data-archive="emote"] .archive-item.empty .archive-image {
+    display: none !important;
+}
+
+/* Tạo ô trống thay thế ảnh */
+main[data-archive="avatar"] .archive-item.empty::before,
+main[data-archive="frame"] .archive-item.empty::before,
+main[data-archive="emote"] .archive-item.empty::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+
+    border: 2px solid #000;
+    border-radius: 10px;
+
+    background: transparent;
+}
+
+/* Chế độ tối: viền trắng */
+body:not(.light-theme) main[data-archive="avatar"] .archive-item.empty::before,
+body:not(.light-theme) main[data-archive="frame"] .archive-item.empty::before,
+body:not(.light-theme) main[data-archive="emote"] .archive-item.empty::before {
+    border-color: #fff;
+}
+
+/* Chế độ sáng: viền đen */
+body.light-theme main[data-archive="avatar"] .archive-item.empty::before,
+body.light-theme main[data-archive="frame"] .archive-item.empty::before,
+body.light-theme main[data-archive="emote"] .archive-item.empty::before {
+    border-color: #000;
+}
