@@ -331,7 +331,9 @@ item.appendChild(img);
 if (
     type === "avatar" ||
     type === "frame" ||
-    type === "emote"
+    type === "emote" ||
+    type === "flowborn" ||
+    type === "dimension"
 ) {
     item.appendChild(name);
 }
