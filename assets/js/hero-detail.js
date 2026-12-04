@@ -87,7 +87,7 @@ if (!hero) {
         `ID ${hero.id}`;
 
     document.title =
-        `$Danh sách Trang phục {hero.name}`;
+        `Danh sách Trang phục ${hero.name}`;
 
 
     // =========================
