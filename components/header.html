@@ -35,6 +35,8 @@
 
 <!-- ================= DRAWER MENU ================= -->
 
+
+<!-- ================= DRAWER MENU ================= -->
 <nav class="drawer" aria-hidden="true">
 
     <button
@@ -45,63 +47,79 @@
 
     <!-- PROFILE -->
     <div class="drawer-profile">
-
         <img
             src="https://dl.ops.kgtw.garenanow.com/CHT/headicon/valorpass520.png"
             alt="Little Witch Avatar">
 
         <div class="drawer-profile-info">
-
             <strong>Little Witch</strong>
-
         </div>
-
     </div>
-
 
     <!-- MENU LINKS -->
     <div class="drawer-menu">
 
         <!-- HOME -->
-        <a
-            class="nav-link"
-            data-nav="home"
-            href="index.html">
+        <a class="nav-link"
+           data-nav="home"
+           href="index.html">
 
-            <span>🏠</span>
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M3 10.5 12 3l9 7.5"/>
+                    <path d="M5.5 9.5V21h13V9.5"/>
+                    <path d="M9.5 21v-7h5v7"/>
+                </svg>
+            </span>
+
             <span>Trang chủ</span>
-
         </a>
-
 
         <!-- SPLASH ART -->
-        <a
-            class="nav-link"
-            data-nav="art"
-            href="art.html">
+        <a class="nav-link"
+           data-nav="art"
+           href="art.html">
 
-            <span>🖼️</span>
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="m21 15-5-5L5 21"/>
+                    <path d="m13 21 4-4"/>
+                </svg>
+            </span>
+
             <span>Splash Art</span>
-
         </a>
-        
-        <a
-            class="nav-link"
-            data-nav="sart"
-            href="sart.html">
 
-            <span>🖼️</span>
+        <!-- SHARED SPLASH ART -->
+        <a class="nav-link"
+           data-nav="sart"
+           href="sart.html">
+
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="14" height="15" rx="2"/>
+                    <path d="M7 8h6M7 12h6"/>
+                    <rect x="8" y="2" width="13" height="15" rx="2"/>
+                </svg>
+            </span>
+
             <span>Shared Splash Art</span>
-
         </a>
 
-
-        <!-- AVATAR & FRAME -->
+        <!-- ITEMS -->
         <details class="nav-group" id="avatar-frame-group">
 
             <summary class="nav-link">
 
-                <span>👤</span>
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="4" y="4" width="16" height="16" rx="4"/>
+                        <circle cx="12" cy="9" r="2.5"/>
+                        <path d="M7.5 18c.5-2.5 2-4 4.5-4s4 1.5 4.5 4"/>
+                    </svg>
+                </span>
 
                 <span>Vật Phẩm</span>
 
@@ -111,68 +129,48 @@
 
             <div class="nav-submenu">
 
-                <a
-                    href="avatar.html"
-                    class="nav-sublink"
-                    data-nav="avatar">
-
+                <a href="avatar.html"
+                   class="nav-sublink"
+                   data-nav="avatar">
                     Avatar
-
                 </a>
 
-                <a
-                    href="frame.html"
-                    class="nav-sublink"
-                    data-nav="frame">
-
+                <a href="frame.html"
+                   class="nav-sublink"
+                   data-nav="frame">
                     Frame
-
                 </a>
-                
-                <a
-                    href="emote.html"
-                    class="nav-sublink"
-                    data-nav="emote">
 
+                <a href="emote.html"
+                   class="nav-sublink"
+                   data-nav="emote">
                     Emote
-
                 </a>
-                
-                <a
-                    href="billboard.html"
-                    class="nav-sublink"
-                    data-nav="billboard">
 
+                <a href="billboard.html"
+                   class="nav-sublink"
+                   data-nav="billboard">
                     Bảng Thông Báo
-
-                </a>
-
-                <a
-                    href="flowborn.html"
-                    class="nav-sublink"
-                    data-nav="flowborn">
-
-                    Phụ Kiện Flowborn
-
                 </a>
 
             </div>
-
         </details>
-
-        <a
-            class="nav-link"
-            data-nav="skinline"
-            href="skinline.html">
-
-            <span>🖼️</span>
-            <span>Chủ Đề Trang Phục</span>
-
-        </a>
 
     </div>
 
+    <!-- DRAWER FOOTER -->
+    <a href="index.html" class="drawer-footer">
+
+        <img
+            src="https://dl.ops.kgtw.garenanow.com/CHT/headicon/valorpass520.png"
+            alt="Little Witch">
+
+        <span>Little Witch AOV</span>
+
+    </a>
+
 </nav>
+
 
 
 <!-- ================= SCRIM ================= -->
