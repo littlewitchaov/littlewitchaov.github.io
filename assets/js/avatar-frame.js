@@ -289,12 +289,21 @@ document.addEventListener("DOMContentLoaded", () => {
         img.loading = "lazy";
         img.decoding = "async";
 
-        // Billboard có tên ở phía trên ảnh
-        if (type === "billboard") {
-            item.appendChild(name);
-        }
+        // Billboard: tên nằm phía trên ảnh
+if (type === "billboard") {
+    item.appendChild(name);
+}
 
-        item.appendChild(img);
+item.appendChild(img);
+
+// Avatar, Frame, Emote: ID nằm dưới ảnh
+if (
+    type === "avatar" ||
+    type === "frame" ||
+    type === "emote"
+) {
+    item.appendChild(name);
+}
 
         // =================================================
         // THỬ SERVER ẢNH LẦN LƯỢT
