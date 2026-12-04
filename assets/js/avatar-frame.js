@@ -387,53 +387,6 @@ if (serverIndex >= servers.length) {
     grid.appendChild(fragment);
 
 
-    // =====================================================
-    // TÌM KIẾM THEO ID / TÊN
-    // =====================================================
-
-    if (search) {
-        search.addEventListener("input", () => {
-            const keyword = search.value
-                .trim()
-                .toLowerCase();
-
-            const items = grid.querySelectorAll(".archive-item");
-
-            let visibleCount = 0;
-
-            items.forEach(item => {
-                const id = item.dataset.id || "";
-                const name = item.querySelector(
-                    ".billboard-name, .archive-name"
-                );
-
-                const title = name
-                    ? name.textContent.toLowerCase()
-                    : "";
-
-                const matches =
-                    id.includes(keyword) ||
-                    title.includes(keyword);
-
-                // Không hiện ảnh đã bị xác định là không tồn tại
-                
-if (matches) {
-    item.style.display = "";
-    visibleCount++;
-} else {
-    item.style.display = "none";
-}
-
-            });
-
-            if (status) {
-                status.textContent = keyword
-                    ? `Tìm thấy ${visibleCount} mục`
-                    : `Đang hiển thị ${visibleCount} mục`;
-            }
-        });
-    }
-
 
     // =====================================================
     // CẬP NHẬT TRẠNG THÁI SAU KHI TẠO DANH SÁCH
