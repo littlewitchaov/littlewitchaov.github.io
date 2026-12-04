@@ -78,6 +78,10 @@
             }
         }
 
+        if (currentPage === "skinline.html") {
+            activePage = "skinline";
+        }
+
 
         // Tải JavaScript sau khi Header đã được chèn
         function loadScript(src) {
