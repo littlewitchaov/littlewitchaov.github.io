@@ -272,10 +272,11 @@ document.addEventListener("DOMContentLoaded", () => {
             : "archive-name";
 
         if (type === "billboard") {
-            name.textContent = billboardNames[id] || id;
-        } else {
-            name.textContent = id;
-        }
+    name.textContent = billboardNames[id] || id;
+} else {
+    // Chỉ lấy phần số ở cuối ID
+    name.textContent = id.match(/\d+$/)?.[0] || id;
+}
 
         // Ảnh
         const img = document.createElement("img");
