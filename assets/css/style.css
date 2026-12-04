@@ -2279,7 +2279,8 @@ body.light-theme main[data-archive="emote"] .archive-name {
 main[data-archive="avatar"] .archive-item.empty .archive-image,
 main[data-archive="frame"] .archive-item.empty .archive-image,
 main[data-archive="emote"] .archive-item.empty .archive-image,
-main[data-archive="billboard"] .archive-item.empty .archive-image {
+main[data-archive="billboard"] .archive-item.empty .archive-image,
+main[data-archive="flowborn"] .archive-item.empty .archive-image {
     display: none !important;
 }
 
@@ -2287,7 +2288,8 @@ main[data-archive="billboard"] .archive-item.empty .archive-image {
 main[data-archive="avatar"] .archive-item.empty::before,
 main[data-archive="frame"] .archive-item.empty::before,
 main[data-archive="emote"] .archive-item.empty::before,
-main[data-archive="billboard"] .archive-item.empty::before {
+main[data-archive="billboard"] .archive-item.empty::before,
+main[data-archive="flowborn"] .archive-item.empty::before {
     content: "";
     display: block;
     width: 100%;
@@ -2304,7 +2306,8 @@ main[data-archive="billboard"] .archive-item.empty::before {
 body:not(.light-theme) main[data-archive="avatar"] .archive-item.empty::before,
 body:not(.light-theme) main[data-archive="frame"] .archive-item.empty::before,
 body:not(.light-theme) main[data-archive="emote"] .archive-item.empty::before,
-body:not(.light-theme) main[data-archive="billboard"] .archive-item.empty::before {
+body:not(.light-theme) main[data-archive="billboard"] .archive-item.empty::before,
+body:not(.light-theme) main[data-archive="flowborn"] .archive-item.empty::before {
     border-color: #fff;
 }
 
@@ -2312,7 +2315,8 @@ body:not(.light-theme) main[data-archive="billboard"] .archive-item.empty::befor
 body.light-theme main[data-archive="avatar"] .archive-item.empty::before,
 body.light-theme main[data-archive="frame"] .archive-item.empty::before,
 body.light-theme main[data-archive="emote"] .archive-item.empty::before,
-body.light-theme main[data-archive="billboard"] .archive-item.empty::before {
+body.light-theme main[data-archive="billboard"] .archive-item.empty::before,
+body.light-theme main[data-archive="flowborn"] .archive-item.empty::before {
     border-color: #000;
 }
 
