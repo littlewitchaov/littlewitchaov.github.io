@@ -2931,3 +2931,119 @@ window.addEventListener("pageshow", function () {
 
 });
 
+
+/* ==========================================
+   LITTLE WITCH AOV
+   CROSS-IOS SAFARI COMPATIBILITY
+========================================== */
+
+/* 1. VIEWPORT FALLBACK */
+
+.drawer {
+    height: 100vh;
+    height: 100dvh;
+
+    width: 82vw;
+    max-width: 330px;
+}
+
+/* 2. HEADER SAFARI FIX */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    z-index: 50;
+
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+/* 3. TOUCH INTERACTION */
+
+button,
+a,
+.skin-card,
+.nav-link,
+.nav-sublink {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* 4. IMAGE SAFARI FIX */
+
+img {
+    -webkit-user-drag: none;
+}
+
+.main-art-image img,
+.skin-thumb,
+.archive-image,
+.billboard-image {
+    height: auto;
+    max-width: 100%;
+}
+
+/* 5. INPUT SAFARI FIX */
+
+input,
+button,
+textarea {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: inherit;
+}
+
+input {
+    font-size: 16px;
+}
+
+/* 6. SCROLL SAFARI FIX */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 7. DRAWER SCROLL */
+
+.drawer {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+/* 8. LIGHT / DARK COLOR SCHEME */
+
+:root {
+    color-scheme: dark;
+}
+
+body.light-theme {
+    color-scheme: light;
+}
+
+/* 9. REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
