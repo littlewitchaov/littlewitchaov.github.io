@@ -2882,3 +2882,51 @@ main[data-archive="billboard"] .billboard-item[hidden],
 main[data-archive="billboard"] .archive-item[hidden] {
     display: none !important;
 }
+/* =========================
+   SKIN SECTION HEADING
+========================= */
+
+.skin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.skin-section-heading h2 {
+    margin: 0;
+}
+
+/* =========================
+   SKIN COUNTER
+========================= */
+
+.skin-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 7px 13px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    color: var(--text-color);
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+
+    white-space: nowrap;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
