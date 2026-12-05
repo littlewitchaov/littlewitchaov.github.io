@@ -307,6 +307,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return b.localeCompare(a);
     });
+    
+    // =====================================================
+// CHIA DANH MỤC THEO ID
+// =====================================================
+
+const categoryRanges = type === "flowborn"
+    ? [
+        { label: "Flowborn 1", min: 1, max: 100 },
+        { label: "Flowborn 2", min: 51000001, max: 51000100 }
+    ]
+    : type === "dimension"
+    ? [
+        { label: "Linh Bảo 1", min: 1, max: 100 },
+        { label: "Linh Bảo 2", min: 500000, max: 500200 },
+        { label: "Linh Bảo 3", min: 504000, max: 504100 },
+        { label: "Linh Bảo 4", min: 508000, max: 508100 },
+        { label: "Linh Bảo 5", min: 512000, max: 512100 },
+        { label: "Linh Bảo 6", min: 700000, max: 700100 },
+        { label: "Linh Bảo 7", min: 704000, max: 704100 },
+        { label: "Linh Bảo 8", min: 708000, max: 708100 },
+        { label: "Linh Bảo 9", min: 709000, max: 709100 },
+        { label: "Linh Bảo 10", min: 712000, max: 712100 },
+        { label: "Linh Bảo 11", min: 10502000, max: 10502100 },
+        { label: "Linh Bảo 12", min: 10509000, max: 10509100 }
+    ]
+    : [];
+
+const categoryGroups = categoryRanges.map(group => ({
+    label: group.label,
+    ids: ids.filter(id => {
+        const number = Number(id.match(/\d+$/)?.[0] || 0);
+        return number >= group.min && number <= group.max;
+    })
+}));
+
+const categoryContainer = archive.querySelector(
+    ".archive-categories"
+);
 
     // =====================================================
     // ĐẾM ẢNH
@@ -314,19 +352,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let checkedCount = 0;
     let validCount = 0;
+    let renderVersion = 0;
 
-    function updateImageStatus() {
-        checkedCount++;
+    function updateImageStatus(version) {
+    if (version !== renderVersion) return;
 
-        if (!status) return;
+    checkedCount++;
 
-        if (checkedCount >= ids.length) {
-            status.textContent = `Danh sách ${validCount} ảnh`;
-        } else {
-            status.textContent =
-                `Đang kiểm tra ${checkedCount}/${ids.length} ID · ${validCount} ảnh hợp lệ`;
-        }
+    if (!status) return;
+
+    if (checkedCount >= ids.length) {
+        status.textContent = `Danh sách ${validCount} ảnh`;
+    } else {
+        status.textContent =
+            `Đang kiểm tra ${checkedCount}/${ids.length} ID · ${validCount} ảnh hợp lệ`;
     }
+}
 
     if (status) {
         status.textContent = `Đang tải ${ids.length} ID...`;
@@ -338,6 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createItem(id) {
         const item = document.createElement("div");
+        const version = renderVersion;
 
         item.className = type === "billboard"
             ? "archive-item billboard-item"
@@ -406,26 +448,48 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         img.onerror = () => {
-            loadImage();
-        };
+    if (version !== renderVersion) return;
+    loadImage();
+};
 
         img.onload = () => {
-            if (completed) return;
+    if (completed || version !== renderVersion) return;
 
-            completed = true;
+    completed = true;
 
-            validCount++;
-            updateImageStatus();
-        };
+    validCount++;
+    updateImageStatus(version);
+};
 
         loadImage();
 
         return item;
     }
 
-    // =====================================================
-    // TẠO TOÀN BỘ DANH SÁCH
-    // =====================================================
+// =====================================================
+// TẠO DANH MỤC
+// =====================================================
+
+function sortIds(list) {
+    return list.sort((a, b) => {
+        const numberA = Number(a.match(/\d+$/)?.[0] || 0);
+        const numberB = Number(b.match(/\d+$/)?.[0] || 0);
+
+        return numberB - numberA || b.localeCompare(a);
+    });
+}
+
+function renderGrid() {
+    renderVersion++;
+
+    checkedCount = 0;
+    validCount = 0;
+
+    grid.innerHTML = "";
+
+    if (status) {
+        status.textContent = `Đang tải ${ids.length} ID...`;
+    }
 
     const fragment = document.createDocumentFragment();
 
@@ -433,7 +497,90 @@ document.addEventListener("DOMContentLoaded", () => {
         fragment.appendChild(createItem(id));
     });
 
-    grid.innerHTML = "";
     grid.appendChild(fragment);
+}
+
+// =====================================================
+// TẠO NÚT DANH MỤC CÓ ẢNH ĐẠI DIỆN
+// =====================================================
+
+function createCategory(group, index) {
+    const button = document.createElement("button");
+
+    button.className = "archive-category";
+    button.type = "button";
+
+    const img = document.createElement("img");
+
+    img.alt = group.label;
+    img.loading = "lazy";
+
+    const name = document.createElement("span");
+    name.textContent = group.label;
+
+    button.appendChild(img);
+    button.appendChild(name);
+
+    // Dùng ID đầu tiên làm ảnh đại diện
+    let serverIndex = 0;
+    const thumbnailId = group.ids[0];
+
+    function loadThumbnail() {
+        if (serverIndex >= servers.length) {
+            img.style.visibility = "hidden";
+            return;
+        }
+
+        img.src = servers[serverIndex](thumbnailId);
+        serverIndex++;
+    }
+
+    img.onerror = loadThumbnail;
+
+    loadThumbnail();
+
+    button.addEventListener("click", () => {
+
+        categoryContainer
+            .querySelectorAll(".archive-category")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        ids = sortIds([...group.ids]);
+
+        renderGrid();
+
+    });
+
+    categoryContainer.appendChild(button);
+
+    if (index === 0) {
+        button.classList.add("active");
+    }
+}
+
+// =====================================================
+// KHỞI TẠO
+// =====================================================
+
+if (categoryGroups.length && categoryContainer) {
+
+    categoryContainer.innerHTML = "";
+
+    categoryGroups.forEach((group, index) => {
+        createCategory(group, index);
+    });
+
+    // Mặc định chọn danh mục đầu tiên
+    ids = sortIds([...categoryGroups[0].ids]);
+
+} else if (categoryContainer) {
+
+    categoryContainer.remove();
+
+}
+
+renderGrid();
 
 });
