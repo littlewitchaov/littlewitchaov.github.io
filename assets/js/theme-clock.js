@@ -1,6 +1,5 @@
 
 (() => {
-
     "use strict";
 
     // ==========================================
@@ -8,13 +7,11 @@
     // ==========================================
 
     function initClock() {
-
         const clock = document.getElementById("live-clock");
 
         if (!clock) return;
 
         function updateClock() {
-
             const now = new Date();
 
             clock.textContent = now.toLocaleTimeString(
@@ -30,7 +27,13 @@
 
         updateClock();
 
-        setInterval(updateClock, 1000);
+        // Tránh tạo nhiều đồng hồ nếu script chạy lại
+        if (window.littleWitchClockInterval) {
+            clearInterval(window.littleWitchClockInterval);
+        }
+
+        window.littleWitchClockInterval =
+            setInterval(updateClock, 1000);
     }
 
 
@@ -39,17 +42,13 @@
     // ==========================================
 
     function updateThemeColor(isLight) {
-
         let meta = document.querySelector(
             'meta[name="theme-color"]'
         );
 
         if (!meta) {
-
             meta = document.createElement("meta");
-
             meta.name = "theme-color";
-
             document.head.appendChild(meta);
         }
 
@@ -65,10 +64,7 @@
     // ==========================================
 
     function updateThemeIcon(isLight) {
-
-        const button = document.getElementById(
-            "theme-toggle"
-        );
+        const button = document.getElementById("theme-toggle");
 
         if (!button) return;
 
@@ -87,20 +83,20 @@
     // ÁP DỤNG THEME
     // ==========================================
 
-    function applyTheme(isLight) {
-
+    function applyTheme(isLight, save = true) {
         document.body.classList.toggle(
             "light-theme",
             isLight
         );
 
-        localStorage.setItem(
-            "littlewitch-theme",
-            isLight ? "light" : "dark"
-        );
+        if (save) {
+            localStorage.setItem(
+                "littlewitch-theme",
+                isLight ? "light" : "dark"
+            );
+        }
 
         updateThemeIcon(isLight);
-
         updateThemeColor(isLight);
     }
 
@@ -110,51 +106,42 @@
     // ==========================================
 
     function initTheme() {
-
         const savedTheme = localStorage.getItem(
             "littlewitch-theme"
         );
 
-        const isLight = savedTheme === "light";
+        applyTheme(savedTheme === "light", false);
 
-        document.body.classList.toggle(
-            "light-theme",
-            isLight
+        // Xóa listener cũ nếu script được chạy lại
+        document.removeEventListener(
+            "click",
+            handleThemeClick
         );
 
-        updateThemeIcon(isLight);
-
-        updateThemeColor(isLight);
-
-
-        // ======================================
-        // NÚT CHUYỂN LIGHT / DARK
-        // ======================================
-
-        const themeButton = document.getElementById(
-            "theme-toggle"
+        // Lắng nghe click trên toàn document
+        document.addEventListener(
+            "click",
+            handleThemeClick
         );
-
-        if (!themeButton) return;
-
-        themeButton.addEventListener("click", () => {
-
-            const isCurrentlyLight =
-                document.body.classList.contains("light-theme");
-
-            applyTheme(!isCurrentlyLight);
-
-        });
     }
 
 
     // ==========================================
-    // KHỞI CHẠY
+    // XỬ LÝ NÚT LIGHT / DARK
     // ==========================================
 
-    initClock();
+    function handleThemeClick(event) {
+        const button = event.target.closest("#theme-toggle");
 
-    initTheme();
+        if (!button) return;
+
+        event.preventDefault();
+
+        const isCurrentlyLight =
+            document.body.classList.contains("light-theme");
+
+        applyTheme(!isCurrentlyLight);
+    }
 
 
     // ==========================================
@@ -162,19 +149,29 @@
     // ==========================================
 
     window.addEventListener("pageshow", () => {
-
         const isLight =
             localStorage.getItem("littlewitch-theme") === "light";
 
-        document.body.classList.toggle(
-            "light-theme",
-            isLight
-        );
-
-        updateThemeIcon(isLight);
-
-        updateThemeColor(isLight);
-
+        applyTheme(isLight, false);
     });
+
+
+    // ==========================================
+    // ĐỒNG BỘ KHI THAY ĐỔI Ở TAB KHÁC
+    // ==========================================
+
+    window.addEventListener("storage", event => {
+        if (event.key !== "littlewitch-theme") return;
+
+        applyTheme(event.newValue === "light", false);
+    });
+
+
+    // ==========================================
+    // KHỞI CHẠY
+    // ==========================================
+
+    initClock();
+    initTheme();
 
 })();
