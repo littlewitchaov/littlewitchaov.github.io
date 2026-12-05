@@ -425,50 +425,82 @@ if (
     item.appendChild(name);
 }
 
-        // =================================================
-        // THỬ SERVER ẢNH LẦN LƯỢT
-        // =================================================
 
-        let serverIndex = 0;
+    // =================================================
+    // THỬ SERVER ẢNH LẦN LƯỢT
+    // =================================================
 
-function loadImage() {
+    let serverIndex = 0;
 
-    if (serverIndex >= servers.length) {
-    item.remove();
-    updateImageStatus();
-    return;
-}
+    // Đếm ảnh đã kiểm tra
+    let checkedCount = 0;
+    let validCount = 0;
 
-    img.src = servers[serverIndex](id);
-    serverIndex++;
-}
+    function updateImageStatus() {
+        checkedCount++;
 
-        img.onerror = () => {
+        if (status) {
+            status.textContent =
+                `Đã kiểm tra ${checkedCount}/${ids.length} ID · ${validCount} ảnh hợp lệ`;
+        }
+    }
+
+    function loadImage() {
+
+        // Không còn server nào có ảnh
+        if (serverIndex >= servers.length) {
+            item.remove();
+            updateImageStatus();
+            return;
+        }
+
+        img.src = servers[serverIndex](id);
+        serverIndex++;
+    }
+
+    // Thử server tiếp theo nếu ảnh lỗi
+    img.onerror = () => {
+        loadImage();
+    };
+
+    // Ảnh tải thành công
+    img.onload = () => {
+        item.classList.remove("empty");
+
+        validCount++;
+        updateImageStatus();
+    };
+
+    // Bắt đầu tải ảnh
     loadImage();
-};
 
-img.onload = () => {
-    item.classList.remove("empty");
-
-    validCount++;
-    updateImageStatus();
-};
+    return item;
+}
 
 
-    // =====================================================
-    // TẠO TOÀN BỘ DANH SÁCH
-    // =====================================================
+// =====================================================
+// TẠO TOÀN BỘ DANH SÁCH
+// =====================================================
 
-    const fragment = document.createDocumentFragment();
+const fragment = document.createDocumentFragment();
 
-    ids.forEach(id => {
-        fragment.appendChild(createItem(id));
-    });
+ids.forEach(id => {
+    fragment.appendChild(createItem(id));
+});
 
-    grid.innerHTML = "";
-    grid.appendChild(fragment);
+grid.innerHTML = "";
+grid.appendChild(fragment);
 
 
+// =====================================================
+// TRẠNG THÁI BAN ĐẦU
+// =====================================================
+
+if (status) {
+    status.textContent = `Đang tải ${ids.length} ID...`;
+}
+
+});
 
 // =====================================================
 // ĐẾM SỐ ẢNH HỢP LỆ
