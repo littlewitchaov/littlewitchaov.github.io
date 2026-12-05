@@ -13,7 +13,6 @@
         document.getElementById("skinButtonsGrid");
 
 
-
     // ==========================================
     // SERVER ẢNH LỚN
     // ==========================================
@@ -30,80 +29,53 @@
 
 
     // ==========================================
-    // TẠO DANH SÁCH ID ẢNH
-    // ƯU TIÊN ID CÓ _B30 -> _B70
+    // DANH SÁCH ID NGOẠI LỆ
+    // CHỈ 16 ID NÀY CÓ _B
     // ==========================================
 
-    function getArtIds(id) {
+    const specialArtIds = {
 
-        const ids = [];
+        "10600": "10600_B37",
+        "10700": "10700_B36",
+        "10800": "10800_B40",
+        "10900": "10900_B36",
 
-        // Ưu tiên các ID đặc biệt
-        for (let b = 30; b <= 70; b++) {
-            ids.push(`${id}_B${b}`);
-        }
+        "12700": "12700_B51",
+        "14800": "14800_B55",
 
-        // Cuối cùng mới dùng ID thông thường
-        ids.push(String(id));
+        "15300": "15300_B42",
+        "15600": "15600_B37",
+        "16600": "16600_B37",
 
-        return ids;
-    }
+        "17000": "17000_B52",
+        "17400": "17400_B42",
+        "18000": "18000_B52",
+        "18400": "18400_B37",
+
+        "19000": "19000_B41",
+
+        "50100": "50100_B36",
+        "51400": "51400_B37"
+
+    };
 
 
     // ==========================================
-    // TẢI SPLASH ART
-    // ƯU TIÊN ID _B
-    // CÓ TIMEOUT VÀ FALLBACK
+    // KIỂM TRA ẢNH
+    // CÓ TIMEOUT
     // ==========================================
 
-    let mainImageRequest = 0;
+    function testArtImage(url, timeoutMs = 3500) {
 
-    function loadMainImage(id) {
+        return new Promise(resolve => {
 
-        const requestId = ++mainImageRequest;
-
-        const artIds = getArtIds(id);
-
-        let artIndex = 0;
-        let serverIndex = 0;
-
-        function tryNext() {
-
-            if (requestId !== mainImageRequest) return;
-
-            // Hết tất cả ID và server
-            if (artIndex >= artIds.length) {
-
-                mainImage.onerror = null;
-                mainImage.src = "assets/image/no-images.png";
-
-                return;
-            }
-
-            const currentId = artIds[artIndex];
-
-            // Hết server thì chuyển sang ID tiếp theo
-            if (serverIndex >= artServers.length) {
-
-                serverIndex = 0;
-                artIndex++;
-
-                tryNext();
-                return;
-            }
-
-            const imageUrl =
-                artServers[serverIndex](currentId);
-
-            serverIndex++;
-
-            const testImage = new Image();
+            const img = new Image();
 
             let finished = false;
 
             const timeout = setTimeout(() => {
                 finish(false);
-            }, 3000);
+            }, timeoutMs);
 
             function finish(success) {
 
@@ -113,30 +85,126 @@
 
                 clearTimeout(timeout);
 
-                if (requestId !== mainImageRequest) return;
+                img.onload = null;
+                img.onerror = null;
 
-                if (success) {
-
-                    mainImage.src = imageUrl;
-
-                } else {
-
-                    testImage.onload = null;
-                    testImage.onerror = null;
-                    testImage.src = "";
-
-                    tryNext();
+                if (!success) {
+                    img.src = "";
                 }
+
+                resolve(success ? url : null);
             }
 
-            testImage.onload = () => finish(true);
+            img.onload = () => finish(true);
 
-            testImage.onerror = () => finish(false);
+            img.onerror = () => finish(false);
 
-            testImage.src = imageUrl;
+            img.src = url;
+        });
+    }
+
+
+    // ==========================================
+    // TẢI ẢNH ID THÔNG THƯỜNG
+    // ƯU TIÊN SERVER VIỆT NAM
+    // ==========================================
+
+    let mainImageRequest = 0;
+
+    async function findNormalArt(id, requestId) {
+
+        for (const server of artServers) {
+
+            if (requestId !== mainImageRequest) {
+                return null;
+            }
+
+            const imageUrl = server(id);
+
+            const result = await testArtImage(
+                imageUrl,
+                3000
+            );
+
+            if (requestId !== mainImageRequest) {
+                return null;
+            }
+
+            if (result) {
+                return result;
+            }
         }
 
-        tryNext();
+        return null;
+    }
+
+
+    // ==========================================
+    // TẢI SPLASH ART
+    // ƯU TIÊN ID NGOẠI LỆ _B
+    // ==========================================
+
+    async function loadMainImage(id) {
+
+        const requestId = ++mainImageRequest;
+
+        const normalId = String(id);
+
+        let imageUrl = null;
+
+
+        // --------------------------------------
+        // 1. KIỂM TRA ID NGOẠI LỆ
+        // --------------------------------------
+
+        const specialId = specialArtIds[normalId];
+
+        if (specialId) {
+
+            const specialUrl =
+                `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${specialId}.jpg`;
+
+            imageUrl = await testArtImage(
+                specialUrl,
+                3500
+            );
+
+            if (requestId !== mainImageRequest) {
+                return;
+            }
+        }
+
+
+        // --------------------------------------
+        // 2. FALLBACK ID THÔNG THƯỜNG
+        // --------------------------------------
+
+        if (!imageUrl) {
+
+            imageUrl = await findNormalArt(
+                normalId,
+                requestId
+            );
+        }
+
+
+        // --------------------------------------
+        // 3. KIỂM TRA REQUEST
+        // --------------------------------------
+
+        if (requestId !== mainImageRequest) {
+            return;
+        }
+
+
+        // --------------------------------------
+        // 4. HIỂN THỊ ẢNH
+        // --------------------------------------
+
+        mainImage.onerror = null;
+
+        mainImage.src =
+            imageUrl || "assets/image/no-images.png";
     }
 
 
@@ -168,6 +236,7 @@
     if (!hero) {
 
         heroName.textContent = "Không tìm thấy tướng";
+
         heroIdText.textContent = "HERO NOT FOUND";
 
         skinStrip.innerHTML = "";
@@ -197,9 +266,13 @@
         mainImage.alt = `${hero.name} Splash Art`;
 
         mainImage.loading = "eager";
+
         mainImage.decoding = "async";
 
-        mainImage.setAttribute("fetchpriority", "high");
+        mainImage.setAttribute(
+            "fetchpriority",
+            "high"
+        );
 
         loadMainImage(`${hero.id}00`);
 
@@ -221,7 +294,9 @@
             const card = document.createElement("button");
 
             card.className = "skin-card";
+
             card.type = "button";
+
             card.dataset.artId = artId;
 
             if (i === 0) {
@@ -238,10 +313,13 @@
             img.alt = `${hero.name} Skin ${skinId}`;
 
             img.loading = "lazy";
+
             img.decoding = "async";
 
             img.onerror = function () {
+
                 this.onerror = null;
+
                 this.src = "assets/image/no-images.png";
             };
 
@@ -249,11 +327,13 @@
 
             card.addEventListener("click", () => {
 
+                // Tải ảnh Splash Art tương ứng
                 loadMainImage(artId);
 
                 mainImage.alt =
                     `${hero.name} Skin ${skinId}`;
 
+                // Cập nhật trạng thái active
                 skinStrip.querySelectorAll(".skin-card")
                     .forEach(item => {
                         item.classList.remove("active");
@@ -268,6 +348,7 @@
 
         skinStrip.appendChild(fragment);
     }
+
 
 
     // ==========================================
@@ -287,22 +368,27 @@
     // ==========================================
 
     const skinComponentTypes = [
+
         {
             file: "CustomJoyStick_AttackBtn.png",
             name: "Attack Button"
         },
+
         {
             file: "CustomJoyStick_RockingBar.png",
             name: "Rocking Bar"
         },
+
         {
             file: "CustomJoyStick_RockingBg.png",
             name: "Rocking Background"
         },
+
         {
             file: "CustomJoyStick_RockingArrow.png",
             name: "Rocking Arrow"
         }
+
     ];
 
 
@@ -323,7 +409,7 @@
 
 
     // ==========================================
-    // KIỂM TRA ẢNH
+    // KIỂM TRA ẢNH NÚT TRANG PHỤC
     // GIỚI HẠN THỜI GIAN MỖI SERVER
     // ==========================================
 
@@ -336,7 +422,9 @@
             function tryNextServer() {
 
                 if (serverIndex >= skinButtonServers.length) {
+
                     resolve(null);
+
                     return;
                 }
 
@@ -370,7 +458,9 @@
                     } else {
 
                         img.onload = null;
+
                         img.onerror = null;
+
                         img.src = "";
 
                         tryNextServer();
@@ -389,11 +479,16 @@
     }
 
 
+
     // ==========================================
     // TẠO CARD NÚT TRANG PHỤC
     // ==========================================
 
-    function createSkinButtonImage(id, bannerUrl, componentUrls) {
+    function createSkinButtonImage(
+        id,
+        bannerUrl,
+        componentUrls
+    ) {
 
         const card = document.createElement("div");
 
@@ -409,6 +504,7 @@
             `${hero.name} - Nút Trang Phục ${id}`;
 
         banner.loading = "lazy";
+
         banner.decoding = "async";
 
         card.appendChild(banner);
@@ -439,6 +535,7 @@
                     `${hero.name} ${id} - ${component.name}`;
 
                 image.loading = "lazy";
+
                 image.decoding = "async";
 
                 slot.appendChild(image);
@@ -451,6 +548,7 @@
 
         return card;
     }
+
 
 
     // ==========================================
@@ -492,7 +590,11 @@
 
                 const buttonId = skinIds[index];
 
-                // Kiểm tra banner trước
+
+                // ----------------------------------
+                // KIỂM TRA BANNER TRƯỚC
+                // ----------------------------------
+
                 const bannerUrl =
                     await checkSkinButtonImage(
                         buttonId,
@@ -506,7 +608,11 @@
                     continue;
                 }
 
-                // Chỉ kiểm tra thành phần nếu có banner
+
+                // ----------------------------------
+                // KIỂM TRA CÁC THÀNH PHẦN
+                // ----------------------------------
+
                 const componentUrls = await Promise.all(
 
                     skinComponentTypes.map(component =>
@@ -520,18 +626,34 @@
                 );
 
                 results[index] = {
+
                     id: buttonId,
+
                     bannerUrl,
+
                     componentUrls
+
                 };
             }
         }
 
-        // Chỉ chạy 2 worker cùng lúc
+
+        // --------------------------------------
+        // CHỈ CHẠY 2 WORKER CÙNG LÚC
+        // --------------------------------------
+
         await Promise.all([
+
             worker(),
+
             worker()
+
         ]);
+
+
+        // --------------------------------------
+        // HIỂN THỊ KẾT QUẢ
+        // --------------------------------------
 
         const fragment = document.createDocumentFragment();
 
@@ -540,20 +662,25 @@
             if (!result) return;
 
             fragment.appendChild(
+
                 createSkinButtonImage(
                     result.id,
                     result.bannerUrl,
                     result.componentUrls
                 )
+
             );
         });
 
         skinButtonsGrid.appendChild(fragment);
 
         if (results.some(result => result !== null)) {
+
             skinButtonsSection.hidden = false;
+
         }
     }
+
 
 
     // ==========================================
@@ -566,9 +693,12 @@
         if (!hero) return;
 
         setTimeout(() => {
+
             loadSkinButtons();
+
         }, 2000);
     }
+
 
     if (document.readyState === "complete") {
 
