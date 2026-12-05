@@ -2910,25 +2910,24 @@ main[data-archive="billboard"] .archive-item[hidden] {
 
 // =========================================
 // FIX: RESTORE PAGE AFTER BROWSER BACK
-// LITTLE WITCH AOV
+// IOS SAFARI COMPATIBILITY
 // =========================================
 
 window.addEventListener("pageshow", function () {
 
-    // Reset trạng thái chuyển trang
     document.body.classList.remove("page-leaving");
 
-    // Reset trạng thái điều hướng
-    navigating = false;
+    if (typeof navigating !== "undefined") {
+        navigating = false;
+    }
 
-    // Đóng Drawer
     const drawer = document.querySelector(".drawer");
     const scrim = document.querySelector(".scrim");
 
     drawer?.classList.remove("open");
     scrim?.classList.remove("visible");
 
-    // Mở lại tương tác trang
     document.body.classList.remove("menu-open");
 
 });
+
