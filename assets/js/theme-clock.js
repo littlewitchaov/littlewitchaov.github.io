@@ -1,69 +1,44 @@
 
 (() => {
 
-    const clock = document.getElementById("live-clock");
-    const themeButton = document.getElementById("theme-toggle");
-
+    "use strict";
 
     // ==========================================
     // ĐỒNG HỒ
     // ==========================================
 
-    function updateClock() {
+    function initClock() {
+
+        const clock = document.getElementById("live-clock");
 
         if (!clock) return;
 
-        const now = new Date();
+        function updateClock() {
 
-        clock.textContent = now.toLocaleTimeString(
-            "vi-VN",
-            {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            }
-        );
+            const now = new Date();
 
-    }
+            clock.textContent = now.toLocaleTimeString(
+                "vi-VN",
+                {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }
+            );
+        }
 
-    updateClock();
+        updateClock();
 
-    setInterval(updateClock, 1000);
-
-
-    // ==========================================
-    // KHÔI PHỤC THEME ĐÃ LƯU
-    // ==========================================
-
-    const savedTheme = localStorage.getItem(
-        "littlewitch-theme"
-    );
-
-    if (savedTheme === "light") {
-
-        document.body.classList.add("light-theme");
-
-    } else {
-
-        document.body.classList.remove("light-theme");
-
+        setInterval(updateClock, 1000);
     }
 
 
     // ==========================================
-    // CẬP NHẬT MÀU THANH TRẠNG THÁI
+    // THEME COLOR
     // ==========================================
 
-    function updateThemeColor() {
-
-        const isLight = document.body.classList.contains(
-            "light-theme"
-        );
-
-        const color = isLight
-            ? "#f8f7fb"
-            : "#090912";
+    function updateThemeColor(isLight) {
 
         let meta = document.querySelector(
             'meta[name="theme-color"]'
@@ -76,11 +51,12 @@
             meta.name = "theme-color";
 
             document.head.appendChild(meta);
-
         }
 
-        meta.content = color;
-
+        meta.setAttribute(
+            "content",
+            isLight ? "#f4f3f8" : "#090912"
+        );
     }
 
 
@@ -88,45 +64,34 @@
     // ICON THEME
     // ==========================================
 
-    function updateThemeIcon() {
+    function updateThemeIcon(isLight) {
 
-        if (!themeButton) return;
-
-        const isLight = document.body.classList.contains(
-            "light-theme"
+        const button = document.getElementById(
+            "theme-toggle"
         );
 
-        themeButton.textContent = isLight ? "☾" : "☀";
+        if (!button) return;
 
-        themeButton.setAttribute(
+        button.textContent = isLight ? "☾" : "☀";
+
+        button.setAttribute(
             "aria-label",
             isLight
                 ? "Chuyển sang chế độ tối"
                 : "Chuyển sang chế độ sáng"
         );
-
     }
 
 
     // ==========================================
-    // KHỞI TẠO GIAO DIỆN
+    // ÁP DỤNG THEME
     // ==========================================
 
-    updateThemeIcon();
+    function applyTheme(isLight) {
 
-    updateThemeColor();
-
-
-    // ==========================================
-    // CHUYỂN SÁNG / TỐI
-    // ==========================================
-
-    themeButton?.addEventListener("click", () => {
-
-        document.body.classList.toggle("light-theme");
-
-        const isLight = document.body.classList.contains(
-            "light-theme"
+        document.body.classList.toggle(
+            "light-theme",
+            isLight
         );
 
         localStorage.setItem(
@@ -134,9 +99,81 @@
             isLight ? "light" : "dark"
         );
 
-        updateThemeIcon();
+        updateThemeIcon(isLight);
 
-        updateThemeColor();
+        updateThemeColor(isLight);
+    }
+
+
+    // ==========================================
+    // KHỞI TẠO THEME
+    // ==========================================
+
+    function initTheme() {
+
+        const savedTheme = localStorage.getItem(
+            "littlewitch-theme"
+        );
+
+        const isLight = savedTheme === "light";
+
+        document.body.classList.toggle(
+            "light-theme",
+            isLight
+        );
+
+        updateThemeIcon(isLight);
+
+        updateThemeColor(isLight);
+
+
+        // ======================================
+        // NÚT CHUYỂN LIGHT / DARK
+        // ======================================
+
+        const themeButton = document.getElementById(
+            "theme-toggle"
+        );
+
+        if (!themeButton) return;
+
+        themeButton.addEventListener("click", () => {
+
+            const isCurrentlyLight =
+                document.body.classList.contains("light-theme");
+
+            applyTheme(!isCurrentlyLight);
+
+        });
+    }
+
+
+    // ==========================================
+    // KHỞI CHẠY
+    // ==========================================
+
+    initClock();
+
+    initTheme();
+
+
+    // ==========================================
+    // KHÔI PHỤC KHI QUAY LẠI TRANG
+    // ==========================================
+
+    window.addEventListener("pageshow", () => {
+
+        const isLight =
+            localStorage.getItem("littlewitch-theme") === "light";
+
+        document.body.classList.toggle(
+            "light-theme",
+            isLight
+        );
+
+        updateThemeIcon(isLight);
+
+        updateThemeColor(isLight);
 
     });
 
