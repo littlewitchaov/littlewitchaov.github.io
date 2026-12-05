@@ -14,7 +14,8 @@ function renderHeroes() {
         .trim()
         .toLowerCase();
 
-    const filteredHeroes = window.HEROES.filter(hero => {
+const filteredHeroes = window.HEROES
+    .filter(hero => {
 
         const matchName = hero.name
             .toLowerCase()
@@ -25,7 +26,14 @@ function renderHeroes() {
             hero.role === selectedRole;
 
         return matchName && matchRole;
-    });
+    })
+    .sort((a, b) =>
+        a.name.localeCompare(
+            b.name,
+            "vi",
+            { sensitivity: "base" }
+        )
+    );
 
     heroGrid.innerHTML = "";
 
