@@ -2834,15 +2834,20 @@ body.light-theme .drawer-menu .nav-sublink.active {
     }
 }
 
-/* =========================================
-   PAGE TRANSITION - LITTLE WITCH AOV
-========================================= */
 
-/* Hiệu ứng khi trang mới xuất hiện */
+/* ==========================================
+   PAGE TRANSITION - IOS & ANDROID FIX
+   LITTLE WITCH AOV
+========================================== */
+
 body {
     opacity: 1;
-    transition: opacity 0.22s ease;
-    animation: pageFadeIn 0.42s ease both;
+    transition: opacity .22s ease;
+}
+
+/* Hiệu ứng khi trang mới xuất hiện */
+body.page-enter {
+    animation: pageFadeIn .42s ease both;
 }
 
 @keyframes pageFadeIn {
@@ -2861,17 +2866,20 @@ body.page-leaving {
     pointer-events: none;
 }
 
-/* Hạn chế chuyển động nếu thiết bị yêu cầu */
+/* Tôn trọng cài đặt giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
-    body {
+    body,
+    body.page-enter {
         animation: none !important;
         transition: none !important;
     }
 
     body.page-leaving {
         opacity: 1;
+        pointer-events: auto;
     }
 }
+
 
 /* =========================================
    FIX BILLBOARD SEARCH
