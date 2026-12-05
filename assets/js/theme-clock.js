@@ -86,3 +86,44 @@ updateThemeIcon();
     });
 
 })();
+
+// ==========================================
+// ĐỒNG BỘ MÀU THANH TRẠNG THÁI
+// TOÀN WEBSITE
+// ==========================================
+
+function updateThemeColor() {
+
+    const isLight = document.body.classList.contains(
+        "light-theme"
+    );
+
+    const themeColor = isLight
+        ? "#f8f7fb"
+        : "#090912";
+
+    let meta = document.querySelector(
+        'meta[name="theme-color"]'
+    );
+
+    if (!meta) {
+        meta = document.createElement("meta");
+        meta.name = "theme-color";
+        document.head.appendChild(meta);
+    }
+
+    meta.content = themeColor;
+}
+
+// Cập nhật ban đầu
+updateThemeColor();
+
+// Theo dõi chuyển đổi Light / Dark
+const themeColorObserver = new MutationObserver(() => {
+    updateThemeColor();
+});
+
+themeColorObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"]
+});
