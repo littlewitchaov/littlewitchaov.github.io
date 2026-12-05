@@ -2899,39 +2899,3 @@ main[data-archive="billboard"] .archive-item[hidden] {
     margin: 0;
 }
 
-/* =========================
-   SKIN COUNTER
-========================= */
-
-.skin-section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.skin-section-heading .section-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-}
-
-.skin-section-heading .section-title h2 {
-    margin: 0;
-}
-
-.skin-count {
-    flex-shrink: 0;
-    padding: 6px 12px;
-    border-radius: 20px;
-
-    font-size: 12px;
-    font-weight: 600;
-
-    color: var(--text-color, #e8d5a5);
-    background: var(--card-bg, #171725);
-    border: 1px solid var(--border-color, #34344a);
-
-    white-space: nowrap;
-}
