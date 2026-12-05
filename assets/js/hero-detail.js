@@ -520,6 +520,4 @@ async function loadSkinButtons() {
 // ƯU TIÊN HIỂN THỊ TRANG CHÍNH
 // =========================
 
-setTimeout(() => {
     loadSkinButtons();
-}, 1500);
