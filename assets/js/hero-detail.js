@@ -637,7 +637,10 @@ async function loadSkinButtons() {
 
 
 // =========================
-// CHẠY TỰ ĐỘNG
+// TẢI NÚT TRANG PHỤC SAU
+// ƯU TIÊN HIỂN THỊ TRANG CHÍNH
 // =========================
 
-loadSkinButtons();
+setTimeout(() => {
+    loadSkinButtons();
+}, 1500);
