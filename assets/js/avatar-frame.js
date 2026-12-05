@@ -10,10 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ".archive-grid, .billboard-grid"
     );
 
-    const search = archive.querySelector(
-        ".archive-search, #billboardSearch"
-    );
-
     const status = archive.querySelector(
         ".archive-status, #billboardStatus"
     );
@@ -22,7 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // TÊN BẢNG THÔNG BÁO
-    // Chưa có tên thì tự hiển thị ID
     // =====================================================
 
     const billboardNames = {
@@ -99,9 +94,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "bobao71": "Tachi Benimaru"
     };
 
-
     // =====================================================
-    // SERVER ẢNH AVATAR
+    // SERVER ẢNH
     // =====================================================
 
     const avatarServers = [
@@ -111,22 +105,12 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadIcon/${id}.png`
     ];
 
-
-    // =====================================================
-    // SERVER ẢNH FRAME
-    // =====================================================
-
     const frameServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/PlayerHeadFrame/${id}.png`,
         id => `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadFrame/${id}.png`,
         id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadFrame/${id}.png`,
         id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadFrame/${id}.png`
     ];
-    
-    
-        // =====================================================
-    // SERVER ẢNH EMOTE
-    // =====================================================
 
     const emoteServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/ValorPass/InnerBattleEffect/${id}.png`,
@@ -135,11 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/${id}.png`
     ];
 
-
-    // =====================================================
-    // SERVER ẢNH BẢNG THÔNG BÁO
-    // =====================================================
-
     const billboardServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/BoBao/${id}.png`,
         id => `https://dl.ops.kgth.garenanow.com/TH/BoBao/${id}.png`,
@@ -147,21 +126,12 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgid.garenanow.com/ID/BoBao/${id}.png`
     ];
 
-    // =====================================================
-    // SERVER ẢNH FLOWBORN
-    // =====================================================
-
     const flowbornServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/Dimension/${id}.png`,
         id => `https://dl.ops.kgth.garenanow.com/TH/Dimension/${id}.png`,
         id => `https://dl.ops.kgvn.garenanow.com/hok/VN/Dimension/${id}.png`,
         id => `https://dl.ops.kgid.garenanow.com/ID/Dimension/${id}.png`
     ];
-    
-    
-        // =====================================================
-    // SERVER ẢNH LINH BẢO
-    // =====================================================
 
     const dimensionServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/Spriteling/Clothes/${id}.png`,
@@ -170,24 +140,19 @@ document.addEventListener("DOMContentLoaded", () => {
         id => `https://dl.ops.kgid.garenanow.com/ID/Spriteling/Clothes/${id}.png`
     ];
 
-
     // =====================================================
     // DANH SÁCH ID AVATAR
     // =====================================================
 
     const avatarIds = [];
 
-    // Avatar thường
     for (let i = 1; i <= 43; i++) {
         avatarIds.push(`touxiang${i}`);
     }
 
-    // Avatar Valor Pass
-    // ID không thêm số 0 phía trước
     for (let i = 1; i <= 1500; i++) {
         avatarIds.push(`valorpass${i}`);
     }
-
 
     // =====================================================
     // DANH SÁCH ID FRAME
@@ -195,38 +160,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const frameIds = [];
 
-    // Frame khởi đầu
     for (let i = 101; i <= 104; i++) {
         frameIds.push(`chushi_HeadFrame${i}`);
     }
 
-    // Frame hoạt động
     for (let i = 201; i <= 630; i++) {
         frameIds.push(`huodong_HeadFrame${i}`);
     }
 
-    // Frame skin
     for (let i = 201; i <= 630; i++) {
         frameIds.push(`pifu_HeadFrame${i}`);
     }
 
-    // Frame thường
     for (let i = 630; i <= 2000; i++) {
         frameIds.push(`HeadFrame${i}`);
     }
-    
-    
+
     // =====================================================
     // DANH SÁCH ID EMOTE
     // =====================================================
 
     const emoteIds = [];
 
-    // Emote thường
     for (let i = 41000; i <= 41900; i++) {
         emoteIds.push(`${i}`);
     }
-
 
     // =====================================================
     // DANH SÁCH ID FLOWBORN
@@ -234,76 +192,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const flowbornIds = [];
 
-    // Flowborn 1
     for (let i = 1; i <= 100; i++) {
         flowbornIds.push(`${i}`);
     }
 
-    // Flowborn 2
     for (let i = 51000001; i <= 51000100; i++) {
         flowbornIds.push(`${i}`);
     }
-    
-    
+
     // =====================================================
     // DANH SÁCH ID LINH BẢO
     // =====================================================
 
     const dimensionIds = [];
 
-    // Linh Bảo 1
     for (let i = 1; i <= 100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 2
+
     for (let i = 500000; i <= 500200; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 3
+
     for (let i = 504000; i <= 504100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 4
+
     for (let i = 508000; i <= 508100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 5
+
     for (let i = 512000; i <= 512100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 6
+
     for (let i = 700000; i <= 700100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 7
+
     for (let i = 704000; i <= 704100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 8
+
     for (let i = 708000; i <= 708100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 9
+
     for (let i = 709000; i <= 709100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 10
+
     for (let i = 712000; i <= 712100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 11
+
     for (let i = 10502000; i <= 10502100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // Linh Bảo 12
+
     for (let i = 10509000; i <= 10509100; i++) {
         dimensionIds.push(`${i}`);
     }
 
-
     // =====================================================
-    // DANH SÁCH ID BẢNG THÔNG BÁO
-    // bobao1.png đến bobao100.png
+    // DANH SÁCH ID BILLBOARD
     // =====================================================
 
     const billboardIds = [];
@@ -312,9 +264,8 @@ document.addEventListener("DOMContentLoaded", () => {
         billboardIds.push(`bobao${i}`);
     }
 
-
     // =====================================================
-    // CHỌN LOẠI DỮ LIỆU THEO TRANG
+    // CHỌN DỮ LIỆU THEO TRANG
     // =====================================================
 
     let ids = [];
@@ -342,31 +293,44 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    // =====================================================
+    // SẮP XẾP Z - A THEO SỐ ID
+    // =====================================================
 
-// =====================================================
-// SẮP XẾP ID GIẢM DẦN (Z - A)
-// =====================================================
+    ids.sort((a, b) => {
+        const numberA = Number(a.match(/\d+$/)?.[0] || 0);
+        const numberB = Number(b.match(/\d+$/)?.[0] || 0);
 
-ids.sort((a, b) => {
-    const numberA = Number(a.match(/\d+$/)?.[0] || 0);
-    const numberB = Number(b.match(/\d+$/)?.[0] || 0);
+        if (numberA !== numberB) {
+            return numberB - numberA;
+        }
 
-    if (numberA !== numberB) {
-        return numberB - numberA;
+        return b.localeCompare(a);
+    });
+
+    // =====================================================
+    // ĐẾM ẢNH
+    // =====================================================
+
+    let checkedCount = 0;
+    let validCount = 0;
+
+    function updateImageStatus() {
+        checkedCount++;
+
+        if (!status) return;
+
+        if (checkedCount >= ids.length) {
+            status.textContent = `Danh sách ${validCount} ảnh`;
+        } else {
+            status.textContent =
+                `Đang kiểm tra ${checkedCount}/${ids.length} ID · ${validCount} ảnh hợp lệ`;
+        }
     }
 
-    return b.localeCompare(a);
-});
-
-
-// =====================================================
-// HIỂN THỊ TRẠNG THÁI
-// =====================================================
-
-if (status) {
-    status.textContent = `Đang kiểm tra ${ids.length} ID...`;
-}
-
+    if (status) {
+        status.textContent = `Đang tải ${ids.length} ID...`;
+    }
 
     // =====================================================
     // TẠO MỘT THẺ ẢNH
@@ -374,7 +338,6 @@ if (status) {
 
     function createItem(id) {
         const item = document.createElement("div");
-        item.className = "archive-item billboard-item";
 
         item.className = type === "billboard"
             ? "archive-item billboard-item"
@@ -382,7 +345,6 @@ if (status) {
 
         item.dataset.id = id.toLowerCase();
 
-        // Tên hiển thị
         const name = document.createElement("div");
 
         name.className = type === "billboard"
@@ -390,13 +352,11 @@ if (status) {
             : "archive-name";
 
         if (type === "billboard") {
-    name.textContent = billboardNames[id] || id;
-} else {
-    // Chỉ lấy phần số ở cuối ID
-    name.textContent = id.match(/\d+$/)?.[0] || id;
-}
+            name.textContent = billboardNames[id] || id;
+        } else {
+            name.textContent = id.match(/\d+$/)?.[0] || id;
+        }
 
-        // Ảnh
         const img = document.createElement("img");
 
         img.className = type === "billboard"
@@ -407,118 +367,73 @@ if (status) {
         img.loading = "lazy";
         img.decoding = "async";
 
-        // Billboard: tên nằm phía trên ảnh
-if (type === "billboard") {
-    item.appendChild(name);
-}
-
-item.appendChild(img);
-
-// Avatar, Frame, Emote: ID nằm dưới ảnh
-if (
-    type === "avatar" ||
-    type === "frame" ||
-    type === "emote" ||
-    type === "flowborn" ||
-    type === "dimension"
-) {
-    item.appendChild(name);
-}
-
-
-    // =================================================
-    // THỬ SERVER ẢNH LẦN LƯỢT
-    // =================================================
-
-    let serverIndex = 0;
-
-    // Đếm ảnh đã kiểm tra
-    let checkedCount = 0;
-    let validCount = 0;
-
-    function updateImageStatus() {
-        checkedCount++;
-
-        if (status) {
-            status.textContent =
-                `Đã kiểm tra ${checkedCount}/${ids.length} ID · ${validCount} ảnh hợp lệ`;
+        if (type === "billboard") {
+            item.appendChild(name);
         }
-    }
 
-    function loadImage() {
+        item.appendChild(img);
 
-        // Không còn server nào có ảnh
-        if (serverIndex >= servers.length) {
-            item.remove();
+        if (
+            type === "avatar" ||
+            type === "frame" ||
+            type === "emote" ||
+            type === "flowborn" ||
+            type === "dimension"
+        ) {
+            item.appendChild(name);
+        }
+
+        // =================================================
+        // THỬ SERVER ẢNH LẦN LƯỢT
+        // =================================================
+
+        let serverIndex = 0;
+        let completed = false;
+
+        function loadImage() {
+            if (serverIndex >= servers.length) {
+                if (!completed) {
+                    completed = true;
+                    item.remove();
+                    updateImageStatus();
+                }
+
+                return;
+            }
+
+            img.src = servers[serverIndex](id);
+            serverIndex++;
+        }
+
+        img.onerror = () => {
+            loadImage();
+        };
+
+        img.onload = () => {
+            if (completed) return;
+
+            completed = true;
+
+            validCount++;
             updateImageStatus();
-            return;
-        }
+        };
 
-        img.src = servers[serverIndex](id);
-        serverIndex++;
-    }
-
-    // Thử server tiếp theo nếu ảnh lỗi
-    img.onerror = () => {
         loadImage();
-    };
 
-    // Ảnh tải thành công
-    img.onload = () => {
-        item.classList.remove("empty");
-
-        validCount++;
-        updateImageStatus();
-    };
-
-    // Bắt đầu tải ảnh
-    loadImage();
-
-    return item;
-}
-
-
-// =====================================================
-// TẠO TOÀN BỘ DANH SÁCH
-// =====================================================
-
-const fragment = document.createDocumentFragment();
-
-ids.forEach(id => {
-    fragment.appendChild(createItem(id));
-});
-
-grid.innerHTML = "";
-grid.appendChild(fragment);
-
-
-// =====================================================
-// TRẠNG THÁI BAN ĐẦU
-// =====================================================
-
-if (status) {
-    status.textContent = `Đang tải ${ids.length} ID...`;
-}
-
-});
-
-// =====================================================
-// ĐẾM SỐ ẢNH HỢP LỆ
-// =====================================================
-
-let checkedCount = 0;
-let validCount = 0;
-
-function updateImageStatus() {
-    checkedCount++;
-
-    if (status) {
-        status.textContent =
-            `Đang kiểm tra ảnh: ${validCount} ảnh hợp lệ`;
+        return item;
     }
 
-    if (checkedCount >= ids.length && status) {
-        status.textContent =
-            `Danh sách ${validCount} ảnh`;
-    }
-}
+    // =====================================================
+    // TẠO TOÀN BỘ DANH SÁCH
+    // =====================================================
+
+    const fragment = document.createDocumentFragment();
+
+    ids.forEach(id => {
+        fragment.appendChild(createItem(id));
+    });
+
+    grid.innerHTML = "";
+    grid.appendChild(fragment);
+
+});
