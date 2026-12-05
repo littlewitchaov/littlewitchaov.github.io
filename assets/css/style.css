@@ -3047,3 +3047,19 @@ body.light-theme {
         transition-duration: 0.01ms !important;
     }
 }
+html {
+    background: #090912 !important;
+    min-height: 100%;
+}
+
+body {
+    background: #090912 !important;
+    margin-top: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    html,
+    body {
+        background: #090912 !important;
+    }
+}
