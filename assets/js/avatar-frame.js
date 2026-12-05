@@ -343,13 +343,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================================
-    // HIỂN THỊ TRẠNG THÁI
-    // =====================================================
+// =====================================================
+// SẮP XẾP ID GIẢM DẦN (Z - A)
+// =====================================================
 
-    if (status) {
-        status.textContent = `Đang tải ${ids.length} mục...`;
+ids.sort((a, b) => {
+    const numberA = Number(a.match(/\d+$/)?.[0] || 0);
+    const numberB = Number(b.match(/\d+$/)?.[0] || 0);
+
+    if (numberA !== numberB) {
+        return numberB - numberA;
     }
+
+    return b.localeCompare(a);
+});
+
+
+// =====================================================
+// HIỂN THỊ TRẠNG THÁI
+// =====================================================
+
+if (status) {
+    status.textContent = `Đang kiểm tra ${ids.length} ID...`;
+}
 
 
     // =====================================================
@@ -415,35 +431,28 @@ if (
 
         let serverIndex = 0;
 
-        function loadImage() {
-            
-if (serverIndex >= servers.length) {
-    item.classList.add("empty");
+function loadImage() {
 
-    // Giữ lại ô dù không có ảnh
-    item.style.display = "";
-
-    // Ẩn ảnh lỗi nhưng giữ nguyên khung
-    img.style.display = "none";
-
+    if (serverIndex >= servers.length) {
+    item.remove();
+    updateImageStatus();
     return;
 }
 
+    img.src = servers[serverIndex](id);
+    serverIndex++;
+}
 
-            img.src = servers[serverIndex](id);
-            serverIndex++;
-        }
+        img.onerror = () => {
+    loadImage();
+};
 
-        img.onerror = loadImage;
+img.onload = () => {
+    item.classList.remove("empty");
 
-        img.onload = () => {
-            item.classList.remove("empty");
-        };
-
-        loadImage();
-
-        return item;
-    }
+    validCount++;
+    updateImageStatus();
+};
 
 
     // =====================================================
@@ -461,11 +470,23 @@ if (serverIndex >= servers.length) {
 
 
 
-    // =====================================================
-    // CẬP NHẬT TRẠNG THÁI SAU KHI TẠO DANH SÁCH
-    // =====================================================
+// =====================================================
+// ĐẾM SỐ ẢNH HỢP LỆ
+// =====================================================
+
+let checkedCount = 0;
+let validCount = 0;
+
+function updateImageStatus() {
+    checkedCount++;
 
     if (status) {
-        status.textContent = `Danh sách ${ids.length} mục`;
+        status.textContent =
+            `Đang kiểm tra ảnh: ${validCount} ảnh hợp lệ`;
     }
-});
+
+    if (checkedCount >= ids.length && status) {
+        status.textContent =
+            `Danh sách ${validCount} ảnh`;
+    }
+}
