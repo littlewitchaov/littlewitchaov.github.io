@@ -76,7 +76,6 @@ if (!hero) {
     }
 
 } else {
-    countAvailableSkins(hero);
 
     // =========================
     // CẬP NHẬT THÔNG TIN
