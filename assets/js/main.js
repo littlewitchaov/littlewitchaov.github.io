@@ -9,36 +9,94 @@
     let navigating = false;
 
     // ==========================================
+    // PAGE ENTER ANIMATION
+    // Hỗ trợ Safari iOS lần truy cập đầu tiên
+    // ==========================================
+
+    function playPageEnter() {
+
+        if (
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+        ) {
+            document.body.classList.remove(
+                "page-leaving",
+                "page-enter"
+            );
+            return;
+        }
+
+        document.body.classList.remove(
+            "page-leaving",
+            "page-enter"
+        );
+
+        // Ép trình duyệt cập nhật trạng thái CSS
+        void document.body.offsetWidth;
+
+        // Dùng hai frame để Safari nhận animation mới
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                document.body.classList.add("page-enter");
+
+            });
+
+        });
+    }
+
+    // Kích hoạt ngay khi main.js được tải
+    playPageEnter();
+
+    // Xóa class sau khi animation hoàn tất
+    document.body.addEventListener(
+        "animationend",
+        event => {
+
+            if (event.animationName === "pageFadeIn") {
+
+                document.body.classList.remove("page-enter");
+
+            }
+
+        }
+    );
+
+    // ==========================================
     // RESET PAGE STATE
-    // Khôi phục trang khi quay lại bằng Back/Forward
     // ==========================================
 
     function resetPageState() {
 
-        // Mở lại khả năng tương tác của trang
-        document.body.classList.remove("page-leaving");
+        document.body.classList.remove(
+            "page-leaving",
+            "page-enter"
+        );
 
-        // Reset trạng thái chuyển trang
         navigating = false;
 
-        // Đóng Drawer
         drawer?.classList.remove("open");
-
-        // Tắt Scrim
         scrim?.classList.remove("visible");
 
-        // Mở khóa cuộn trang
         document.body.classList.remove("menu-open");
 
-        // Cập nhật trạng thái accessibility
         drawer?.setAttribute("aria-hidden", "true");
-
         menuButton?.setAttribute("aria-expanded", "false");
+
     }
 
-    // Chạy khi trang được hiển thị lại
-    window.addEventListener("pageshow", () => {
+    // Khôi phục khi Back / Forward
+    window.addEventListener("pageshow", event => {
+
         resetPageState();
+
+        // Chỉ chạy lại animation khi trang được khôi phục
+        if (event.persisted) {
+            playPageEnter();
+        }
+
     });
 
     // ==========================================
@@ -65,6 +123,7 @@
             "menu-open",
             open
         );
+
     }
 
     menuButton?.addEventListener("click", () => {
@@ -93,23 +152,21 @@
 
         navigating = true;
 
-        // Kiểm tra Drawer có đang mở không
+        // Ngừng animation xuất hiện
+        document.body.classList.remove("page-enter");
+
         const drawerOpen = drawer?.classList.contains("open");
 
-        // Đóng Drawer trước khi chuyển trang
         if (drawerOpen) {
             setMenu(false);
         }
 
-        // Đợi Drawer đóng hoàn toàn
         const delay = drawerOpen ? 260 : 0;
 
         setTimeout(() => {
 
-            // Bắt đầu hiệu ứng rời trang
             document.body.classList.add("page-leaving");
 
-            // Chờ hiệu ứng hoàn tất
             setTimeout(() => {
 
                 window.location.href = destination;
@@ -117,6 +174,7 @@
             }, 220);
 
         }, delay);
+
     }
 
     // ==========================================
@@ -125,14 +183,15 @@
 
     document.addEventListener("click", event => {
 
-        // Chỉ xử lý khi click vào phần tử HTML
         if (!(event.target instanceof Element)) return;
+
+        // Chỉ xử lý click chuột trái
+        if (event.button !== 0) return;
 
         const link = event.target.closest("a[href]");
 
         if (!link) return;
 
-        // Bỏ qua những trường hợp không cần chuyển cảnh
         if (
             event.defaultPrevented ||
             event.ctrlKey ||
@@ -141,6 +200,7 @@
             event.altKey ||
             link.target === "_blank" ||
             link.hasAttribute("download") ||
+            link.hasAttribute("data-no-transition") ||
             link.getAttribute("href")?.startsWith("#") ||
             link.hasAttribute("data-no-transition")
         ) {
@@ -155,10 +215,10 @@
             return;
         }
 
-        // Chỉ xử lý liên kết cùng website
+        // Chỉ chuyển trang trong cùng website
         if (url.origin !== location.origin) return;
 
-        // Bỏ qua nếu chỉ thay đổi hash trên cùng trang
+        // Không chuyển cảnh nếu chỉ thay đổi hash
         if (
             url.pathname === location.pathname &&
             url.search === location.search
