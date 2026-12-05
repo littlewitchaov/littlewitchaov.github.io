@@ -13,9 +13,9 @@
         document.getElementById("skinButtonsGrid");
 
 
+
     // ==========================================
     // SERVER ẢNH LỚN
-    // ƯU TIÊN SERVER VIỆT NAM
     // ==========================================
 
     const artServers = [
@@ -30,21 +30,49 @@
 
 
     // ==========================================
+    // TẠO DANH SÁCH ID ẢNH
+    // ƯU TIÊN ID CÓ _B30 -> _B70
+    // ==========================================
+
+    function getArtIds(id) {
+
+        const ids = [];
+
+        // Ưu tiên các ID đặc biệt
+        for (let b = 30; b <= 70; b++) {
+            ids.push(`${id}_B${b}`);
+        }
+
+        // Cuối cùng mới dùng ID thông thường
+        ids.push(String(id));
+
+        return ids;
+    }
+
+
+    // ==========================================
     // TẢI SPLASH ART
+    // ƯU TIÊN ID _B
     // CÓ TIMEOUT VÀ FALLBACK
     // ==========================================
 
     let mainImageRequest = 0;
 
-    function loadMainImage(id, index = 0) {
+    function loadMainImage(id) {
 
         const requestId = ++mainImageRequest;
 
-        function tryServer(serverIndex) {
+        const artIds = getArtIds(id);
+
+        let artIndex = 0;
+        let serverIndex = 0;
+
+        function tryNext() {
 
             if (requestId !== mainImageRequest) return;
 
-            if (serverIndex >= artServers.length) {
+            // Hết tất cả ID và server
+            if (artIndex >= artIds.length) {
 
                 mainImage.onerror = null;
                 mainImage.src = "assets/image/no-images.png";
@@ -52,7 +80,22 @@
                 return;
             }
 
-            const imageUrl = artServers[serverIndex](id);
+            const currentId = artIds[artIndex];
+
+            // Hết server thì chuyển sang ID tiếp theo
+            if (serverIndex >= artServers.length) {
+
+                serverIndex = 0;
+                artIndex++;
+
+                tryNext();
+                return;
+            }
+
+            const imageUrl =
+                artServers[serverIndex](currentId);
+
+            serverIndex++;
 
             const testImage = new Image();
 
@@ -73,13 +116,16 @@
                 if (requestId !== mainImageRequest) return;
 
                 if (success) {
+
                     mainImage.src = imageUrl;
+
                 } else {
+
                     testImage.onload = null;
                     testImage.onerror = null;
                     testImage.src = "";
 
-                    tryServer(serverIndex + 1);
+                    tryNext();
                 }
             }
 
@@ -90,8 +136,9 @@
             testImage.src = imageUrl;
         }
 
-        tryServer(index);
+        tryNext();
     }
+
 
 
     // ==========================================
