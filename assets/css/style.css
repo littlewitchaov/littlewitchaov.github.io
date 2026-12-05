@@ -3048,18 +3048,16 @@ body.light-theme {
     }
 }
 html {
-    background: #090912 !important;
     min-height: 100%;
+    background: transparent;
 }
 
 body {
-    background: #090912 !important;
-    margin-top: 0;
+    min-height: 100vh;
+    background-color: #090912;
 }
 
-@media (prefers-color-scheme: dark) {
-    html,
-    body {
-        background: #090912 !important;
-    }
+/* LIGHT MODE */
+body.light-theme {
+    background-color: #f4f3f8;
 }
