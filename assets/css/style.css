@@ -2903,30 +2903,35 @@ main[data-archive="billboard"] .archive-item[hidden] {
    SKIN COUNTER
 ========================= */
 
-.skin-count {
-    display: inline-flex;
+.skin-section-heading {
+    display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 12px;
+}
 
+.skin-section-heading .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.skin-section-heading .section-title h2 {
+    margin: 0;
+}
+
+.skin-count {
     flex-shrink: 0;
-
-    padding: 7px 13px;
-
+    padding: 6px 12px;
     border-radius: 20px;
 
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.3px;
 
-    color: var(--text-color);
-    background: var(--card-bg);
-
-    border: 1px solid var(--border-color);
+    color: var(--text-color, #e8d5a5);
+    background: var(--card-bg, #171725);
+    border: 1px solid var(--border-color, #34344a);
 
     white-space: nowrap;
-
-    transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease;
 }
