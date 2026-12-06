@@ -221,6 +221,10 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 10509000; i <= 10509100; i++) {
         dimensionIds.push(`${i}`);
     }
+    // LINH BẢO 41
+    for (let i = 709000; i <= 709100; i++) {
+        dimensionIds.push(`${i}`);
+    }
     // LINH BẢO 5
     for (let i = 708000; i <= 708100; i++) {
         dimensionIds.push(`${i}`);
@@ -235,10 +239,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     // LINH BẢO 8
     for (let i = 512000; i <= 512100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-    // LINH BẢO 9
-    for (let i = 709000; i <= 709100; i++) {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 10
@@ -320,17 +320,18 @@ document.addEventListener("DOMContentLoaded", () => {
         : type === "dimension"
         ? [
             { label: "Linh Bảo 1", min: 1, max: 100 },
+            { label: "Linh Bảo 11", min: 700000, max: 700100 },
             { label: "Linh Bảo 2", min: 10502000, max: 10502100 },
             { label: "Linh Bảo 3", min: 500013, max: 500200 },
             { label: "Linh Bảo 4", min: 10509000, max: 10509100 },
+            { label: "Linh Bảo 41", min: 709000, max: 709100 },
             { label: "Linh Bảo 5", min: 708000, max: 708100 },
-            { label: "Linh Bảo 6", min: 700000, max: 700100 },
-            { label: "Linh Bảo 7", min: 704000, max: 704100 },
-            { label: "Linh Bảo 8", min: 512000, max: 512100 },
-            { label: "Linh Bảo 9", min: 709000, max: 709100 },
-            { label: "Linh Bảo 10", min: 712000, max: 712100 },
-            { label: "Linh Bảo 11", min: 504000, max: 504100 },
-            { label: "Linh Bảo 12", min: 508000, max: 508100 },
+            { label: "Linh Bảo 52", min: 508000, max: 508100 },
+            { label: "Linh Bảo 6", min: 704000, max: 704100 },
+            { label: "Linh Bảo 7", min: 512000, max: 512100 },
+            { label: "Linh Bảo 8", min: 712000, max: 712100 },
+            { label: "Linh Bảo 9", min: 504000, max: 504100 }
+            
         ]
         : [];
 
