@@ -205,51 +205,51 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================================
 
     const dimensionIds = [];
-
+    // LINH BẢO 1
     for (let i = 1; i <= 100; i++) {
         dimensionIds.push(`${i}`);
     }
-
-    for (let i = 500000; i <= 500200; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 504000; i <= 504100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 508000; i <= 508100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 512000; i <= 512100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 700000; i <= 700100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 704000; i <= 704100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 708000; i <= 708100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 709000; i <= 709100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 712000; i <= 712100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
+    // LINH BẢO 2
     for (let i = 10502000; i <= 10502100; i++) {
         dimensionIds.push(`${i}`);
     }
-
+    // LINH BẢO 3
+    for (let i = 504000; i <= 504100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 4
+    for (let i = 508000; i <= 508100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 5
+    for (let i = 512000; i <= 512100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 6
+    for (let i = 700000; i <= 700100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 7
+    for (let i = 704000; i <= 704100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 8
+    for (let i = 708000; i <= 708100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 9
+    for (let i = 709000; i <= 709100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 10
+    for (let i = 712000; i <= 712100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 11
+    for (let i = 500000; i <= 500200; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 12
     for (let i = 10509000; i <= 10509100; i++) {
         dimensionIds.push(`${i}`);
     }
@@ -320,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : type === "dimension"
         ? [
             { label: "Linh Bảo 1", min: 1, max: 100 },
-            { label: "Linh Bảo 2", min: 500000, max: 500200 },
+            { label: "Linh Bảo 2", min: 10502000, max: 10502100 },
             { label: "Áo", min: 504000, max: 504100 },
             { label: "Kính", min: 508000, max: 508100 },
             { label: "Nón", min: 512000, max: 512100 },
@@ -329,7 +329,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { label: "Linh Bảo 8", min: 708000, max: 708100 },
             { label: "Linh Bảo 9", min: 709000, max: 709100 },
             { label: "Linh Bảo 10", min: 712000, max: 712100 },
-            { label: "Linh Bảo 11", min: 10502000, max: 10502100 },
+            { label: "Linh Bảo 11", min: 500000, max: 500200 },
             { label: "Linh Bảo 12", min: 10509000, max: 10509100 }
         ]
         : [];
