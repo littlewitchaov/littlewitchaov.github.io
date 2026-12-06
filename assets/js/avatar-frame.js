@@ -196,9 +196,38 @@ document.addEventListener("DOMContentLoaded", () => {
         flowbornIds.push(`${i}`);
     }
 
+    for (let i = 7000; i <= 7200; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    // FLOWBORN 1: Mũ
+    for (let i = 11007000; i <= 11007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    for (let i = 12007000; i <= 12007000; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    // FLOWBORN 2: ÁO
+    for (let i = 31007000; i <= 31007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    for (let i = 32007000; i <= 32007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
     for (let i = 51000001; i <= 51000100; i++) {
         flowbornIds.push(`${i}`);
     }
+    for (let i = 52000001; i <= 52000100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    // FLOWBORN 3: QUẦN
+    for (let i = 41007000; i <= 41007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    for (let i = 42007000; i <= 42007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    // FLOWBORN 4: 
+    
 
     // =====================================================
     // DANH SÁCH ID LINH BẢO
@@ -319,13 +348,14 @@ const categoryRanges = type === "flowborn"
         {
             label: "Flowborn 1",
             ranges: [
-                { min: 1, max: 100 }
+                { min: 1, max: 100 },
+                { min: 51000001, max: 51000100 }
             ]
         },
         {
             label: "Flowborn 2",
             ranges: [
-                { min: 51000001, max: 51000100 }
+                { min: 7000, max: 7200 }
             ]
         }
     ]
@@ -581,6 +611,7 @@ const categoryGroups = categoryRanges.map(group => ({
     // =====================================================
 
     const categoryIcons = {
+        "Flowborn 1": "flowborn-1.png",
         "Linh Bảo 1": "linhbao-1.png",
         "Linh Bảo 2": "linhbao-2.png",
         "Linh Bảo 3": "linhbao-3.png",
