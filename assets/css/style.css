@@ -3158,3 +3158,15 @@ body.light-theme {
     object-fit: contain;
     display: block;
 }
+/* Minion: 2 ảnh mỗi hàng */
+.archive-grid.is-minion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Giữ đúng tỷ lệ ảnh gốc của từng vật phẩm */
+.archive-grid.is-minion img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
