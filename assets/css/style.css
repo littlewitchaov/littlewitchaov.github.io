@@ -3144,3 +3144,10 @@ body.light-theme {
     opacity: 1;
     filter: drop-shadow(0 0 6px rgba(230, 190, 100, 0.7));
 }
+.archive-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
