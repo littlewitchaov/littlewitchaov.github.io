@@ -834,10 +834,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================================
 
     const categoryIcons = {
-        "Avatar": "avatar-1.png",
-        "Frame": "frame-1.png",
-        "Emote": "emote-1.png",
-        "Minion": "minion-1.png
+        "Avatar": "avatar.png",
+        "Frame": "frame.png",
+        "Emote": "emote.png",
+        "Minion": "minion.png",
 
         "Flowborn 1": "flowborn-1.png",
         "Flowborn 2": "flowborn-2.png",
