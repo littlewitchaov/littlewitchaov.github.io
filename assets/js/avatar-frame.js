@@ -195,7 +195,6 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 1; i <= 100; i++) {
         flowbornIds.push(`${i}`);
     }
-
     for (let i = 7000; i <= 7200; i++) {
         flowbornIds.push(`${i}`);
     }
@@ -219,6 +218,12 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 52000001; i <= 52000100; i++) {
         flowbornIds.push(`${i}`);
     }
+    for (let i = 51007001; i <= 51007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    for (let i = 52007001; i <= 52007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
     // FLOWBORN 3: QUẦN
     for (let i = 41007000; i <= 41007100; i++) {
         flowbornIds.push(`${i}`);
@@ -226,8 +231,27 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 42007000; i <= 42007100; i++) {
         flowbornIds.push(`${i}`);
     }
-    // FLOWBORN 4: 
-    
+    // FLOWBORN 4: MŨ
+    for (let i = 61007001; i <= 61007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    for (let i = 62007001; i <= 62007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    // FLOWBORN 4: KÍNH
+    for (let i = 81007001; i <= 81007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    for (let i = 82007001; i <= 82007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    // FLOWBORN 5: LƯNG
+    for (let i = 91007001; i <= 91007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
+    for (let i = 92007001; i <= 92007100; i++) {
+        flowbornIds.push(`${i}`);
+    }
 
     // =====================================================
     // DANH SÁCH ID LINH BẢO
@@ -345,17 +369,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const categoryRanges = type === "flowborn"
     ? [
-        {
+        {// FLOWBORN 1
             label: "Flowborn 1",
             ranges: [
                 { min: 1, max: 100 },
-                { min: 51000001, max: 51000100 }
+                { min: 7000, max: 7100 }
             ]
         },
-        {
+        {//FLOWBORN 2
             label: "Flowborn 2",
             ranges: [
-                { min: 7000, max: 7200 }
+                { min: 11007000, max: 11007100 },
+                { min: 12007000, max: 12007100 }
+            ]
+        },
+        {//FLOWBORN 3
+            label: "Flowborn 3",
+            ranges: [
+                { min: 31007000, max: 31007100 },
+                { min: 32007000, max: 32007100 },
+                { min: 51000000, max: 51000100 },
+                { min: 52000000, max: 52000100 },
+                { min: 51007000, max: 51007100 },
+                { min: 51007000, max: 51007100 }
+            ]
+        },
+        {//FLOWBORN 4
+            label: "Flowborn 4",
+            ranges: [
+                { min: 41007000, max: 41007100 },
+                { min: 42007000, max: 42007100 }
+            ]
+        },
+        {//FLOWBORN 5
+            label: "Flowborn 5",
+            ranges: [
+                { min: 61007000, max: 61007100 },
+                { min: 62007000, max: 62007100 }
+            ]
+        },
+        {//FLOWBORN 6
+            label: "Flowborn 6",
+            ranges: [
+                { min: 81007000, max: 81007100 },
+                { min: 82007000, max: 82007100 }
+            ]
+        },
+        {//FLOWBORN 7
+            label: "Flowborn 7",
+            ranges: [
+                { min: 91007000, max: 91007100 },
+                { min: 92007000, max: 92007100 }
             ]
         }
     ]
@@ -612,6 +676,12 @@ const categoryGroups = categoryRanges.map(group => ({
 
     const categoryIcons = {
         "Flowborn 1": "flowborn-1.png",
+        "Flowborn 2": "flowborn-2.png",
+        "Flowborn 3": "flowborn-3.png",
+        "Flowborn 4": "flowborn-4.png",
+        "Flowborn 5": "flowborn-5.png",
+        "Flowborn 6": "flowborn-6.png",
+        "Flowborn 7": "flowborn-7.png",
         "Linh Bảo 1": "linhbao-1.png",
         "Linh Bảo 2": "linhbao-2.png",
         "Linh Bảo 3": "linhbao-3.png",
