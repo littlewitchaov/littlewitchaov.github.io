@@ -1,616 +1,343 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     const archive = document.querySelector("[data-archive]");
-
     if (!archive) return;
 
     const type = archive.dataset.archive;
-
-    const grid = archive.querySelector(
-        ".archive-grid, .billboard-grid"
-    );
-
-    const status = archive.querySelector(
-        ".archive-status, #billboardStatus"
-    );
+    const grid = archive.querySelector(".archive-grid, .billboard-grid");
+    const status = archive.querySelector(".archive-status, #billboardStatus");
+    const categoryContainer = archive.querySelector(".archive-categories");
 
     if (!grid) return;
 
     // =====================================================
-    // TÊN BẢNG THÔNG BÁO
+    // 1. TÊN BILLBOARD
     // =====================================================
 
     const billboardNames = {
-        "bobao1": "Triệu Vân Thần Tài",
-        "bobao2": "Hayate Tu Di Thánh Đế",
-        "bobao3": "Ngộ không Tân Niên Võ Thần",
-        "bobao4": "Điêu Thuyền Enternal Sailor Moon",
-        "bobao5": "Alice Enternal Sailor Chibi Moon",
-        "bobao6": "Eland'orr Tuxedo",
-        "bobao7": "Butterfly Thánh Nữ Khởi Nguyên",
-        "bobao8": "Enzo Kurapika",
-        "bobao9": "Nakroth Killua",
-        "bobao10": "Raz Gon",
-        "bobao11": "Yena Huyền Cửu Thiên",
-        "bobao12": "Airi Thứ Nguyên Vệ Thần",
-        "bobao13": "Murad Tuyệt Thế Thần Binh",
-        "bobao14": "Grakk Thần Ẩm Thực",
-        "bobao15": "Veres Lưu Ly Long Mẫu",
-        "bobao16": "Nakroth Quỷ Thương Liệp Đế",
-        "bobao17": "Aya Công Chúa Cầu Vồng",
-        "bobao18": "Nakroth Producer Tia Chớp",
-        "bobao19": "Krixi Phù Thủy Thời Không",
-        "bobao20": "Nakroth Bạch Diện Chiến Thương",
-        "bobao21": "Murad Thiên Luân Kiếm Thánh",
-        "bobao22": "Veera Phù Thủy Hội Họa",
-        "bobao23": "Liliana Ma Pháp Tối Thượng",
-        "bobao24": "Biron Yuji Itadori",
-        "bobao25": "Tulen Satoru Gojo",
-        "bobao26": "Ilumia Lưỡng Nghi Long Hậu",
-        "bobao27": "Valhein Thứ Nguyên Vệ Thần",
-        "bobao28": "Violet Thứ Nguyên Vệ Thần",
-        "bobao29": "Capheny Càn Nguyên Điện Chủ",
-        "bobao30": "Allain Lân Sư Vũ Thần",
-        "bobao31": "Tel'Annas Lân Quang Thánh Điệu",
-        "bobao32": "Butterfly Bình Minh Tận Thế",
-        "bobao33": "Violet Nobara Kugisaki",
-        "bobao34": "Paine Megumi Fushiguro",
-        "bobao35": "Yorn Conan Edogawa",
-        "bobao36": "Hayate Siêu Đạo Chích Kid",
-        "bobao37": "Kaine Thợ Săn Chính Nghĩa",
-        "bobao38": "Tel'Annas Thứ Nguyên Vệ Thần",
-        "bobao39": "Placeholder",
-        "bobao40": "Placeholder",
-        "bobao41": "Placeholder",
-        "bobao42": "Stuart Siêu Trùm Phản Diện",
-        "bobao43": "Capheny Bugcat Assemble",
-        "bobao44": "Bijan Lữ Hành Thời Không",
-        "bobao45": "Nakroth Thứ Nguyên Vệ Thần",
-        "bobao46": "Elsu Xạ Thần Mộng Giới",
-        "bobao47": "Eland'orr Mộng Giới Thần Chủ",
-        "bobao48": "Yue Hỗn Độn Thần Ma",
-        "bobao49": "Lauriel Thứ Nguyên Vệ Thần",
-        "bobao50": "Iggy Rimuru Tempest",
-        "bobao51": "Qi Milim Nava",
-        "bobao52": "Aya Cinnamoroll's Dream",
-        "bobao53": "Arthur Pompompurin's Oath",
-        "bobao54": "Natalya Kuromi's Heart",
-        "bobao55": "Veera My Melody's Love",
-        "bobao56": "Marja Hi Phi",
-        "bobao57": "Murad Thần Pháo Hoa",
-        "bobao58": "Điêu Thuyền Nhật Nguyệt Thánh Linh",
-        "bobao59": "Tulen Thiên Cơ Bạch Trạch",
-        "bobao60": "Aoi Mikasa Ackermann",
-        "bobao61": "Nakroth Levi",
-        "bobao62": "Cresht Eren Jaegar",
-        "bobao63": "Maloch Đấu Sĩ Đoạt Thẻ",
-        "bobao64": "Hayate Thứ Nguyên Vệ Thần",
-        "bobao65": "Maloch Bách Tướng Ma Nhân",
-        "bobao66": "Billow Okarun",
-        "bobao67": "Gildur Jiji",
-        "bobao68": "Capheny Echo",
-        "bobao69": "Placeholder",
-        "bobao70": "Bolt Baron Veldora Tempest",
-        "bobao71": "Tachi Benimaru"
+        bobao1: "Triệu Vân Thần Tài",
+        bobao2: "Hayate Tu Di Thánh Đế",
+        bobao3: "Ngộ không Tân Niên Võ Thần",
+        bobao4: "Điêu Thuyền Enternal Sailor Moon",
+        bobao5: "Alice Enternal Sailor Chibi Moon",
+        bobao6: "Eland'orr Tuxedo",
+        bobao7: "Butterfly Thánh Nữ Khởi Nguyên",
+        bobao8: "Enzo Kurapika",
+        bobao9: "Nakroth Killua",
+        bobao10: "Raz Gon",
+        bobao11: "Yena Huyền Cửu Thiên",
+        bobao12: "Airi Thứ Nguyên Vệ Thần",
+        bobao13: "Murad Tuyệt Thế Thần Binh",
+        bobao14: "Grakk Thần Ẩm Thực",
+        bobao15: "Veres Lưu Ly Long Mẫu",
+        bobao16: "Nakroth Quỷ Thương Liệp Đế",
+        bobao17: "Aya Công Chúa Cầu Vồng",
+        bobao18: "Nakroth Producer Tia Chớp",
+        bobao19: "Krixi Phù Thủy Thời Không",
+        bobao20: "Nakroth Bạch Diện Chiến Thương",
+        bobao21: "Murad Thiên Luân Kiếm Thánh",
+        bobao22: "Veera Phù Thủy Hội Họa",
+        bobao23: "Liliana Ma Pháp Tối Thượng",
+        bobao24: "Biron Yuji Itadori",
+        bobao25: "Tulen Satoru Gojo",
+        bobao26: "Ilumia Lưỡng Nghi Long Hậu",
+        bobao27: "Valhein Thứ Nguyên Vệ Thần",
+        bobao28: "Violet Thứ Nguyên Vệ Thần",
+        bobao29: "Capheny Càn Nguyên Điện Chủ",
+        bobao30: "Allain Lân Sư Vũ Thần",
+        bobao31: "Tel'Annas Lân Quang Thánh Điệu",
+        bobao32: "Butterfly Bình Minh Tận Thế",
+        bobao33: "Violet Nobara Kugisaki",
+        bobao34: "Paine Megumi Fushiguro",
+        bobao35: "Yorn Conan Edogawa",
+        bobao36: "Hayate Siêu Đạo Chích Kid",
+        bobao37: "Kaine Thợ Săn Chính Nghĩa",
+        bobao38: "Tel'Annas Thứ Nguyên Vệ Thần",
+        bobao39: "Placeholder",
+        bobao40: "Placeholder",
+        bobao41: "Placeholder",
+        bobao42: "Stuart Siêu Trùm Phản Diện",
+        bobao43: "Capheny Bugcat Assemble",
+        bobao44: "Bijan Lữ Hành Thời Không",
+        bobao45: "Nakroth Thứ Nguyên Vệ Thần",
+        bobao46: "Elsu Xạ Thần Mộng Giới",
+        bobao47: "Eland'orr Mộng Giới Thần Chủ",
+        bobao48: "Yue Hỗn Độn Thần Ma",
+        bobao49: "Lauriel Thứ Nguyên Vệ Thần",
+        bobao50: "Iggy Rimuru Tempest",
+        bobao51: "Qi Milim Nava",
+        bobao52: "Aya Cinnamoroll's Dream",
+        bobao53: "Arthur Pompompurin's Oath",
+        bobao54: "Natalya Kuromi's Heart",
+        bobao55: "Veera My Melody's Love",
+        bobao56: "Marja Hi Phi",
+        bobao57: "Murad Thần Pháo Hoa",
+        bobao58: "Điêu Thuyền Nhật Nguyệt Thánh Linh",
+        bobao59: "Tulen Thiên Cơ Bạch Trạch",
+        bobao60: "Aoi Mikasa Ackermann",
+        bobao61: "Nakroth Levi",
+        bobao62: "Cresht Eren Jaegar",
+        bobao63: "Maloch Đấu Sĩ Đoạt Thẻ",
+        bobao64: "Hayate Thứ Nguyên Vệ Thần",
+        bobao65: "Maloch Bách Tướng Ma Nhân",
+        bobao66: "Billow Okarun",
+        bobao67: "Gildur Jiji",
+        bobao68: "Capheny Echo",
+        bobao69: "Placeholder",
+        bobao70: "Bolt Baron Veldora Tempest",
+        bobao71: "Tachi Benimaru"
     };
 
     // =====================================================
-    // SERVER ẢNH GIAO DIỆN
-    // AVATAR / FRAME / EMOTE DÙNG CHUNG
+    // 2. HÀM TẠO ID
     // =====================================================
 
+    const range = (start, end, prefix = "") =>
+        Array.from(
+            { length: end - start + 1 },
+            (_, i) => `${prefix}${start + i}`
+        );
 
-const giaodienServers = [
-    id => {
-        if (/^93[0-9]{3}$/.test(id)) {
-            return `https://dl.ops.kgtw.garenanow.com/CHT/MinionSkin/${id}_share.png`;
-        }
-        if (id.includes("HeadFrame")) {
-            return `https://dl.ops.kgtw.garenanow.com/CHT/PlayerHeadFrame/${id}.png`;
-        }
-        if (/^(touxiang|valorpass)/.test(id)) {
-            return `https://dl.ops.kgtw.garenanow.com/CHT/headicon/${id}.png`;
-        }
-        return `https://dl.ops.kgtw.garenanow.com/CHT/ValorPass/InnerBattleEffect/${id}.png`;
-    },
+    const combine = (...groups) => groups.flat();
 
-    id => {
-        if (/^93[0-9]{3}$/.test(id)) {
-            return `https://dl.ops.kgth.garenanow.com/TH/MinionSkin/${id}_share.png`;
-        }
-        if (id.includes("HeadFrame")) {
-            return `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadFrame/${id}.png`;
-        }
-        if (/^(touxiang|valorpass)/.test(id)) {
-            return `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadicon/${id}.png`;
-        }
-        return `https://dl.ops.kgth.garenanow.com/TH/InnerBattleEffectNew/${id}.png`;
-    },
+    const sortIds = ids => [...new Set(ids)].sort((a, b) => {
+        const numA = Number(a.match(/\d+$/)?.[0] || 0);
+        const numB = Number(b.match(/\d+$/)?.[0] || 0);
 
-    id => {
-        if (/^93[0-9]{3}$/.test(id)) {
-            return `https://dl.ops.kgvn.garenanow.com/hok/VN/MinionSkin/${id}_share.png`;
-        }
-        if (id.includes("HeadFrame")) {
-            return `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadFrame/${id}.png`;
-        }
-        if (/^(touxiang|valorpass)/.test(id)) {
-            return `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadIcon/${id}.png`;
-        }
-        return `https://dl.ops.kgvn.garenanow.com/hok/VN/client/InnerBattleEffectNew/${id}.png`;
-    },
-
-    id => {
-        if (/^93[0-9]{3}$/.test(id)) {
-            return `https://dl.ops.kgid.garenanow.com/ID/MinionSkin/${id}_share.png`;
-        }
-        if (id.includes("HeadFrame")) {
-            return `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadFrame/${id}.png`;
-        }
-        if (/^(touxiang|valorpass)/.test(id)) {
-            return `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadIcon/${id}.png`;
-        }
-        return `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/${id}.png`;
-    }
-];
-
-
-    const billboardServers = [
-        id => `https://dl.ops.kgtw.garenanow.com/CHT/BoBao/${id}.png`,
-        id => `https://dl.ops.kgth.garenanow.com/TH/BoBao/${id}.png`,
-        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/BoBao/${id}.png`,
-        id => `https://dl.ops.kgid.garenanow.com/ID/BoBao/${id}.png`
-    ];
-
-    const flowbornServers = [
-        id => `https://dl.ops.kgtw.garenanow.com/CHT/Dimension/${id}.png`,
-        id => `https://dl.ops.kgth.garenanow.com/TH/Dimension/${id}.png`,
-        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/Dimension/${id}.png`,
-        id => `https://dl.ops.kgid.garenanow.com/ID/Dimension/${id}.png`
-    ];
-
-    const dimensionServers = [
-        id => `https://dl.ops.kgtw.garenanow.com/CHT/Spriteling/Clothes/${id}.png`,
-        id => `https://dl.ops.kgth.garenanow.com/TH/Spriteling/Clothes/${id}.png`,
-        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/Spriteling/Clothes/${id}.png`,
-        id => `https://dl.ops.kgid.garenanow.com/ID/Spriteling/Clothes/${id}.png`
-    ];
+        return numB - numA || b.localeCompare(a);
+    });
 
     // =====================================================
-    // DANH SÁCH ID GIAO DIỆN
+    // 3. CẤU HÌNH DANH MỤC
     // =====================================================
 
-    const giaodienIds = [];
+    const categories = {
 
-    // AVATAR
-    for (let i = 1; i <= 43; i++) {
-        giaodienIds.push(`touxiang${i}`);
-    }
-
-    for (let i = 1; i <= 1500; i++) {
-        giaodienIds.push(`valorpass${i}`);
-    }
-
-    // FRAME
-    for (let i = 101; i <= 104; i++) {
-        giaodienIds.push(`chusi_HeadFrame${i}`);
-    }
-
-    for (let i = 201; i <= 630; i++) {
-        giaodienIds.push(`framepair${i}`);
-    }
-
-    for (let i = 630; i <= 2000; i++) {
-        giaodienIds.push(`HeadFrame${i}`);
-    }
-
-    // EMOTE
-    for (let i = 41000; i <= 41900; i++) {
-        giaodienIds.push(`${i}`);
-    }
-    
-    // MINION
-    for (let i = 93000; i <= 93099; i++) {
-        giaodienIds.push(`${i}`);
-    }
-
-    // =====================================================
-    // DANH SÁCH ID FLOWBORN
-    // =====================================================
-
-    const flowbornIds = [];
-
-    for (let i = 1; i <= 100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 7000; i <= 7200; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    // FLOWBORN 1
-    for (let i = 11007000; i <= 11007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 12007000; i <= 12007000; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    // FLOWBORN 3
-    for (let i = 31007000; i <= 31007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 32007000; i <= 32007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 51000001; i <= 51000100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 52000001; i <= 52000100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 51007001; i <= 51007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 52007001; i <= 52007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    // FLOWBORN 4
-    for (let i = 41007000; i <= 41007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 42007000; i <= 42007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    // FLOWBORN 5
-    for (let i = 61007001; i <= 61007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 62007001; i <= 62007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    // FLOWBORN 6
-    for (let i = 81007001; i <= 81007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 82007001; i <= 82007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    // FLOWBORN 7
-    for (let i = 91007001; i <= 91007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    for (let i = 92007001; i <= 92007100; i++) {
-        flowbornIds.push(`${i}`);
-    }
-
-    // =====================================================
-    // DANH SÁCH ID LINH BẢO
-    // =====================================================
-
-    const dimensionIds = [];
-
-    for (let i = 1; i <= 100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 700000; i <= 700100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 10502000; i <= 10502100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 500013; i <= 500200; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 10509000; i <= 10509100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 709000; i <= 709100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 708000; i <= 708100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 508000; i <= 508100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 704000; i <= 704100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 504000; i <= 504100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 512000; i <= 512100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    for (let i = 712000; i <= 712100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-
-    // =====================================================
-    // DANH SÁCH ID BILLBOARD
-    // =====================================================
-
-    const billboardIds = [];
-
-    for (let i = 1; i <= 100; i++) {
-        billboardIds.push(`bobao${i}`);
-    }
-
-    // =====================================================
-    // CHỌN DỮ LIỆU THEO TRANG
-    // =====================================================
-
-    let ids = [];
-    let servers = [];
-
-    if (type === "giaodien") {
-        ids = giaodienIds;
-        servers = giaodienServers;
-    } else if (type === "billboard") {
-        ids = billboardIds;
-        servers = billboardServers;
-    } else if (type === "flowborn") {
-        ids = flowbornIds;
-        servers = flowbornServers;
-    } else if (type === "dimension") {
-        ids = dimensionIds;
-        servers = dimensionServers;
-    } else {
-        return;
-    }
-
-    // =====================================================
-    // SẮP XẾP ID Z - A THEO SỐ
-    // =====================================================
-
-    function sortIds(list) {
-        return list.sort((a, b) => {
-            const numberA = Number(a.match(/\d+$/)?.[0] || 0);
-            const numberB = Number(b.match(/\d+$/)?.[0] || 0);
-
-            return numberB - numberA || b.localeCompare(a);
-        });
-    }
-
-    ids = sortIds([...ids]);
-
-    // =====================================================
-    // CHIA DANH MỤC
-    // =====================================================
-
-    const categoryRanges = type === "giaodien"
-        ? [
+        giaodien: [
             {
                 label: "Avatar",
-                prefixes: ["touxiang", "valorpass"]
+                ids: combine(
+                    range(1, 43, "touxiang"),
+                    range(1, 1500, "valorpass")
+                )
             },
             {
                 label: "Frame",
-                prefixes: [
-                    "chusi_HeadFrame",
-                    "framepair",
-                    "HeadFrame"
-                ]
+                ids: combine(
+                    range(101, 104, "chusi_HeadFrame"),
+                    range(201, 630, "framepair"),
+                    range(630, 2000, "HeadFrame")
+                )
             },
             {
                 label: "Emote",
-                ranges: [
-                    { min: 41000, max: 41900 }
-                ],
-                numericOnly: true
+                ids: range(41000, 41900)
             },
             {
                 label: "Minion",
-                ranges: [
-                    { min: 93000, max: 93099 }
-                ],
-                numericOnly: true
+                ids: range(93000, 93099)
             }
-        ]
+        ],
 
-        : type === "flowborn"
-        ? [
+        flowborn: [
             {
                 label: "Flowborn 1",
-                ranges: [
-                    { min: 1, max: 100 },
-                    { min: 7000, max: 7100 },
-                    { min: 11007000, max: 11007100 },
-                    { min: 12007000, max: 12007100 }
-                ]
-            },
-            {
-                label: "Flowborn 3",
-                ranges: [
-                    { min: 31007000, max: 31007100 },
-                    { min: 32007000, max: 32007100 },
-                    { min: 51000000, max: 51000100 },
-                    { min: 52000000, max: 52000100 },
-                    { min: 51007000, max: 51007100 },
-                    { min: 52007000, max: 52007100 }
-                ]
-            },
-            {
-                label: "Flowborn 4",
-                ranges: [
-                    { min: 41007000, max: 41007100 },
-                    { min: 42007000, max: 42007100 }
-                ]
+                ids: combine(
+                    range(1, 100),
+                    range(7000, 7200)
+                )
             },
             {
                 label: "Flowborn 2",
-                ranges: [
-                    { min: 11007000, max: 11007100 },
-                    { min: 12007000, max: 12007100 }
-                ]
+                ids: combine(
+                    range(11007000, 11007100),
+                    range(12007000, 12007000)
+                )
+            },
+            {
+                label: "Flowborn 3",
+                ids: combine(
+                    range(31007000, 31007100),
+                    range(32007000, 32007100),
+                    range(51000001, 51000100),
+                    range(52000001, 52000100),
+                    range(51007001, 51007100),
+                    range(52007001, 52007100)
+                )
+            },
+            {
+                label: "Flowborn 4",
+                ids: combine(
+                    range(41007000, 41007100),
+                    range(42007000, 42007100)
+                )
             },
             {
                 label: "Flowborn 5",
-                ranges: [
-                    { min: 61007000, max: 61007100 },
-                    { min: 62007000, max: 62007100 }
-                ]
+                ids: combine(
+                    range(61007001, 61007100),
+                    range(62007001, 62007100)
+                )
             },
             {
                 label: "Flowborn 6",
-                ranges: [
-                    { min: 81007000, max: 81007100 },
-                    { min: 82007000, max: 82007100 }
-                ]
+                ids: combine(
+                    range(81007001, 81007100),
+                    range(82007001, 82007100)
+                )
             },
             {
                 label: "Flowborn 7",
-                ranges: [
-                    { min: 91007000, max: 91007100 },
-                    { min: 92007000, max: 92007100 }
-                ]
+                ids: combine(
+                    range(91007001, 91007100),
+                    range(92007001, 92007100)
+                )
             }
-        ]
+        ],
 
-        : type === "dimension"
-        ? [
+        dimension: [
             {
                 label: "Linh Bảo 1",
-                ranges: [
-                    { min: 1, max: 100 },
-                    { min: 700000, max: 700100 }
-                ]
+                ids: combine(
+                    range(1, 100),
+                    range(700000, 700100)
+                )
             },
             {
                 label: "Linh Bảo 2",
-                ranges: [
-                    { min: 10502000, max: 10502100 }
-                ]
+                ids: range(10502000, 10502100)
             },
             {
                 label: "Linh Bảo 3",
-                ranges: [
-                    { min: 500013, max: 500200 }
-                ]
+                ids: range(500013, 500200)
             },
             {
                 label: "Linh Bảo 4",
-                ranges: [
-                    { min: 10509000, max: 10509100 },
-                    { min: 709000, max: 709100 }
-                ]
+                ids: combine(
+                    range(10509000, 10509100),
+                    range(709000, 709100)
+                )
             },
             {
                 label: "Linh Bảo 5",
-                ranges: [
-                    { min: 708000, max: 708100 },
-                    { min: 508000, max: 508100 }
-                ]
+                ids: combine(
+                    range(708000, 708100),
+                    range(508000, 508100)
+                )
             },
             {
                 label: "Linh Bảo 6",
-                ranges: [
-                    { min: 704000, max: 704100 },
-                    { min: 504000, max: 504100 }
-                ]
+                ids: combine(
+                    range(704000, 704100),
+                    range(504000, 504100)
+                )
             },
             {
                 label: "Linh Bảo 7",
-                ranges: [
-                    { min: 512000, max: 512100 },
-                    { min: 712000, max: 712100 }
-                ]
+                ids: combine(
+                    range(512000, 512100),
+                    range(712000, 712100)
+                )
             }
         ]
-        : [];
+    };
+
+    // Billboard không chia danh mục
+    const allIds = type === "billboard"
+        ? range(1, 100, "bobao")
+        : categories[type]?.flatMap(group => group.ids);
+
+    if (!allIds) return;
+
+    const groups = categories[type] || [];
+    const servers = [
+        "https://dl.ops.kgtw.garenanow.com",
+        "https://dl.ops.kgth.garenanow.com",
+        "https://dl.ops.kgvn.garenanow.com",
+        "https://dl.ops.kgid.garenanow.com"
+    ];
 
     // =====================================================
-    // LỌC ID VÀO TỪNG DANH MỤC
+    // 4. TẠO URL ẢNH
     // =====================================================
 
-    const categoryGroups = categoryRanges
-        .map(group => ({
-            label: group.label,
+    function getImageUrl(id, server) {
 
-            ids: ids.filter(id => {
-                // Lọc theo tiền tố: Avatar và Frame
-                if (group.prefixes) {
-                    return group.prefixes.some(prefix =>
-                        id.startsWith(prefix)
-                    );
-                }
+        const paths = {
+            billboard: {
+                tw: "/CHT/BoBao/",
+                th: "/TH/BoBao/",
+                vn: "/hok/VN/BoBao/",
+                id: "/ID/BoBao/"
+            },
+            flowborn: {
+                tw: "/CHT/Dimension/",
+                th: "/TH/Dimension/",
+                vn: "/hok/VN/Dimension/",
+                id: "/ID/Dimension/"
+            },
+            dimension: {
+                tw: "/CHT/Spriteling/Clothes/",
+                th: "/TH/Spriteling/Clothes/",
+                vn: "/hok/VN/Spriteling/Clothes/",
+                id: "/ID/Spriteling/Clothes/"
+            }
+        };
 
-                const number = Number(
-                    id.match(/\d+$/)?.[0] || 0
-                );
+        const region = [
+            "tw", "th", "vn", "id"
+        ][servers.indexOf(server)];
 
-                // Chỉ nhận ID toàn số: Emote
-                if (group.numericOnly && !/^\d+$/.test(id)) {
-                    return false;
-                }
-
-                return group.ranges.some(range =>
-                    number >= range.min &&
-                    number <= range.max
-                );
-            })
-        }))
-        .filter(group => group.ids.length > 0);
-
-    const categoryContainer = archive.querySelector(
-        ".archive-categories"
-    );
-
-    // =====================================================
-    // ĐẾM ẢNH
-    // =====================================================
-
-    let checkedCount = 0;
-    let validCount = 0;
-    let renderVersion = 0;
-
-    function updateImageStatus(version) {
-        if (version !== renderVersion) return;
-
-        checkedCount++;
-
-        if (!status) return;
-
-        if (checkedCount >= ids.length) {
-            status.textContent = `Danh sách ${validCount} ảnh`;
-        } else {
-            status.textContent =
-                `Đang kiểm tra ${checkedCount}/${ids.length} ID · ${validCount} ảnh hợp lệ`;
+        if (type !== "giaodien") {
+            return `${server}${paths[type][region]}${id}.png`;
         }
-    }
 
-    if (status) {
-        status.textContent = `Đang tải ${ids.length} ID...`;
+        const isMinion = /^93\d{3}$/.test(id);
+        const isHeadFrame = id.includes("HeadFrame");
+        const isAvatar = /^(touxiang|valorpass)/.test(id);
+
+        const folders = {
+            tw: {
+                minion: "/CHT/MinionSkin/",
+                frame: "/CHT/PlayerHeadFrame/",
+                avatar: "/CHT/headicon/",
+                other: "/CHT/ValorPass/InnerBattleEffect/"
+            },
+            th: {
+                minion: "/TH/MinionSkin/",
+                frame: "/TH/PlayerHeadFrame/",
+                avatar: "/TH/PlayerHeadicon/",
+                other: "/TH/InnerBattleEffectNew/"
+            },
+            vn: {
+                minion: "/hok/VN/MinionSkin/",
+                frame: "/hok/VN/PlayerHeadFrame/",
+                avatar: "/hok/VN/PlayerHeadIcon/",
+                other: "/hok/VN/client/InnerBattleEffectNew/"
+            },
+            id: {
+                minion: "/ID/MinionSkin/",
+                frame: "/ID/PlayerHeadFrame/",
+                avatar: "/ID/PlayerHeadIcon/",
+                other: "/ID/InnerBattleEffect/"
+            }
+        };
+
+        const folder = isMinion
+            ? "minion"
+            : isHeadFrame
+            ? "frame"
+            : isAvatar
+            ? "avatar"
+            : "other";
+
+        const suffix = isMinion ? "_share" : "";
+
+        return `${server}${folders[region][folder]}${id}${suffix}.png`;
     }
 
     // =====================================================
-    // LẤY ID ẢNH THỰC TẾ CHO FRAMEPAIR
+    // 5. FRAMEPAIR
     // =====================================================
 
     function getFramePairIds(id) {
@@ -623,49 +350,86 @@ const giaodienServers = [
     }
 
     // =====================================================
-    // TẠO ẢNH VÀ THỬ CÁC SERVER
+    // 6. TẢI ẢNH VÀ THỬ SERVER
     // =====================================================
 
-    function loadImageFromServers(img, id, version, callback) {
-        let serverIndex = 0;
-        let finished = false;
+    function loadImage(img, id, version) {
 
-        function tryNextServer() {
-            if (version !== renderVersion || finished) return;
+        return new Promise(resolve => {
 
-            if (serverIndex >= servers.length) {
+            let index = 0;
+            let finished = false;
+
+            function finish(success) {
+                if (finished) return;
+
                 finished = true;
-                callback(false);
-                return;
+                img.onload = null;
+                img.onerror = null;
+
+                resolve(success);
             }
 
-            img.src = servers[serverIndex](id);
-            serverIndex++;
-        }
+            function tryNext() {
 
-        img.onload = () => {
-            if (version !== renderVersion || finished) return;
+                if (version !== renderVersion) {
+                    finish(false);
+                    return;
+                }
 
-            finished = true;
-            callback(true);
-        };
+                if (index >= servers.length) {
+                    finish(false);
+                    return;
+                }
 
-        img.onerror = () => {
-            if (version !== renderVersion || finished) return;
+                img.src = getImageUrl(id, servers[index]);
+                index++;
+            }
 
-            tryNextServer();
-        };
+            img.onload = () => {
+                if (version !== renderVersion) {
+                    finish(false);
+                    return;
+                }
 
-        tryNextServer();
+                finish(true);
+            };
+
+            img.onerror = tryNext;
+
+            tryNext();
+        });
     }
 
     // =====================================================
-    // TẠO MỘT THẺ ẢNH
+    // 7. TRẠNG THÁI ẢNH
     // =====================================================
 
-    function createItem(id) {
+    let renderVersion = 0;
+    let checkedCount = 0;
+    let validCount = 0;
+    let totalCount = 0;
+
+    function updateStatus(version) {
+
+        if (version !== renderVersion) return;
+
+        checkedCount++;
+
+        if (!status) return;
+
+        status.textContent = checkedCount >= totalCount
+            ? `Danh sách ${validCount} ảnh`
+            : `Đang kiểm tra ${checkedCount}/${totalCount} ID · ${validCount} ảnh hợp lệ`;
+    }
+
+    // =====================================================
+    // 8. TẠO THẺ ẢNH
+    // =====================================================
+
+    function createItem(id, version) {
+
         const item = document.createElement("div");
-        const version = renderVersion;
 
         item.className = type === "billboard"
             ? "archive-item billboard-item"
@@ -679,40 +443,33 @@ const giaodienServers = [
             ? "billboard-name"
             : "archive-name";
 
-        if (type === "billboard") {
-            name.textContent = billboardNames[id] || id;
-        } else {
-            name.textContent = id.match(/\d+$/)?.[0] || id;
-        }
+        name.textContent = type === "billboard"
+            ? billboardNames[id] || id
+            : id.match(/\d+$/)?.[0] || id;
 
         if (type === "billboard") {
             item.appendChild(name);
         }
 
-        // =================================================
-        // FRAMEPAIR: KIỂM TRA HAI ẢNH
-        // =================================================
-
+        // FRAMEPAIR
         if (type === "giaodien" && id.startsWith("framepair")) {
-            const pairContainer = document.createElement("div");
 
-            pairContainer.className = "archive-pair-images";
+            const container = document.createElement("div");
 
-            pairContainer.style.display = "flex";
-            pairContainer.style.gap = "4px";
-            pairContainer.style.width = "100%";
-            pairContainer.style.alignItems = "center";
-            pairContainer.style.justifyContent = "center";
+            container.className = "archive-pair-images";
 
-            item.appendChild(pairContainer);
-            item.appendChild(name);
+            container.style.cssText = `
+                display:flex;
+                gap:4px;
+                width:100%;
+                align-items:center;
+                justify-content:center;
+            `;
 
-            const pairIds = getFramePairIds(id);
+            item.append(container, name);
 
-            let completedCount = 0;
-            let successCount = 0;
+            const images = getFramePairIds(id).map(frameId => {
 
-            pairIds.forEach(frameId => {
                 const img = document.createElement("img");
 
                 img.className = "archive-image";
@@ -720,48 +477,38 @@ const giaodienServers = [
                 img.loading = "lazy";
                 img.decoding = "async";
 
-                img.style.width = "50%";
-                img.style.minWidth = "0";
-                img.style.objectFit = "contain";
+                img.style.cssText = `
+                    width:50%;
+                    min-width:0;
+                    object-fit:contain;
+                `;
 
-                pairContainer.appendChild(img);
+                container.appendChild(img);
 
-                loadImageFromServers(
-                    img,
-                    frameId,
-                    version,
-                    success => {
-                        if (version !== renderVersion) return;
+                return loadImage(img, frameId, version)
+                    .then(success => {
+                        if (!success) img.remove();
+                        return success;
+                    });
+            });
 
-                        completedCount++;
+            Promise.all(images).then(results => {
 
-                        if (success) {
-                            successCount++;
-                        } else {
-                            img.remove();
-                        }
+                if (version !== renderVersion) return;
 
-                        // Chỉ đếm một lần khi cả hai ảnh đã kiểm tra xong
-                        if (completedCount === pairIds.length) {
-                            if (successCount === 0) {
-                                item.remove();
-                            } else {
-                                validCount++;
-                            }
+                if (results.some(Boolean)) {
+                    validCount++;
+                } else {
+                    item.remove();
+                }
 
-                            updateImageStatus(version);
-                        }
-                    }
-                );
+                updateStatus(version);
             });
 
             return item;
         }
 
-        // =================================================
-        // CÁC LOẠI ẢNH CÒN LẠI
-        // =================================================
-
+        // ẢNH THÔNG THƯỜNG
         const img = document.createElement("img");
 
         img.className = type === "billboard"
@@ -774,72 +521,71 @@ const giaodienServers = [
 
         item.appendChild(img);
 
-        if (
-            type === "giaodien" ||
-            type === "flowborn" ||
-            type === "dimension"
-        ) {
+        if (type !== "billboard") {
             item.appendChild(name);
         }
 
-        loadImageFromServers(
-            img,
-            id,
-            version,
-            success => {
-                if (version !== renderVersion) return;
+        loadImage(img, id, version).then(success => {
 
-                if (success) {
-                    validCount++;
-                } else {
-                    item.remove();
-                }
+            if (version !== renderVersion) return;
 
-                updateImageStatus(version);
+            if (success) {
+                validCount++;
+            } else {
+                item.remove();
             }
-        );
+
+            updateStatus(version);
+        });
 
         return item;
     }
 
     // =====================================================
-    // HIỂN THỊ GRID
+    // 9. HIỂN THỊ GRID
     // =====================================================
 
-    function renderGrid() {
+    function renderGrid(list) {
+
         renderVersion++;
+
+        const version = renderVersion;
 
         checkedCount = 0;
         validCount = 0;
+        totalCount = list.length;
 
         grid.innerHTML = "";
 
         if (status) {
-            status.textContent = `Đang tải ${ids.length} ID...`;
+            status.textContent = `Đang tải ${totalCount} ID...`;
+        }
+
+        if (!totalCount) {
+            if (status) {
+                status.textContent = "Không có ID trong danh mục này";
+            }
+            return;
         }
 
         const fragment = document.createDocumentFragment();
 
-        ids.forEach(id => {
-            fragment.appendChild(createItem(id));
+        sortIds(list).forEach(id => {
+            fragment.appendChild(createItem(id, version));
         });
 
         grid.appendChild(fragment);
-
-        if (ids.length === 0 && status) {
-            status.textContent = "Không có ID trong danh mục này";
-        }
     }
 
     // =====================================================
-    // ICON DANH MỤC
+    // 10. ICON DANH MỤC
     // =====================================================
 
     const categoryIcons = {
-        "Avatar": "avatar.png",
-        "Frame": "frame.png",
-        "Emote": "emote.png",
-        "Minion": "minion.png",
+        Avatar: "avatar.png",
+        Frame: "frame.png",
+        Emote: "emote.png",
+        Minion: "minion.png",
 
         "Flowborn 1": "flowborn-1.png",
         "Flowborn 2": "flowborn-2.png",
@@ -858,17 +604,18 @@ const giaodienServers = [
         "Linh Bảo 7": "linhbao-7.png"
     };
 
-    const categoryIconPath = "assets/image/linhbao-icon/";
+    const iconPath = "assets/image/linhbao-icon/";
 
     // =====================================================
-    // TẠO NÚT DANH MỤC
+    // 11. TẠO DANH MỤC
     // =====================================================
 
     function createCategory(group, index) {
+
         const button = document.createElement("button");
 
-        button.className = "archive-category";
         button.type = "button";
+        button.className = "archive-category";
 
         const img = document.createElement("img");
 
@@ -877,17 +624,19 @@ const giaodienServers = [
         img.loading = "lazy";
 
         const name = document.createElement("span");
+
         name.textContent = group.label;
 
-        const iconFile = categoryIcons[group.label];
+        // Icon có sẵn
+        const icon = categoryIcons[group.label];
 
-        if (iconFile) {
-            img.src = categoryIconPath + iconFile;
+        if (icon) {
+            img.src = iconPath + icon;
         } else {
-            let serverIndex = 0;
-            let thumbnailId = group.ids[0];
 
-            // Nếu thumbnail là framepair thì lấy ảnh frame đầu tiên
+            // Tự lấy ảnh đầu tiên làm thumbnail
+            let thumbnailId = sortIds(group.ids)[0];
+
             if (
                 type === "giaodien" &&
                 thumbnailId?.startsWith("framepair")
@@ -895,34 +644,39 @@ const giaodienServers = [
                 thumbnailId = getFramePairIds(thumbnailId)[0];
             }
 
-            function loadThumbnail() {
-                if (!thumbnailId || serverIndex >= servers.length) {
+            let serverIndex = 0;
+
+            function tryThumbnail() {
+
+                if (serverIndex >= servers.length) {
                     img.style.visibility = "hidden";
                     return;
                 }
 
-                img.src = servers[serverIndex](thumbnailId);
+                img.src = getImageUrl(
+                    thumbnailId,
+                    servers[serverIndex]
+                );
+
                 serverIndex++;
             }
 
-            img.onerror = loadThumbnail;
-
-            loadThumbnail();
+            img.onerror = tryThumbnail;
         }
 
-        button.appendChild(img);
-        button.appendChild(name);
+        button.append(img, name);
 
         button.addEventListener("click", () => {
+
             categoryContainer
                 .querySelectorAll(".archive-category")
-                .forEach(item => item.classList.remove("active"));
+                .forEach(element => {
+                    element.classList.remove("active");
+                });
 
             button.classList.add("active");
 
-            ids = sortIds([...group.ids]);
-
-            renderGrid();
+            renderGrid(group.ids);
         });
 
         categoryContainer.appendChild(button);
@@ -933,23 +687,25 @@ const giaodienServers = [
     }
 
     // =====================================================
-    // KHỞI TẠO
+    // 12. KHỞI TẠO
     // =====================================================
 
-    if (categoryGroups.length && categoryContainer) {
+    if (groups.length && categoryContainer) {
+
         categoryContainer.innerHTML = "";
 
-        categoryGroups.forEach((group, index) => {
-            createCategory(group, index);
-        });
+        groups.forEach(createCategory);
 
         // Mặc định chọn danh mục đầu tiên
-        ids = sortIds([...categoryGroups[0].ids]);
+        renderGrid(groups[0].ids);
 
-    } else if (categoryContainer) {
-        categoryContainer.remove();
+    } else {
+
+        if (categoryContainer) {
+            categoryContainer.remove();
+        }
+
+        renderGrid(allIds);
     }
-
-    renderGrid();
 
 });
