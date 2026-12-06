@@ -376,13 +376,6 @@ const categoryRanges = type === "flowborn"
                 { min: 7000, max: 7100 }
             ]
         },
-        {//FLOWBORN 2
-            label: "Flowborn 2",
-            ranges: [
-                { min: 11007000, max: 11007100 },
-                { min: 12007000, max: 12007100 }
-            ]
-        },
         {//FLOWBORN 3
             label: "Flowborn 3",
             ranges: [
@@ -399,6 +392,13 @@ const categoryRanges = type === "flowborn"
             ranges: [
                 { min: 41007000, max: 41007100 },
                 { min: 42007000, max: 42007100 }
+            ]
+        },
+        {//FLOWBORN 2
+            label: "Flowborn 2",
+            ranges: [
+                { min: 11007000, max: 11007100 },
+                { min: 12007000, max: 12007100 }
             ]
         },
         {//FLOWBORN 5
