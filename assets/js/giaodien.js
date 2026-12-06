@@ -98,26 +98,57 @@ document.addEventListener("DOMContentLoaded", () => {
     // SERVER ẢNH
     // =====================================================
 
-    const avatarServers = [
-        id => `https://dl.ops.kgtw.garenanow.com/CHT/headicon/${id}.png`,
-        id => `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadicon/${id}.png`,
-        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadIcon/${id}.png`,
-        id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadIcon/${id}.png`
-    ];
+const giaodienServers = [
 
-    const frameServers = [
-        id => `https://dl.ops.kgtw.garenanow.com/CHT/PlayerHeadFrame/${id}.png`,
-        id => `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadFrame/${id}.png`,
-        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadFrame/${id}.png`,
-        id => `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadFrame/${id}.png`
-    ];
+    id => {
+        if (id.includes("HeadFrame")) {
+            return `https://dl.ops.kgtw.garenanow.com/CHT/PlayerHeadFrame/${id}.png`;
+        }
 
-    const emoteServers = [
-        id => `https://dl.ops.kgtw.garenanow.com/CHT/ValorPass/InnerBattleEffect/${id}.png`,
-        id => `https://dl.ops.kgth.garenanow.com/TH/InnerBattleEffectNew/${id}.png`,
-        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/client/InnerBattleEffectNew/${id}.png`,
-        id => `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/${id}.png`
-    ];
+        if (/^(touxiang|valorpass)/.test(id)) {
+            return `https://dl.ops.kgtw.garenanow.com/CHT/headicon/${id}.png`;
+        }
+
+        return `https://dl.ops.kgtw.garenanow.com/CHT/ValorPass/InnerBattleEffect/${id}.png`;
+    },
+
+    id => {
+        if (id.includes("HeadFrame")) {
+            return `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadFrame/${id}.png`;
+        }
+
+        if (/^(touxiang|valorpass)/.test(id)) {
+            return `https://dl.ops.kgth.garenanow.com/TH/PlayerHeadicon/${id}.png`;
+        }
+
+        return `https://dl.ops.kgth.garenanow.com/TH/InnerBattleEffectNew/${id}.png`;
+    },
+
+    id => {
+        if (id.includes("HeadFrame")) {
+            return `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadFrame/${id}.png`;
+        }
+
+        if (/^(touxiang|valorpass)/.test(id)) {
+            return `https://dl.ops.kgvn.garenanow.com/hok/VN/PlayerHeadIcon/${id}.png`;
+        }
+
+        return `https://dl.ops.kgvn.garenanow.com/hok/VN/client/InnerBattleEffectNew/${id}.png`;
+    },
+
+    id => {
+        if (id.includes("HeadFrame")) {
+            return `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadFrame/${id}.png`;
+        }
+
+        if (/^(touxiang|valorpass)/.test(id)) {
+            return `https://dl.ops.kgid.garenanow.com/ID/PlayerHeadIcon/${id}.png`;
+        }
+
+        return `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/${id}.png`;
+    }
+
+];
 
     const billboardServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/BoBao/${id}.png`,
