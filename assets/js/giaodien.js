@@ -110,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             return `https://dl.ops.kgtw.garenanow.com/CHT/ValorPass/InnerBattleEffect/${id}.png`;
+            return `https://dl.ops.kgtw.garenanow.com/CHT/MinionSkin/${id}_share.png`;
         },
 
         id => {
@@ -122,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             return `https://dl.ops.kgth.garenanow.com/TH/InnerBattleEffectNew/${id}.png`;
+            return `https://dl.ops.kgth.garenanow.com/TH/MinionSkin/${id}_share.png`;
         },
 
         id => {
@@ -134,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             return `https://dl.ops.kgvn.garenanow.com/hok/VN/client/InnerBattleEffectNew/${id}.png`;
+            return `https://dl.ops.kgvn.garenanow.com/hok/VN/MinionSkin/${id}_share.png`;
         },
 
         id => {
@@ -146,6 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             return `https://dl.ops.kgid.garenanow.com/ID/InnerBattleEffect/${id}.png`;
+            return `https://dl.ops.kgid.garenanow.com/ID/MinionSkin/${id}_share.png`;
         }
     ];
 
@@ -200,6 +204,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // EMOTE
     for (let i = 41000; i <= 41900; i++) {
+        giaodienIds.push(`${i}`);
+    }
+    
+    // MINION
+    for (let i = 93000; i <= 93099; i++) {
         giaodienIds.push(`${i}`);
     }
 
@@ -411,6 +420,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 label: "Emote",
                 ranges: [
                     { min: 41000, max: 41900 }
+                ],
+                numericOnly: true
+            },
+            {
+                label: "Minion",
+                ranges: [
+                    { min: 93000, max: 93099 }
                 ],
                 numericOnly: true
             }
@@ -821,6 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Avatar": "avatar-1.png",
         "Frame": "frame-1.png",
         "Emote": "emote-1.png",
+        "Minion": "minion-1.png
 
         "Flowborn 1": "flowborn-1.png",
         "Flowborn 2": "flowborn-2.png",
