@@ -610,81 +610,94 @@ document.addEventListener("DOMContentLoaded", () => {
     // 11. TẠO DANH MỤC
     // =====================================================
 
-    function createCategory(group, index) {
 
-        const button = document.createElement("button");
+function createCategory(group, index) {
 
-        button.type = "button";
-        button.className = "archive-category";
+    const button = document.createElement("button");
 
-        const img = document.createElement("img");
+    button.type = "button";
+    button.className = "archive-category";
 
-        img.className = "archive-category-icon";
-        img.alt = group.label;
-        img.loading = "lazy";
+    const img = document.createElement("img");
 
-        const name = document.createElement("span");
+    img.className = "archive-category-icon";
+    img.alt = group.label;
+    img.loading = "lazy";
 
-        name.textContent = group.label;
+    const name = document.createElement("span");
 
-        // Icon có sẵn
-        const icon = categoryIcons[group.label];
+    name.textContent = group.label;
 
-        if (icon) {
-            img.src = iconPath + icon;
-        } else {
+    // Icon có sẵn
+    const icon = categoryIcons[group.label];
 
-            // Tự lấy ảnh đầu tiên làm thumbnail
-            let thumbnailId = sortIds(group.ids)[0];
+    if (icon) {
+        img.src = iconPath + icon;
+    } else {
 
-            if (
-                type === "giaodien" &&
-                thumbnailId?.startsWith("framepair")
-            ) {
-                thumbnailId = getFramePairIds(thumbnailId)[0];
-            }
+        // Tự lấy ảnh đầu tiên làm thumbnail
+        let thumbnailId = sortIds(group.ids)[0];
 
-            let serverIndex = 0;
-
-            function tryThumbnail() {
-
-                if (serverIndex >= servers.length) {
-                    img.style.visibility = "hidden";
-                    return;
-                }
-
-                img.src = getImageUrl(
-                    thumbnailId,
-                    servers[serverIndex]
-                );
-
-                serverIndex++;
-            }
-
-            img.onerror = tryThumbnail;
+        if (
+            type === "giaodien" &&
+            thumbnailId?.startsWith("framepair")
+        ) {
+            thumbnailId = getFramePairIds(thumbnailId)[0];
         }
 
-        button.append(img, name);
+        let serverIndex = 0;
 
-        button.addEventListener("click", () => {
+        function tryThumbnail() {
 
-            categoryContainer
-                .querySelectorAll(".archive-category")
-                .forEach(element => {
-                    element.classList.remove("active");
-                });
+            if (serverIndex >= servers.length) {
+                img.style.visibility = "hidden";
+                return;
+            }
 
-            button.classList.add("active");
+            img.src = getImageUrl(
+                thumbnailId,
+                servers[serverIndex]
+            );
 
-            renderGrid(group.ids);
-        });
-
-        categoryContainer.appendChild(button);
-
-        if (index === 0) {
-            button.classList.add("active");
+            serverIndex++;
         }
+
+        img.onerror = tryThumbnail;
     }
+
+    button.append(img, name);
+
+    // Chọn danh mục
+    function selectCategory() {
+
+        categoryContainer
+            .querySelectorAll(".archive-category")
+            .forEach(element => {
+                element.classList.remove("active");
+            });
+
+        button.classList.add("active");
+
+        // Chỉ bật is-minion khi chọn Minion
+        grid.classList.toggle(
+            "is-minion",
+            type === "giaodien" &&
+            group.label.toLowerCase() === "minion"
+        );
+
+        renderGrid(group.ids);
+    }
+
+    button.addEventListener("click", selectCategory);
+
+    categoryContainer.appendChild(button);
+
+    // Danh mục đầu tiên được chọn mặc định
+    if (index === 0) {
+        selectCategory();
+    }
+}
+
 
     // =====================================================
     // 12. KHỞI TẠO
