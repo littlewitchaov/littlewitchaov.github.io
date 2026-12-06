@@ -3144,10 +3144,17 @@ body.light-theme {
     opacity: 1;
     filter: drop-shadow(0 0 6px rgba(230, 190, 100, 0.7));
 }
-.archive-item img {
-    display: block;
+/* MINION */
+.archive-grid.is-minion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.archive-grid.is-minion .archive-item img {
     width: 100%;
+    aspect-ratio: 1136 / 640;
     height: auto;
-    aspect-ratio: auto;
     object-fit: contain;
+    display: block;
 }
