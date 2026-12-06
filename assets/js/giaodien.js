@@ -157,10 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
         giaodienIds.push(`chusi_HeadFrame${i}`);
     }
     for (let i = 201; i <= 630; i++) {
-        giaodienIds.push(`huodong_HeadFrame${i}`);
-    }
-    for (let i = 201; i <= 630; i++) {
-        giaodienIds.push(`pifu_HeadFrame${i}`);
+        giaodienIds.push(`framepair${i}`);
     }
     for (let i = 630; i <= 2000; i++) {
         giaodienIds.push(`HeadFrame${i}`);
