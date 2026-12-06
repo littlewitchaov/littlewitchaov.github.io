@@ -420,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         status.textContent = checkedCount >= totalCount
             ? `Danh sách ${validCount} ảnh`
-            : `Đang kiểm tra ${checkedCount}/${totalCount} ID · ${validCount} ảnh hợp lệ`;
+            : `Vui lòng chờ giây lát. Đang kiểm tra ${checkedCount}/${totalCount} ID · ${validCount} ảnh hợp lệ`;
     }
 
     // =====================================================
