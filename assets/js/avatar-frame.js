@@ -218,11 +218,11 @@ document.addEventListener("DOMContentLoaded", () => {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 4
-    for (let i = 508000; i <= 508100; i++) {
+    for (let i = 10509000; i <= 10509100; i++) {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 5
-    for (let i = 512000; i <= 512100; i++) {
+    for (let i = 708000; i <= 708100; i++) {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 6
@@ -234,7 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 8
-    for (let i = 708000; i <= 708100; i++) {
+    for (let i = 512000; i <= 512100; i++) {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 9
@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 12
-    for (let i = 10509000; i <= 10509100; i++) {
+    for (let i = 508000; i <= 508100; i++) {
         dimensionIds.push(`${i}`);
     }
 
@@ -322,15 +322,15 @@ document.addEventListener("DOMContentLoaded", () => {
             { label: "Linh Bảo 1", min: 1, max: 100 },
             { label: "Linh Bảo 2", min: 10502000, max: 10502100 },
             { label: "Linh Bảo 3", min: 500013, max: 500200 },
-            { label: "Kính", min: 508000, max: 508100 },
-            { label: "Nón", min: 512000, max: 512100 },
+            { label: "Linh Bảo 4", min: 10509000, max: 10509100 },
+            { label: "Linh Bảo 5", min: 708000, max: 708100 },
             { label: "Linh Bảo 6", min: 700000, max: 700100 },
             { label: "Linh Bảo 7", min: 704000, max: 704100 },
-            { label: "Linh Bảo 8", min: 708000, max: 708100 },
+            { label: "Linh Bảo 8", min: 512000, max: 512100 },
             { label: "Linh Bảo 9", min: 709000, max: 709100 },
             { label: "Linh Bảo 10", min: 712000, max: 712100 },
-            { label: "Áo", min: 504000, max: 504100 },
-            { label: "Linh Bảo 12", min: 10509000, max: 10509100 }
+            { label: "Linh Bảo 11", min: 504000, max: 504100 },
+            { label: "Linh Bảo 12", min: 508000, max: 508100 },
         ]
         : [];
 
@@ -520,8 +520,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Linh Bảo 1": "linhbao-1.png",
         "Linh Bảo 2": "linhbao-2.png",
         "Linh Bảo 3": "linhbao-3.png",
-        "Áo": "ao-thun.png",
-        "Kính": "kinh.png",
+        "Linh Bảo 4": "linhbao-4.png",
+        "Linh Bảo 5": "linhbao-5.png",
         "Nón": "non.png"
     };
 
