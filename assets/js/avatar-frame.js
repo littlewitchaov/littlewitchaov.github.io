@@ -519,6 +519,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const categoryIcons = {
         "Linh Bảo 1": "linhbao-1.png",
         "Linh Bảo 2": "linhbao-2.png",
+        "Linh Bảo 3": "linhbao-3.png",
         "Áo": "ao-thun.png",
         "Kính": "kinh.png",
         "Nón": "non.png"
