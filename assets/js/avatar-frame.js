@@ -141,55 +141,38 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     // =====================================================
-    // DANH SÁCH ID AVATAR
+    // DANH SÁCH ID VẬT PHẨM
     // =====================================================
 
-    const avatarIds = [];
-
+    const giaodienIds = [];
+    // AVATAR
     for (let i = 1; i <= 43; i++) {
-        avatarIds.push(`touxiang${i}`);
+        giaodienIds.push(`touxiang${i}`);
     }
-
     for (let i = 1; i <= 1500; i++) {
-        avatarIds.push(`valorpass${i}`);
+        giaodienIds.push(`valorpass${i}`);
     }
-
-    // =====================================================
-    // DANH SÁCH ID FRAME
-    // =====================================================
-
-    const frameIds = [];
-
+    // FRAME
     for (let i = 101; i <= 104; i++) {
-        frameIds.push(`chushi_HeadFrame${i}`);
+        giaodienIds.push(`chusi_HeadFrame${i}`);
     }
-
     for (let i = 201; i <= 630; i++) {
-        frameIds.push(`huodong_HeadFrame${i}`);
+        giaodienIds.push(`huodong_HeadFrame${i}`);
     }
-
     for (let i = 201; i <= 630; i++) {
-        frameIds.push(`pifu_HeadFrame${i}`);
+        giaodienIds.push(`pifu_HeadFrame${i}`);
     }
-
     for (let i = 630; i <= 2000; i++) {
-        frameIds.push(`HeadFrame${i}`);
+        giaodienIds.push(`HeadFrame${i}`);
     }
-
-    // =====================================================
-    // DANH SÁCH ID EMOTE
-    // =====================================================
-
-    const emoteIds = [];
-
+        // EMOTE
     for (let i = 41000; i <= 41900; i++) {
-        emoteIds.push(`${i}`);
+        giaodienIds.push(`${i}`);
     }
 
     // =====================================================
     // DANH SÁCH ID FLOWBORN
     // =====================================================
-
     const flowbornIds = [];
 
     for (let i = 1; i <= 100; i++) {
@@ -326,15 +309,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let ids = [];
     let servers = [];
 
-    if (type === "avatar") {
-        ids = avatarIds;
-        servers = avatarServers;
-    } else if (type === "frame") {
-        ids = frameIds;
-        servers = frameServers;
-    } else if (type === "emote") {
-        ids = emoteIds;
-        servers = emoteServers;
+    if (type === "giaodien") {
+        ids = giaodienIds;
+        servers = giaodienServers;
     } else if (type === "billboard") {
         ids = billboardIds;
         servers = billboardServers;
@@ -486,6 +463,40 @@ const categoryRanges = type === "flowborn"
             ]
         },
     ]
+    : type === "giaodien"
+    ? [
+        // AVATAR
+        {
+            label: "Avatar",
+            ranges: [
+                { min: 1, max: 43 },
+                { min: 1, max: 1500 }
+            ]
+        },
+
+        // FRAME
+        {
+            label: "Frame",
+            ranges: [
+                { min: 101, max: 104 },
+                { min: 201, max: 630 },
+                { min: 630, max: 2000 },
+            ]
+        },
+
+        // EMOTE
+        {
+            label: "Emote",
+            ranges: [
+                { min: 41000, max: 41900 }
+            ]
+        },
+
+        708100 },
+                { min: 508000, max: 508100 }
+            ]
+        },
+    ]
     : [];
 
 const categoryGroups = categoryRanges.map(group => ({
@@ -574,9 +585,7 @@ const categoryGroups = categoryRanges.map(group => ({
         item.appendChild(img);
 
         if (
-            type === "avatar" ||
-            type === "frame" ||
-            type === "emote" ||
+            type === "giaodien" ||
             type === "flowborn" ||
             type === "dimension"
         ) {
@@ -675,6 +684,9 @@ const categoryGroups = categoryRanges.map(group => ({
     // =====================================================
 
     const categoryIcons = {
+        "Avatar": "avatar-1.png",
+        "Frame": "frame-1.png",
+        "Emote": "emote-1.png",
         "Flowborn 1": "flowborn-1.png",
         "Flowborn 2": "flowborn-2.png",
         "Flowborn 3": "flowborn-3.png",
