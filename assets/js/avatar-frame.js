@@ -524,7 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Nón": "non.png"
     };
 
-    const categoryIconPath = "assets/images/linhbao-icon/";
+    const categoryIconPath = "assets/image/linhbao-icon/";
 
     // =====================================================
     // TẠO NÚT DANH MỤC
