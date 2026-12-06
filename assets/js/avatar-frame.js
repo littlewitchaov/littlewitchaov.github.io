@@ -241,18 +241,19 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 704000; i <= 704100; i++) {
         dimensionIds.push(`${i}`);
     }
+    // LINH BẢO 61
+    for (let i = 504000; i <= 504100; i++) {
+        dimensionIds.push(`${i}`);
+    }
     // LINH BẢO 7
     for (let i = 512000; i <= 512100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // LINH BẢO 8
+    // LINH BẢO 71
     for (let i = 712000; i <= 712100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // LINH BẢO 9
-    for (let i = 504000; i <= 504100; i++) {
-        dimensionIds.push(`${i}`);
-    }
+
 
 
     // =====================================================
@@ -377,7 +378,8 @@ const categoryRanges = type === "flowborn"
         {
             label: "Linh Bảo 6",
             ranges: [
-                { min: 704000, max: 704100 }
+                { min: 704000, max: 704100 },
+                { min: 504000, max: 504100 }
             ]
         },
 
@@ -385,25 +387,10 @@ const categoryRanges = type === "flowborn"
         {
             label: "Linh Bảo 7",
             ranges: [
-                { min: 512000, max: 512100 }
-            ]
-        },
-
-        // LINH BẢO 8
-        {
-            label: "Linh Bảo 8",
-            ranges: [
+                { min: 512000, max: 512100 },
                 { min: 712000, max: 712100 }
             ]
         },
-
-        // LINH BẢO 9
-        {
-            label: "Linh Bảo 9",
-            ranges: [
-                { min: 504000, max: 504100 }
-            ]
-        }
     ]
     : [];
 
