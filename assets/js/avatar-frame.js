@@ -214,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 3
-    for (let i = 504000; i <= 504100; i++) {
+    for (let i = 500013; i <= 500200; i++) {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 4
@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 11
-    for (let i = 500000; i <= 500200; i++) {
+    for (let i = 504000; i <= 504100; i++) {
         dimensionIds.push(`${i}`);
     }
     // LINH BẢO 12
@@ -321,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ? [
             { label: "Linh Bảo 1", min: 1, max: 100 },
             { label: "Linh Bảo 2", min: 10502000, max: 10502100 },
-            { label: "Áo", min: 504000, max: 504100 },
+            { label: "Linh Bảo 3", min: 500013, max: 500200 },
             { label: "Kính", min: 508000, max: 508100 },
             { label: "Nón", min: 512000, max: 512100 },
             { label: "Linh Bảo 6", min: 700000, max: 700100 },
@@ -329,7 +329,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { label: "Linh Bảo 8", min: 708000, max: 708100 },
             { label: "Linh Bảo 9", min: 709000, max: 709100 },
             { label: "Linh Bảo 10", min: 712000, max: 712100 },
-            { label: "Linh Bảo 11", min: 500000, max: 500200 },
+            { label: "Áo", min: 504000, max: 504100 },
             { label: "Linh Bảo 12", min: 10509000, max: 10509100 }
         ]
         : [];
