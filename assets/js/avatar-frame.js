@@ -517,14 +517,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================================
 
     const categoryIcons = {
-        "Linh Bảo 1": "linh-bao-1.png",
-        "Linh Bảo 2": "linh-bao-2.png",
+        "Linh Bảo 1": "linhbao-1.png",
+        "Linh Bảo 2": "linhbao-2.png",
         "Áo": "ao-thun.png",
         "Kính": "kinh.png",
         "Nón": "non.png"
     };
 
-    const categoryIconPath = "assets/images/category-icons/";
+    const categoryIconPath = "assets/images/linhbao-icon/";
 
     // =====================================================
     // TẠO NÚT DANH MỤC
