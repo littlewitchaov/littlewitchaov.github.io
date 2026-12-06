@@ -209,6 +209,10 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 1; i <= 100; i++) {
         dimensionIds.push(`${i}`);
     }
+    // LINH BẢO 11
+    for (let i = 700000; i <= 700100; i++) {
+        dimensionIds.push(`${i}`);
+    }
     // LINH BẢO 2
     for (let i = 10502000; i <= 10502100; i++) {
         dimensionIds.push(`${i}`);
@@ -229,30 +233,27 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 708000; i <= 708100; i++) {
         dimensionIds.push(`${i}`);
     }
-    // LINH BẢO 6
-    for (let i = 700000; i <= 700100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-    // LINH BẢO 7
-    for (let i = 704000; i <= 704100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-    // LINH BẢO 8
-    for (let i = 512000; i <= 512100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-    // LINH BẢO 10
-    for (let i = 712000; i <= 712100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-    // LINH BẢO 11
-    for (let i = 504000; i <= 504100; i++) {
-        dimensionIds.push(`${i}`);
-    }
-    // LINH BẢO 12
+    // LINH BẢO 51
     for (let i = 508000; i <= 508100; i++) {
         dimensionIds.push(`${i}`);
     }
+    // LINH BẢO 6
+    for (let i = 704000; i <= 704100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 7
+    for (let i = 512000; i <= 512100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 8
+    for (let i = 712000; i <= 712100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+    // LINH BẢO 9
+    for (let i = 504000; i <= 504100; i++) {
+        dimensionIds.push(`${i}`);
+    }
+
 
     // =====================================================
     // DANH SÁCH ID BILLBOARD
@@ -363,7 +364,7 @@ const categoryRanges = type === "flowborn"
             ]
         },
 
-        // LINH BẢO 5 + 52
+        // LINH BẢO 5 + 51
         {
             label: "Linh Bảo 5",
             ranges: [
@@ -598,7 +599,8 @@ const categoryGroups = categoryRanges.map(group => ({
         "Linh Bảo 3": "linhbao-3.png",
         "Linh Bảo 4": "linhbao-4.png",
         "Linh Bảo 5": "linhbao-5.png",
-        "Nón": "non.png"
+        "Linh Bảo 6": "linhbao-6.png",
+        "Linh Bảo 7": "linhbao-7.png",
     };
 
     const categoryIconPath = "assets/image/linhbao-icon/";
