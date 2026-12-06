@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090912">
 
-  <title>Danh sách Avatar</title>
+  <title>Danh Sách Vật Phẩm</title>
 
   <link rel="stylesheet" href="assets/css/style.css">
 
@@ -54,7 +54,7 @@
 
     .archive-image {
       width: 100%;
-      aspect-ratio: 1;
+      aspect-ratio: 256 / 516;
       object-fit: cover;
       display: block;
       border-radius: 10px;
@@ -95,23 +95,24 @@
 
 <body>
 
-<main class="archive-page" data-archive="avatar">
+<main class="archive-page" data-archive="flowborn">
 
-  <h1 class="archive-title">AVATAR</h1>
+  <h1 class="archive-title">VẬT PHẨM INGAME</h1>
 
   <p class="archive-desc">
-    Thư viện Avatar
+    Thư Viện Vật Phẩm Ingame
   </p>
+  <div class="archive-categories"></div>
 
   <input
     class="archive-search"
     type="search"
-    placeholder="Tìm Avatar theo ID..."
+    placeholder="Tìm vật phẩm theo ID..."
     autocomplete="off"
   >
 
   <div class="archive-status">
-    Đang chuẩn bị danh sách Avatar...
+    Đang chuẩn bị danh sách vật phẩm...
   </div>
 
   <div class="archive-grid"></div>
@@ -122,7 +123,7 @@
   LITTLE WITCH AOV
 </footer>
 
-<script src="assets/js/avatar-frame.js?v=20261205"></script>
+<script src="assets/js/giaodien.js?v=20261205"></script>
 <script src="assets/js/archive-search.js?v=20261205"></script>
 <script src="assets/js/header-loader.js"></script>
 </body>
