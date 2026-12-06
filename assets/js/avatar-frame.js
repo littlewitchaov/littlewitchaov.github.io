@@ -676,9 +676,9 @@ const categoryGroups = categoryRanges.map(group => ({
 
     const categoryIcons = {
         "Flowborn 1": "flowborn-1.png",
+        "Flowborn 2": "flowborn-2.png",
         "Flowborn 3": "flowborn-3.png",
         "Flowborn 4": "flowborn-4.png",
-        "Flowborn 2": "flowborn-2.png",
         "Flowborn 5": "flowborn-5.png",
         "Flowborn 6": "flowborn-6.png",
         "Flowborn 7": "flowborn-7.png",
