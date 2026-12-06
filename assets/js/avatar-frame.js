@@ -321,9 +321,9 @@ const categoryRanges = type === "flowborn"
     ? [
         { label: "Linh Bảo 1", min: 1, max: 100 },
         { label: "Linh Bảo 2", min: 500000, max: 500200 },
-        { label: "Linh Bảo 3", min: 504000, max: 504100 },
-        { label: "Linh Bảo 4", min: 508000, max: 508100 },
-        { label: "Linh Bảo 5", min: 512000, max: 512100 },
+        { label: "Áo", min: 504000, max: 504100 },
+        { label: "Kính", min: 508000, max: 508100 },
+        { label: "Nón", min: 512000, max: 512100 },
         { label: "Linh Bảo 6", min: 700000, max: 700100 },
         { label: "Linh Bảo 7", min: 704000, max: 704100 },
         { label: "Linh Bảo 8", min: 708000, max: 708100 },
