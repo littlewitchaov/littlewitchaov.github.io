@@ -312,36 +312,111 @@ document.addEventListener("DOMContentLoaded", () => {
     // CHIA DANH MỤC THEO ID
     // =====================================================
 
-    const categoryRanges = type === "flowborn"
-        ? [
-            { label: "Flowborn 1", min: 1, max: 100 },
-            { label: "Flowborn 2", min: 51000001, max: 51000100 }
-        ]
-        : type === "dimension"
-        ? [
-            { label: "Linh Bảo 1", min: 1, max: 100 },
-            { label: "Linh Bảo 11", min: 700000, max: 700100 },
-            { label: "Linh Bảo 2", min: 10502000, max: 10502100 },
-            { label: "Linh Bảo 3", min: 500013, max: 500200 },
-            { label: "Linh Bảo 4", min: 10509000, max: 10509100 },
-            { label: "Linh Bảo 41", min: 709000, max: 709100 },
-            { label: "Linh Bảo 5", min: 708000, max: 708100 },
-            { label: "Linh Bảo 52", min: 508000, max: 508100 },
-            { label: "Linh Bảo 6", min: 704000, max: 704100 },
-            { label: "Linh Bảo 7", min: 512000, max: 512100 },
-            { label: "Linh Bảo 8", min: 712000, max: 712100 },
-            { label: "Linh Bảo 9", min: 504000, max: 504100 }
-            
-        ]
-        : [];
+const categoryRanges = type === "flowborn"
+    ? [
+        {
+            label: "Flowborn 1",
+            ranges: [
+                { min: 1, max: 100 }
+            ]
+        },
+        {
+            label: "Flowborn 2",
+            ranges: [
+                { min: 51000001, max: 51000100 }
+            ]
+        }
+    ]
+    : type === "dimension"
+    ? [
+        // LINH BẢO 1 + 11
+        {
+            label: "Linh Bảo 1",
+            ranges: [
+                { min: 1, max: 100 },
+                { min: 700000, max: 700100 }
+            ]
+        },
 
-    const categoryGroups = categoryRanges.map(group => ({
-        label: group.label,
-        ids: ids.filter(id => {
-            const number = Number(id.match(/\d+$/)?.[0] || 0);
-            return number >= group.min && number <= group.max;
-        })
-    }));
+        // LINH BẢO 2
+        {
+            label: "Linh Bảo 2",
+            ranges: [
+                { min: 10502000, max: 10502100 }
+            ]
+        },
+
+        // LINH BẢO 3
+        {
+            label: "Linh Bảo 3",
+            ranges: [
+                { min: 500013, max: 500200 }
+            ]
+        },
+
+        // LINH BẢO 4 + 41
+        {
+            label: "Linh Bảo 4",
+            ranges: [
+                { min: 10509000, max: 10509100 },
+                { min: 709000, max: 709100 }
+            ]
+        },
+
+        // LINH BẢO 5 + 52
+        {
+            label: "Linh Bảo 5",
+            ranges: [
+                { min: 708000, max: 708100 },
+                { min: 508000, max: 508100 }
+            ]
+        },
+
+        // LINH BẢO 6
+        {
+            label: "Linh Bảo 6",
+            ranges: [
+                { min: 704000, max: 704100 }
+            ]
+        },
+
+        // LINH BẢO 7
+        {
+            label: "Linh Bảo 7",
+            ranges: [
+                { min: 512000, max: 512100 }
+            ]
+        },
+
+        // LINH BẢO 8
+        {
+            label: "Linh Bảo 8",
+            ranges: [
+                { min: 712000, max: 712100 }
+            ]
+        },
+
+        // LINH BẢO 9
+        {
+            label: "Linh Bảo 9",
+            ranges: [
+                { min: 504000, max: 504100 }
+            ]
+        }
+    ]
+    : [];
+
+const categoryGroups = categoryRanges.map(group => ({
+    label: group.label,
+
+    ids: ids.filter(id => {
+        const number = Number(id.match(/\d+$/)?.[0] || 0);
+
+        return group.ranges.some(range =>
+            number >= range.min && number <= range.max
+        );
+    })
+}));
 
     const categoryContainer = archive.querySelector(
         ".archive-categories"
