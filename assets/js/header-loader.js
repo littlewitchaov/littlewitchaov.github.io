@@ -64,8 +64,6 @@
         if (
             [
                 "avatar.html",
-                "frame.html",
-                "emote.html",
                 "billboard.html",
                 "flowborn.html",
                 "dimension.html"
