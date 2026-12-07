@@ -3229,3 +3229,28 @@ body.light-theme {
         transition: none !important;
     }
 }
+
+/* Đồng bộ kích thước đồng hồ và nút menu */
+#live-clock {
+    line-height: 1;
+}
+
+/* Khung chứa đồng hồ */
+.clock-container {
+    height: 108px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Nút hamburger */
+.menu-toggle {
+    width: 108px;
+    height: 108px;
+    min-width: 108px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
