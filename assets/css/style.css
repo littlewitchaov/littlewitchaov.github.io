@@ -3171,49 +3171,52 @@ body.light-theme {
     object-fit: contain;
 }
 
+
+/* ==========================================
+   THEME ICON ANIMATION
+========================================== */
+
 #theme-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-color);
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #dfc17d;
     cursor: pointer;
     overflow: hidden;
-    transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease;
-}
 
-#theme-toggle:hover {
-    transform: scale(1.08);
+    transition:
+        background .3s ease,
+        transform .3s ease,
+        color .3s ease;
 }
 
 #theme-toggle .theme-icon {
-    width: 22px;
-    height: 22px;
     display: block;
+    width: 24px;
+    height: 24px;
 }
 
-/* Hiệu ứng xoay và phóng to khi đổi icon */
 #theme-toggle.theme-animate .theme-icon {
-    animation: themeIconChange 0.55s
-               cubic-bezier(0.22, 1, 0.36, 1);
+    animation: themeIconChange .55s
+        cubic-bezier(.22, 1, .36, 1);
 }
 
 @keyframes themeIconChange {
     0% {
         opacity: 0;
-        transform: rotate(-90deg) scale(0.3);
+        transform: rotate(-120deg) scale(.2);
     }
 
-    60% {
+    65% {
         opacity: 1;
-        transform: rotate(15deg) scale(1.15);
+        transform: rotate(15deg) scale(1.2);
     }
 
     100% {
@@ -3222,35 +3225,18 @@ body.light-theme {
     }
 }
 
+#theme-toggle:hover {
+    background: rgba(255,255,255,.08);
+}
+
+body.light-theme #theme-toggle {
+    color: #e87532;
+}
+
 @media (prefers-reduced-motion: reduce) {
     #theme-toggle,
     #theme-toggle .theme-icon {
         animation: none !important;
         transition: none !important;
     }
-}
-
-/* Đồng bộ kích thước đồng hồ và nút menu */
-#live-clock {
-    line-height: 1;
-}
-
-/* Khung chứa đồng hồ */
-.clock-container {
-    height: 108px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Nút hamburger */
-.menu-toggle {
-    width: 108px;
-    height: 108px;
-    min-width: 108px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
