@@ -3170,3 +3170,62 @@ body.light-theme {
     aspect-ratio: auto;
     object-fit: contain;
 }
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.08);
+}
+
+#theme-toggle .theme-icon {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+/* Hiệu ứng xoay và phóng to khi đổi icon */
+#theme-toggle.theme-animate .theme-icon {
+    animation: themeIconChange 0.55s
+               cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes themeIconChange {
+    0% {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.3);
+    }
+
+    60% {
+        opacity: 1;
+        transform: rotate(15deg) scale(1.15);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #theme-toggle,
+    #theme-toggle .theme-icon {
+        animation: none !important;
+        transition: none !important;
+    }
+}
