@@ -187,7 +187,7 @@ function updateThemeIcon(isLight) {
         const isLight =
             localStorage.getItem("littlewitch-theme") === "light";
 
-        applyTheme(isLight, false);
+        applyTheme(isLight, true);
     });
 
 
