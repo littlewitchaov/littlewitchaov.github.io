@@ -3240,23 +3240,65 @@ body.light-theme #theme-toggle {
         transition: none !important;
     }
 }
-/* ĐIỆU NHẢY */
+/* ==========================================
+   ĐIỆU NHẢY
+========================================== */
 
-.dance-card {
+/* Khoảng cách với mục phía trên */
+.dance-section {
+    margin-top: 35px;
+}
+
+/* Khoảng cách giữa tiêu đề và icon */
+.dance-section .section-heading {
+    margin-bottom: 16px;
+}
+
+/* Toàn bộ danh sách */
+#danceGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+/* Mỗi ID Splash Art là một hàng */
+.dance-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+/* Card điệu nhảy */
+.dance-row .dance-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100px;
+    justify-self: center;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    padding: 5px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
+/* Icon */
 .dance-icon-image {
+    display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: contain;
 }
 
+/* ID bên dưới icon */
 .dance-icon-label {
-    margin: 8px 0;
-    font-size: 12px;
+    margin: 5px 0 0;
+    font-size: 11px;
     text-align: center;
     color: #d8c5ff;
 }
