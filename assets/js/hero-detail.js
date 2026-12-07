@@ -198,7 +198,7 @@
         mainImage.onerror = null;
 
         mainImage.src =
-            imageUrl || "assets/image/no-images.png";
+            imageUrl || "assets/image/IMG-4113.png";
 
     }
 
@@ -313,7 +313,7 @@
 
                 this.onerror = null;
 
-                this.src = "assets/image/no-images.png";
+                this.src = "assets/image/IMG-4113.png";
 
             };
 
@@ -931,7 +931,7 @@
 
                 this.onerror = null;
 
-                this.src = "assets/image/no-images.png";
+                this.src = "assets/image/IMG-4113.png";
 
             };
 
