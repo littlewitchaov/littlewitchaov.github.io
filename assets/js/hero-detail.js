@@ -947,27 +947,64 @@
         // Hiển thị kết quả
 
         const fragment =
-            document.createDocumentFragment();
+    document.createDocumentFragment();
+
+// Nhóm các icon theo ID Splash Art
+const danceGroups = {};
+
+results.forEach(result => {
+
+    if (!result) return;
+
+    // Bỏ 2 số cuối để lấy ID Splash Art
+    const artId = result.id.slice(0, -2);
+
+    if (!danceGroups[artId]) {
+
+        danceGroups[artId] = [];
+
+    }
+
+    danceGroups[artId].push(result);
+
+});
 
 
-        results.forEach(result => {
+// Tạo từng hàng riêng cho mỗi ID Splash Art
+Object.entries(danceGroups).forEach(([artId, dances]) => {
 
-            if (!result) return;
+    const row = document.createElement("div");
 
-
-            fragment.appendChild(
-
-                createDanceCard(
-                    result.id,
-                    result.imageUrl
-                )
-
-            );
-
-        });
+    row.className = "dance-row";
 
 
-        danceGrid.appendChild(fragment);
+    dances.forEach(dance => {
+
+        row.appendChild(
+
+            createDanceCard(
+                dance.id,
+                dance.imageUrl
+            )
+
+        );
+
+    });
+
+
+    fragment.appendChild(row);
+
+});
+
+
+danceGrid.appendChild(fragment);
+
+
+if (Object.keys(danceGroups).length > 0) {
+
+    danceSection.hidden = false;
+
+}
 
 
         // Chỉ hiện mục nếu tìm thấy ảnh
