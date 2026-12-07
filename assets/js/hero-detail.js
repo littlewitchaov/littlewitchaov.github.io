@@ -5,7 +5,7 @@
     const skinStrip = document.getElementById("skinStrip");
     const heroName = document.getElementById("heroName");
     const heroIdText = document.getElementById("heroId");
-    // ==========================================
+// ==========================================
 // BỘ ĐẾM SKIN CÓ SPLASH ART
 // ==========================================
 
