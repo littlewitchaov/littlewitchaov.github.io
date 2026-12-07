@@ -3430,3 +3430,43 @@ body.light-theme .dance-row .dance-card {
     white-space: nowrap;
     flex-shrink: 0;
 }
+/* ==========================================
+   BỘ ĐẾM SKIN BÊN CẠNH TIÊU ĐỀ
+========================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+.section-heading > .heading-arrow {
+    width: 4px;
+    height: 27px;
+    flex: 0 0 4px;
+    background: #758ac6;
+    clip-path: polygon(
+        0 0,
+        100% 15%,
+        100% 85%,
+        0 100%
+    );
+}
+
+.section-heading > #skinArtCount {
+    width: auto;
+    height: auto;
+    flex: 0 0 auto;
+
+    background: none;
+    clip-path: none;
+
+    margin-left: auto;
+
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
