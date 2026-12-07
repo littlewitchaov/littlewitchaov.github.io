@@ -81,7 +81,7 @@
             return new Promise((resolve, reject) => {
                 const script = document.createElement("script");
 
-                script.src = src + "?v=20261206-1";
+                script.src = src + "?v=20261207";
                 script.onload = resolve;
                 script.onerror = () => reject(
                     new Error("Không tải được " + src)
