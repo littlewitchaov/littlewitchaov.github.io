@@ -3338,13 +3338,6 @@ body.light-theme #theme-toggle {
     pointer-events: none;
 }
 
-/* ICON ĐIỆU NHẢY */
-.dance-row .dance-card {
-    width: 100%;
-    max-width: 100px;
-    min-width: 0;
-    justify-self: center;
-}
 /* ================================
    DANCE CARD - Ô ĐIỆU NHẢY
 ================================ */
@@ -3376,4 +3369,44 @@ body.light-theme #theme-toggle {
     box-shadow:
         0 0 12px rgba(143, 124, 196, 0.22),
         inset 0 0 8px rgba(143, 124, 196, 0.12);
+}
+/* =================================
+   LITTLE WITCH - DANCE CARD BORDER
+================================= */
+
+.dance-row .dance-card {
+    box-sizing: border-box;
+
+    padding: 7px 5px;
+
+    border: 1.5px solid #a995d8 !important;
+    border-radius: 13px;
+
+    background: rgba(143, 124, 196, 0.12);
+
+    box-shadow:
+        0 0 7px rgba(143, 124, 196, 0.18),
+        inset 0 0 7px rgba(143, 124, 196, 0.08);
+
+    transition: all 0.25s ease;
+}
+
+/* Hiệu ứng khi chạm */
+.dance-row .dance-card:active {
+    border-color: #d5b8ff !important;
+
+    background: rgba(143, 124, 196, 0.22);
+
+    box-shadow:
+        0 0 13px rgba(143, 124, 196, 0.4);
+}
+
+/* Chế độ sáng */
+body.light-theme .dance-row .dance-card {
+    border-color: #c5b5df !important;
+
+    background: rgba(143, 124, 196, 0.08);
+
+    box-shadow:
+        0 0 6px rgba(143, 124, 196, 0.12);
 }
