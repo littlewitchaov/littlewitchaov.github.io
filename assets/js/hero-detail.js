@@ -5,6 +5,41 @@
     const skinStrip = document.getElementById("skinStrip");
     const heroName = document.getElementById("heroName");
     const heroIdText = document.getElementById("heroId");
+    // ==========================================
+// BỘ ĐẾM SKIN CÓ SPLASH ART
+// ==========================================
+
+const skinArtCount = document.createElement("span");
+
+skinArtCount.id = "skinArtCount";
+skinArtCount.className = "skin-art-count";
+skinArtCount.textContent = "0 skin";
+
+if (heroIdText) {
+    heroIdText.insertAdjacentElement(
+        "afterend",
+        skinArtCount
+    );
+}
+
+// Lưu ID skin đã đếm để tránh đếm trùng
+const countedSkinIds = new Set();
+
+function updateSkinArtCount(id) {
+
+    const skinId = String(id);
+
+    // Bỏ qua skin mặc định 00
+    if (skinId.endsWith("00")) return;
+
+    // Không đếm trùng
+    if (countedSkinIds.has(skinId)) return;
+
+    countedSkinIds.add(skinId);
+
+    skinArtCount.textContent =
+        `${countedSkinIds.size} skin`;
+}
 
     const skinButtonsSection =
         document.getElementById("skinButtonsSection");
@@ -191,14 +226,18 @@
 
 
         if (requestId !== mainImageRequest) {
-            return;
-        }
+    return;
+}
 
+// Chỉ đếm khi tìm được ảnh lớn hợp lệ
+if (imageUrl) {
+    updateSkinArtCount(normalId);
+}
 
-        mainImage.onerror = null;
+mainImage.onerror = null;
 
-        mainImage.src =
-            imageUrl || "assets/image/IMG_4113.png";
+mainImage.src =
+    imageUrl || "assets/image/IMG_4113.png";
 
     }
 
