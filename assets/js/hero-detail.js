@@ -978,6 +978,35 @@ Object.entries(danceGroups).forEach(([artId, dances]) => {
     row.className = "dance-row";
 
 
+    // ICON TRANG PHỤC
+    const skinIcon = document.createElement("div");
+
+    skinIcon.className = "dance-skin-icon";
+
+
+    const skinImage = document.createElement("img");
+
+    skinImage.src = /* URL icon trang phục tương ứng với artId */;
+
+    skinImage.alt = `Skin ${artId}`;
+
+
+    // VIỀN ICON
+    const skinFrame = document.createElement("img");
+
+    skinFrame.src = "assets/image/vien-icon.png";
+
+    skinFrame.className = "dance-skin-frame";
+
+
+    skinIcon.appendChild(skinImage);
+
+    skinIcon.appendChild(skinFrame);
+
+    row.appendChild(skinIcon);
+
+
+    // ICON ĐIỆU NHẢY
     dances.forEach(dance => {
 
         row.appendChild(
