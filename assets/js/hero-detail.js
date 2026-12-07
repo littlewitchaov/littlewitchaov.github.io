@@ -11,6 +11,12 @@
 
     const skinButtonsGrid =
         document.getElementById("skinButtonsGrid");
+    
+    const danceSection =
+        document.getElementById("danceSection");
+    
+    const danceGrid =
+        document.getElementById("danceGrid");
 
 
     // ==========================================
@@ -243,6 +249,9 @@
 
         if (skinButtonsSection) {
             skinButtonsSection.hidden = true;
+        }
+        if (danceSection) {
+            danceSection.hidden = true;
         }
 
     } else {
@@ -700,7 +709,7 @@
     }
 
 
-    if (document.readyState === "complete") {
+        if (document.readyState === "complete") {
 
         scheduleSkinButtons();
 
@@ -712,5 +721,301 @@
             { once: true }
         );
     }
+
+
+    // ==========================================
+    // ĐIỆU NHẢY - SERVER ẢNH
+    // ==========================================
+
+    const danceIconServers = [
+
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/SkinMotionIcon_beta22/${id}_icon.png`,
+
+        id => `https://dl.ops.kgth.garenanow.com/TH/SkinMotionIconNew/${id}_icon.png`,
+
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/SkinMotionIconNew/${id}_icon.png`,
+
+        id => `https://dl.ops.kgid.garenanow.com/ID/client/SkinMotion/${id}_icon.png`
+
+    ];
+
+
+    // ==========================================
+    // KIỂM TRA ẢNH ĐIỆU NHẢY
+    // ==========================================
+
+    function checkDanceIcon(id) {
+
+        return new Promise(resolve => {
+
+            let serverIndex = 0;
+
+            function tryNextServer() {
+
+                if (serverIndex >= danceIconServers.length) {
+
+                    resolve(null);
+
+                    return;
+                }
+
+                const imageUrl =
+                    danceIconServers[serverIndex](id) +
+                    `?v=${getImageCacheKey()}`;
+
+                serverIndex++;
+
+                const img = new Image();
+
+                let finished = false;
+
+                const timeout = setTimeout(() => {
+                    finish(false);
+                }, 2500);
+
+
+                function finish(success) {
+
+                    if (finished) return;
+
+                    finished = true;
+
+                    clearTimeout(timeout);
+
+                    if (success) {
+
+                        resolve(imageUrl);
+
+                    } else {
+
+                        img.onload = null;
+                        img.onerror = null;
+                        img.src = "";
+
+                        tryNextServer();
+                    }
+                }
+
+
+                img.onload = () => finish(true);
+
+                img.onerror = () => finish(false);
+
+                img.src = imageUrl;
+            }
+
+            tryNextServer();
+
+        });
+    }
+
+
+    // ==========================================
+    // TẠO CARD ĐIỆU NHẢY
+    // ==========================================
+
+    function createDanceCard(id, imageUrl) {
+
+        const card = document.createElement("div");
+
+        card.className = "skin-button-card dance-card";
+
+
+        const image = document.createElement("img");
+
+        image.className = "dance-icon-image";
+
+        image.src = imageUrl;
+
+        image.alt = `${hero.name} - Điệu nhảy ${id}`;
+
+        image.loading = "lazy";
+
+        image.decoding = "async";
+
+
+        const label = document.createElement("p");
+
+        label.className = "dance-icon-label";
+
+        label.textContent = `ID ${id}`;
+
+
+        card.appendChild(image);
+
+        card.appendChild(label);
+
+
+        return card;
+    }
+
+
+    // ==========================================
+    // QUÉT ĐIỆU NHẢY
+    // MỖI SKIN CÓ 5 ID
+    // ==========================================
+
+    async function loadDanceIcons() {
+
+        if (!hero || !danceSection || !danceGrid) {
+            return;
+        }
+
+
+        danceGrid.innerHTML = "";
+
+        danceSection.hidden = true;
+
+
+        const danceIds = [];
+
+
+        // Tạo danh sách ID
+
+        for (let i = 0; i < hero.totalSkins; i++) {
+
+            const skinId = String(i).padStart(2, "0");
+
+            const artId = `${hero.id}${skinId}`;
+
+
+            for (let number = 1; number <= 5; number++) {
+
+                const suffix =
+                    String(number).padStart(2, "0");
+
+                danceIds.push(`${artId}${suffix}`);
+
+            }
+        }
+
+
+        // Lưu kết quả
+
+        const results = new Array(danceIds.length);
+
+        let currentIndex = 0;
+
+
+        // Worker quét ảnh
+
+        async function worker() {
+
+            while (currentIndex < danceIds.length) {
+
+                const index = currentIndex++;
+
+                const danceId = danceIds[index];
+
+
+                const imageUrl =
+                    await checkDanceIcon(danceId);
+
+
+                if (imageUrl) {
+
+                    results[index] = {
+
+                        id: danceId,
+
+                        imageUrl: imageUrl
+
+                    };
+
+                } else {
+
+                    results[index] = null;
+
+                }
+            }
+        }
+
+
+        // Chạy tối đa 3 worker cùng lúc
+
+        await Promise.all([
+
+            worker(),
+
+            worker(),
+
+            worker()
+
+        ]);
+
+
+        // Hiển thị kết quả
+
+        const fragment =
+            document.createDocumentFragment();
+
+
+        results.forEach(result => {
+
+            if (!result) return;
+
+
+            fragment.appendChild(
+
+                createDanceCard(
+                    result.id,
+                    result.imageUrl
+                )
+
+            );
+
+        });
+
+
+        danceGrid.appendChild(fragment);
+
+
+        // Chỉ hiện mục nếu tìm thấy ảnh
+
+        if (results.some(result => result !== null)) {
+
+            danceSection.hidden = false;
+
+        }
+
+    }
+
+
+    // ==========================================
+    // HOÃN QUÉT ĐIỆU NHẢY
+    // ==========================================
+
+    function scheduleDanceIcons() {
+
+        if (!hero) return;
+
+
+        setTimeout(() => {
+
+            loadDanceIcons();
+
+        }, 2500);
+
+    }
+
+
+    if (document.readyState === "complete") {
+
+        scheduleDanceIcons();
+
+    } else {
+
+        window.addEventListener(
+
+            "load",
+
+            scheduleDanceIcons,
+
+            { once: true }
+
+        );
+
+    }
+
 
 })();
