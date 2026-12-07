@@ -1,0 +1,126 @@
+ <!-- ================= STATS ================= -->
+
+    <div class="profile-stats">
+
+      <div>
+        <strong>Tiktok</strong>
+        <span>11.9k Followers</span>
+      </div>
+
+      <div>
+        <strong>Facebook</strong>
+        <span>89k Followers</span>
+      </div>
+
+      <div>
+        <strong>From</strong>
+        <span>July 2024</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= COLLECTIONS ================= -->
+
+  <section class="home-collections">
+
+
+    <!-- SECTION TITLE -->
+
+    <div class="section-heading">
+
+      <span></span>
+
+      <h2>Khám phá</h2>
+
+    </div>
+
+
+
+    <!-- ART LIBRARY -->
+
+    <a
+      class="collection-card"
+      href="art.html">
+
+      <div class="collection-icon">
+        ✧
+      </div>
+
+      <div class="collection-info">
+
+        <strong>Art Library</strong>
+
+        <p>
+          Thư viện ảnh tướng và trang phục
+        </p>
+
+      </div>
+
+      <span class="collection-arrow">
+        ↗
+      </span>
+
+    </a>
+
+
+
+    <!-- AVATAR -->
+
+    <a
+      class="collection-card"
+      href="avatar.html">
+
+      <div class="collection-icon">
+        ◉
+      </div>
+
+      <div class="collection-info">
+
+        <strong>Avatar Collection</strong>
+
+        <p>
+          Kho ảnh đại diện Liên Quân
+        </p>
+
+      </div>
+
+      <span class="collection-arrow">
+        ↗
+      </span>
+
+    </a>
+
+
+
+    <!-- FRAME -->
+
+    <a
+      class="collection-card"
+      href="frame.html">
+
+      <div class="collection-icon">
+        ▣
+      </div>
+
+      <div class="collection-info">
+
+        <strong>Frame Collection</strong>
+
+        <p>
+          Bộ sưu tập khung avatar
+        </p>
+
+      </div>
+
+      <span class="collection-arrow">
+        ↗
+      </span>
+
+    </a>
+
+
+  </section>
