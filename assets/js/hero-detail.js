@@ -223,16 +223,11 @@
         window.location.search
     );
 
-    const currentHeroId = Number(params.get("id"));
+    const currentHeroId = params.get("id");
 
-
-    // ==========================================
-    // TÌM THÔNG TIN TƯỚNG
-    // ==========================================
-
-    const hero = window.HEROES?.find(
-        item => item.id === currentHeroId
-    );
+const hero = window.HEROES?.find(
+    item => String(item.id) === String(currentHeroId)
+);
 
 
     // ==========================================
@@ -986,9 +981,23 @@ Object.entries(danceGroups).forEach(([artId, dances]) => {
 
     const skinImage = document.createElement("img");
 
-    skinImage.src = /* URL icon trang phục tương ứng với artId */;
+const heroId = artId.slice(0, -2);
+const skinNumber = Number(artId.slice(-2));
 
-    skinImage.alt = `Skin ${artId}`;
+const thumbId = `30${heroId}${skinNumber}`;
+
+skinImage.src =
+    `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
+
+skinImage.alt = `Skin ${artId}`;
+
+skinImage.loading = "lazy";
+skinImage.decoding = "async";
+
+skinImage.onerror = function () {
+    this.onerror = null;
+    this.src = "assets/image/no-images.png";
+};
 
 
     // VIỀN ICON
