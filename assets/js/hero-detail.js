@@ -816,7 +816,7 @@
 
         label.className = "dance-icon-label";
 
-        label.textContent = `ID ${id}`;
+        label.textContent = `${id}`;
 
 
         card.appendChild(image);
