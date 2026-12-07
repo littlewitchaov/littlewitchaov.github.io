@@ -3410,3 +3410,23 @@ body.light-theme .dance-row .dance-card {
     box-shadow:
         0 0 6px rgba(143, 124, 196, 0.12);
 }
+.skin-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.skin-heading h2 {
+    margin: 0;
+}
+
+#skinArtCount {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
