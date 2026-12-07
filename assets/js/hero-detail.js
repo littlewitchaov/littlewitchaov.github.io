@@ -5,41 +5,9 @@
     const skinStrip = document.getElementById("skinStrip");
     const heroName = document.getElementById("heroName");
     const heroIdText = document.getElementById("heroId");
-// ==========================================
-// BỘ ĐẾM SKIN CÓ SPLASH ART
-// ==========================================
 
-const skinArtCount = document.createElement("span");
-
-skinArtCount.id = "skinArtCount";
-skinArtCount.className = "skin-art-count";
-skinArtCount.textContent = "0 skin";
-
-if (heroIdText) {
-    heroIdText.insertAdjacentElement(
-        "afterend",
-        skinArtCount
-    );
-}
-
-// Lưu ID skin đã đếm để tránh đếm trùng
-const countedSkinIds = new Set();
-
-function updateSkinArtCount(id) {
-
-    const skinId = String(id);
-
-    // Bỏ qua skin mặc định 00
-    if (skinId.endsWith("00")) return;
-
-    // Không đếm trùng
-    if (countedSkinIds.has(skinId)) return;
-
-    countedSkinIds.add(skinId);
-
-    skinArtCount.textContent =
-        `${countedSkinIds.size} skin`;
-}
+    // Bộ đếm đặt cạnh tiêu đề Trang phục trong HTML
+    const skinArtCount = document.getElementById("skinArtCount");
 
     const skinButtonsSection =
         document.getElementById("skinButtonsSection");
@@ -191,7 +159,6 @@ function updateSkinArtCount(id) {
 
         let imageUrl = null;
 
-
         // ID NGOẠI LỆ
 
         const specialId = specialArtIds[normalId];
@@ -226,18 +193,13 @@ function updateSkinArtCount(id) {
 
 
         if (requestId !== mainImageRequest) {
-    return;
-}
+            return;
+        }
 
-// Chỉ đếm khi tìm được ảnh lớn hợp lệ
-if (imageUrl) {
-    updateSkinArtCount(normalId);
-}
+        mainImage.onerror = null;
 
-mainImage.onerror = null;
-
-mainImage.src =
-    imageUrl || "assets/image/IMG_4113.png";
+        mainImage.src =
+            imageUrl || "assets/image/IMG_4113.png";
 
     }
 
@@ -269,6 +231,10 @@ mainImage.src =
 
         skinStrip.innerHTML = "";
 
+        if (skinArtCount) {
+            skinArtCount.textContent = "0 skin";
+        }
+
         if (skinButtonsSection) {
             skinButtonsSection.hidden = true;
         }
@@ -292,7 +258,7 @@ mainImage.src =
 
 
         // ======================================
-        // SPLASH ART
+        // SPLASH ART MẶC ĐỊNH
         // ======================================
 
         mainImage.alt = `${hero.name} Splash Art`;
@@ -387,52 +353,6 @@ mainImage.src =
 
 
     // ==========================================
-    // SERVER NÚT TRANG PHỤC
-    // ==========================================
-
-    const skinButtonServers = [
-
-        id => `https://dl.ops.kgtw.garenanow.com/CHT/ButtonIntro/${id}/`,
-
-        id => `https://dl.ops.kgth.garenanow.com/TH/ButtonIntro/${id}/`,
-
-        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/ButtonIntro/${id}/`,
-
-        id => `https://dl.ops.kgid.garenanow.com/ID/ButtonIntro/${id}/`
-
-    ];
-
-
-    // ==========================================
-    // THÀNH PHẦN NÚT
-    // ==========================================
-
-    const skinComponentTypes = [
-
-        {
-            file: "CustomJoyStick_AttackBtn.png",
-            name: "Attack Button"
-        },
-
-        {
-            file: "CustomJoyStick_RockingBar.png",
-            name: "Rocking Bar"
-        },
-
-        {
-            file: "CustomJoyStick_RockingBg.png",
-            name: "Rocking Background"
-        },
-
-        {
-            file: "CustomJoyStick_RockingArrow.png",
-            name: "Rocking Arrow"
-        }
-
-    ];
-
-
-    // ==========================================
     // CACHE KEY THEO NGÀY
     // ==========================================
 
@@ -450,7 +370,7 @@ mainImage.src =
 
 
     // ==========================================
-    // KIỂM TRA ẢNH 4 SERVER SONG SONG
+    // KIỂM TRA ẢNH NHIỀU SERVER SONG SONG
     // ==========================================
 
     function checkImageFromServers(urls, timeoutMs = 1800) {
@@ -521,6 +441,162 @@ mainImage.src =
 
     }
 
+
+
+    // ==========================================
+    // BỘ ĐẾM TỔNG SKIN CÓ SPLASH ART
+    // TỰ ĐỘNG QUÉT KHI MỞ TRANG
+    // ==========================================
+
+    async function loadSkinArtCount() {
+
+        if (!hero || !skinArtCount) return;
+
+        const totalSkins = Number(hero.totalSkins) || 0;
+
+        let currentIndex = 1;
+
+        let totalCount = 0;
+
+        skinArtCount.textContent = "Đang đếm...";
+
+
+        // Kiểm tra ảnh lớn của một skin
+        async function checkSkinArt(id) {
+
+            const urls = [];
+
+            // Kiểm tra ID ngoại lệ trước
+            const specialId = specialArtIds[String(id)];
+
+            if (specialId) {
+
+                urls.push(
+                    `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${specialId}.jpg`
+                );
+
+            }
+
+            // Các server ảnh lớn thông thường
+            artServers.forEach(server => {
+                urls.push(server(id));
+            });
+
+            return await checkImageFromServers(
+                urls,
+                2500
+            );
+
+        }
+
+
+        // WORKER QUÉT SKIN
+        async function worker() {
+
+            while (currentIndex < totalSkins) {
+
+                const index = currentIndex++;
+
+                // Bắt đầu từ skin 01
+                // Không quét skin mặc định 00
+
+                const skinId =
+                    String(index).padStart(2, "0");
+
+                const artId =
+                    `${hero.id}${skinId}`;
+
+                const imageUrl =
+                    await checkSkinArt(artId);
+
+                if (imageUrl) {
+
+                    totalCount++;
+
+                    // Cập nhật ngay khi tìm thấy ảnh
+                    skinArtCount.textContent =
+                        `${totalCount} skin`;
+
+                }
+
+            }
+
+        }
+
+
+        // Chạy 3 worker song song
+        await Promise.all([
+            worker(),
+            worker(),
+            worker()
+        ]);
+
+
+        // Kết quả cuối cùng
+        skinArtCount.textContent =
+            `${totalCount} skin`;
+
+    }
+
+
+    // ==========================================
+    // TỰ ĐỘNG BẮT ĐẦU ĐẾM SKIN
+    // ==========================================
+
+    if (hero) {
+
+        setTimeout(() => {
+            loadSkinArtCount();
+        }, 300);
+
+    }
+
+
+
+    // ==========================================
+    // SERVER NÚT TRANG PHỤC
+    // ==========================================
+
+    const skinButtonServers = [
+
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/ButtonIntro/${id}/`,
+
+        id => `https://dl.ops.kgth.garenanow.com/TH/ButtonIntro/${id}/`,
+
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/ButtonIntro/${id}/`,
+
+        id => `https://dl.ops.kgid.garenanow.com/ID/ButtonIntro/${id}/`
+
+    ];
+
+
+    // ==========================================
+    // THÀNH PHẦN NÚT
+    // ==========================================
+
+    const skinComponentTypes = [
+
+        {
+            file: "CustomJoyStick_AttackBtn.png",
+            name: "Attack Button"
+        },
+
+        {
+            file: "CustomJoyStick_RockingBar.png",
+            name: "Rocking Bar"
+        },
+
+        {
+            file: "CustomJoyStick_RockingBg.png",
+            name: "Rocking Background"
+        },
+
+        {
+            file: "CustomJoyStick_RockingArrow.png",
+            name: "Rocking Arrow"
+        }
+
+    ];
 
 
     // ==========================================
@@ -656,10 +732,6 @@ mainImage.src =
         let currentIndex = 0;
 
 
-        // ======================================
-        // WORKER
-        // ======================================
-
         async function worker() {
 
             while (currentIndex < skinIds.length) {
@@ -698,7 +770,7 @@ mainImage.src =
                 );
 
 
-                // TẠO CARD NGAY
+                // TẠO CARD
 
                 const card = createSkinButtonImage(
                     buttonId,
@@ -741,16 +813,11 @@ mainImage.src =
         }
 
 
-        // ======================================
         // CHẠY 2 WORKER
-        // ======================================
 
         await Promise.all([
-
             worker(),
-
             worker()
-
         ]);
 
     }
@@ -886,9 +953,7 @@ mainImage.src =
         danceSection.hidden = true;
 
 
-        // ======================================
         // TẠO DANH SÁCH ID
-        // ======================================
 
         const danceIds = [];
 
@@ -1103,18 +1168,12 @@ mainImage.src =
 
 
 
-        // ======================================
         // CHẠY 3 WORKER
-        // ======================================
 
         await Promise.all([
-
             worker(),
-
             worker(),
-
             worker()
-
         ]);
 
     }
