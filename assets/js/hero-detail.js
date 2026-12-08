@@ -46,9 +46,9 @@ const skinIconServers = [
     id => `https://dl.ops.kgth.garenanow.com/TH/HeroHeadPath/${id}head.jpg`,
     id => `https://dl.ops.kgvn.garenanow.com/hok/VN/HeroHeadPath/${id}head.jpg`,
     id => `https://dl.ops.kgid.garenanow.com/ID/HeroHeadPath/${id}head.jpg`,
-    id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/HeroHeadPath/${id}head.jpg`,
-    id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroHeadPath/${id}head.jpg`,
-    id => `https://image.game.actozsg.com/INDIA/HI/HeroHeadPath/${id}head.jpg`
+    id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/CDNHeroHeadPath/${id}head.jpg`,
+    id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroHead/${id}head.jpg`,
+    id => `https://image.game.actozsg.com/INDIA/HI/CDNHeroHeadPath/${id}head.jpg`
 
 ];
 
