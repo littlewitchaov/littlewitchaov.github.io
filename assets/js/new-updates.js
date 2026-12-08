@@ -1,34 +1,25 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+/* =========================================
+   LITTLE WITCH AOV
+   NEW UPDATES
+   Hỗ trợ khởi tạo lại khi chuyển trang PJAX
+========================================= */
 
-    const list = document.getElementById("new-updates-list");
-    const clock = document.getElementById("updates-clock");
-    const moreButton = document.getElementById("load-more-updates");
-
-    if (!list || !clock) return;
+(() => {
+    "use strict";
 
     const DATA_URL = "data/new-images.json";
-
     const PAGE_SIZE = 12;
 
-    let updates = [];
-    let visibleCount = PAGE_SIZE;
-
-    const categoryNames = {
-        art: "Splash Art",
-        sart: "Shared Splash Art",
-        avatar: "Avatar",
-        frame: "Frame",
-        emote: "Emote",
-        billboard: "Bảng thông báo"
-    };
-
-
     // ==========================================
-    // ĐỒNG HỒ VIỆT NAM
+    // ĐỒNG HỒ DUY NHẤT
     // ==========================================
 
     function updateClock() {
+
+        const clock = document.getElementById("updates-clock");
+
+        if (!clock) return;
 
         clock.textContent = new Intl.DateTimeFormat(
             "vi-VN",
@@ -44,166 +35,221 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     updateClock();
-    setInterval(updateClock, 1000);
 
-
-    // ==========================================
-    // ĐỊNH DẠNG THỜI GIAN
-    // ==========================================
-
-    function formatDate(value) {
-
-        const date = new Date(value);
-
-        return new Intl.DateTimeFormat(
-            "vi-VN",
-            {
-                timeZone: "Asia/Ho_Chi_Minh",
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            }
-        ).format(date);
-
+    if (!window._littleWitchUpdatesClock) {
+        window._littleWitchUpdatesClock = setInterval(
+            updateClock,
+            1000
+        );
     }
 
-
     // ==========================================
-    // TẠO CARD
+    // KHỞI TẠO TRANG NEW UPDATES
     // ==========================================
 
-    function createCard(item) {
+    window.LittleWitchInitNewUpdates = function (root = document) {
 
-        const card = document.createElement("article");
-        card.className = "update-card";
+        const list = root.querySelector?.("#new-updates-list");
+        const moreButton = root.querySelector?.("#load-more-updates");
 
-        const img = document.createElement("img");
+        if (!list) return;
 
-        img.src = item.url;
-        img.alt = item.id;
-        img.loading = "lazy";
+        // Tránh khởi tạo trùng trên cùng một danh sách
+        if (list.dataset.updatesInitialized === "true") return;
 
-        img.onerror = () => {
-            img.src = "assets/image/no-images.png";
+        list.dataset.updatesInitialized = "true";
+
+        const categoryNames = {
+            art: "Splash Art",
+            sart: "Shared Splash Art",
+            avatar: "Avatar",
+            frame: "Frame",
+            emote: "Emote",
+            billboard: "Bảng thông báo"
         };
 
-        const info = document.createElement("div");
-        info.className = "update-info";
+        let updates = [];
+        let visibleCount = PAGE_SIZE;
 
-        const category = document.createElement("span");
-        category.className = "update-category";
+        // ======================================
+        // ĐỊNH DẠNG THỜI GIAN
+        // ======================================
 
-        category.textContent =
-            categoryNames[item.category] || item.category;
+        function formatDate(value) {
 
-        const title = document.createElement("strong");
-        title.textContent = item.id;
+            const date = new Date(value);
 
-        const time = document.createElement("small");
-        time.textContent = formatDate(item.detected_at);
+            if (Number.isNaN(date.getTime())) {
+                return "";
+            }
 
-        info.append(category, title, time);
+            return new Intl.DateTimeFormat(
+                "vi-VN",
+                {
+                    timeZone: "Asia/Ho_Chi_Minh",
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }
+            ).format(date);
 
-        card.append(img, info);
+        }
 
-        return card;
+        // ======================================
+        // TẠO CARD
+        // ======================================
 
-    }
+        function createCard(item) {
 
+            const card = document.createElement("article");
+            card.className = "update-card";
 
-    // ==========================================
-    // HIỂN THỊ DANH SÁCH
-    // ==========================================
+            const img = document.createElement("img");
 
-    function renderUpdates() {
+            img.src = item.url;
+            img.alt = item.id || "";
+            img.loading = "lazy";
+            img.onerror = () => {
+                img.onerror = null;
+                img.src = "assets/image/no-images.png";
+            };
 
-        list.innerHTML = "";
+            const info = document.createElement("div");
+            info.className = "update-info";
 
-        const visible = updates.slice(0, visibleCount);
+            const category = document.createElement("span");
+            category.className = "update-category";
+            category.textContent =
+                categoryNames[item.category] || item.category || "";
 
-        if (!visible.length) {
+            const title = document.createElement("strong");
+            title.textContent = item.id || "";
 
-            const empty = document.createElement("p");
+            const time = document.createElement("small");
+            time.textContent = formatDate(item.detected_at);
 
-            empty.className = "updates-loading";
-            empty.textContent =
-                "Chưa phát hiện hình ảnh mới.";
+            info.append(category, title, time);
+            card.append(img, info);
 
-            list.appendChild(empty);
+            return card;
 
-        } else {
+        }
 
-            visible.forEach(item => {
-                list.appendChild(createCard(item));
+        // ======================================
+        // HIỂN THỊ DANH SÁCH
+        // ======================================
+
+        function renderUpdates() {
+
+            list.innerHTML = "";
+
+            const visible = updates.slice(0, visibleCount);
+
+            if (!visible.length) {
+
+                const empty = document.createElement("p");
+
+                empty.className = "updates-loading";
+                empty.textContent =
+                    "Chưa phát hiện hình ảnh mới.";
+
+                list.appendChild(empty);
+
+            } else {
+
+                visible.forEach(item => {
+                    list.appendChild(createCard(item));
+                });
+
+            }
+
+            if (moreButton) {
+                moreButton.hidden =
+                    updates.length <= visibleCount;
+            }
+
+        }
+
+        // ======================================
+        // TẢI DỮ LIỆU
+        // ======================================
+
+        async function loadUpdates() {
+
+            try {
+
+                const response = await fetch(
+                    `${DATA_URL}?t=${Date.now()}`,
+                    { cache: "no-store" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Không thể tải dữ liệu");
+                }
+
+                const data = await response.json();
+
+                updates = Array.isArray(data.updates)
+                    ? data.updates
+                    : [];
+
+                updates.sort((a, b) =>
+                    new Date(b.detected_at) -
+                    new Date(a.detected_at)
+                );
+
+                renderUpdates();
+
+            } catch (error) {
+
+                console.error("New updates error:", error);
+
+                list.textContent =
+                    "Không thể tải lịch sử cập nhật.";
+
+            }
+
+        }
+
+        // ======================================
+        // XEM THÊM
+        // ======================================
+
+        if (moreButton) {
+
+            moreButton.addEventListener("click", () => {
+
+                visibleCount += PAGE_SIZE;
+
+                renderUpdates();
+
             });
 
         }
 
-        moreButton.hidden =
-            updates.length <= visibleCount;
+        loadUpdates();
+
+    };
+
+    // ==========================================
+    // KHỞI TẠO LẦN ĐẦU
+    // ==========================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => window.LittleWitchInitNewUpdates()
+        );
+
+    } else {
+
+        window.LittleWitchInitNewUpdates();
 
     }
 
-
-    // ==========================================
-    // TẢI DỮ LIỆU
-    // ==========================================
-
-    async function loadUpdates() {
-
-        try {
-
-            const response = await fetch(
-                `${DATA_URL}?t=${Date.now()}`,
-                { cache: "no-store" }
-            );
-
-            if (!response.ok) {
-                throw new Error("Không thể tải dữ liệu");
-            }
-
-            const data = await response.json();
-
-            updates = Array.isArray(data.updates)
-                ? data.updates
-                : [];
-
-            updates.sort((a, b) =>
-                new Date(b.detected_at) -
-                new Date(a.detected_at)
-            );
-
-            renderUpdates();
-
-        } catch (error) {
-
-            console.error(error);
-
-            list.textContent =
-                "Không thể tải lịch sử cập nhật.";
-
-        }
-
-    }
-
-
-    // ==========================================
-    // XEM THÊM
-    // ==========================================
-
-    moreButton.addEventListener("click", () => {
-
-        visibleCount += PAGE_SIZE;
-
-        renderUpdates();
-
-    });
-
-
-    loadUpdates();
-
-});
+})();
