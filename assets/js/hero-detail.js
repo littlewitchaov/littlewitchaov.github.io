@@ -35,6 +35,22 @@
         id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroTrainingLoading/${id}.jpg`,
         id => `https://image.game.actozsg.com/INDIA/HI/HeroTrainingLoading/${id}.jpg`
     ];
+    
+    // ==========================================
+// 7 SERVER ICON SKIN
+// ==========================================
+
+const skinIconServers = [
+
+    id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${id}head.jpg`,
+    id => `https://dl.ops.kgth.garenanow.com/TH/HeroHeadPath/${id}head.jpg`,
+    id => `https://dl.ops.kgvn.garenanow.com/hok/VN/HeroHeadPath/${id}head.jpg`,
+    id => `https://dl.ops.kgid.garenanow.com/ID/HeroHeadPath/${id}head.jpg`,
+    id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/HeroHeadPath/${id}head.jpg`,
+    id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroHeadPath/${id}head.jpg`,
+    id => `https://image.game.actozsg.com/INDIA/HI/HeroHeadPath/${id}head.jpg`
+
+];
 
 
     // ==========================================
@@ -305,8 +321,7 @@
 
             img.className = "skin-thumb";
 
-            img.src =
-                `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
+            loadSkinThumb(img, thumbId);
 
             img.alt = `${hero.name} Skin ${skinId}`;
 
@@ -411,6 +426,35 @@
                 resolve(result);
 
             }
+            
+            // ==========================================
+// TÌM ICON SKIN TRÊN 7 SERVER
+// ==========================================
+
+async function loadSkinThumb(image, thumbId) {
+
+    const urls = skinIconServers.map(server =>
+        server(thumbId)
+    );
+
+    const imageUrl = await checkImageFromServers(
+        urls,
+        2500
+    );
+
+    if (imageUrl) {
+
+        image.src = imageUrl;
+
+    } else {
+
+        image.onerror = null;
+
+        image.src = "assets/image/IMG_4113.png";
+
+    }
+
+}
 
 
             urls.forEach(url => {
