@@ -6,7 +6,6 @@
     const heroName = document.getElementById("heroName");
     const heroIdText = document.getElementById("heroId");
 
-    // Bộ đếm đặt cạnh tiêu đề Trang phục trong HTML
     const skinArtCount = document.getElementById("skinArtCount");
 
     const skinButtonsSection =
@@ -27,30 +26,45 @@
     // ==========================================
 
     const artServers = [
+
         id => `https://dl.ops.kgvn.garenanow.com/hok/VN/SkinShowPic_B36/${id}.jpg`,
+
         id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${id}.jpg`,
+
         id => `https://dl.ops.kgth.garenanow.com/TH/HeroTrainingLoading36/${id}.jpg`,
+
         id => `https://dl.ops.kgid.garenanow.com/ID/HeroTrainingLoadingNew/${id}.jpg`,
+
         id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/HeroTrainingLoading/${id}.jpg`,
+
         id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroTrainingLoading/${id}.jpg`,
+
         id => `https://image.game.actozsg.com/INDIA/HI/HeroTrainingLoading/${id}.jpg`
+
     ];
-    
+
+
     // ==========================================
-// 7 SERVER ICON SKIN
-// ==========================================
+    // 7 SERVER ICON SKIN
+    // ==========================================
 
-const skinIconServers = [
+    const skinIconServers = [
 
-    id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${id}head.jpg`,
-    id => `https://dl.ops.kgth.garenanow.com/TH/HeroHeadPath/${id}head.jpg`,
-    id => `https://dl.ops.kgvn.garenanow.com/hok/VN/HeroHeadPath/${id}head.jpg`,
-    id => `https://dl.ops.kgid.garenanow.com/ID/HeroHeadPath/${id}head.jpg`,
-    id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/CDNHeroHeadPath/${id}head.jpg`,
-    id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroHead/${id}head.jpg`,
-    id => `https://image.game.actozsg.com/INDIA/HI/CDNHeroHeadPath/${id}head.jpg`
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${id}head.jpg`,
 
-];
+        id => `https://dl.ops.kgth.garenanow.com/TH/HeroHeadPath/${id}head.jpg`,
+
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/HeroHeadPath/${id}head.jpg`,
+
+        id => `https://dl.ops.kgid.garenanow.com/ID/HeroHeadPath/${id}head.jpg`,
+
+        id => `https://image.ngame.proximabeta.com/eoa/Tencent/EU/EN/CDNHeroHeadPath/${id}head.jpg`,
+
+        id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroHead/${id}head.jpg`,
+
+        id => `https://image.game.actozsg.com/INDIA/HI/CDNHeroHeadPath/${id}head.jpg`
+
+    ];
 
 
     // ==========================================
@@ -100,6 +114,7 @@ const skinIconServers = [
                 finish(false);
             }, timeoutMs);
 
+
             function finish(success) {
 
                 if (finished) return;
@@ -116,7 +131,9 @@ const skinIconServers = [
                 }
 
                 resolve(success ? url : null);
+
             }
+
 
             img.onload = () => finish(true);
 
@@ -125,6 +142,7 @@ const skinIconServers = [
             img.src = url;
 
         });
+
     }
 
 
@@ -133,6 +151,7 @@ const skinIconServers = [
     // ==========================================
 
     let mainImageRequest = 0;
+
 
     async function findNormalArt(id, requestId) {
 
@@ -160,6 +179,7 @@ const skinIconServers = [
         }
 
         return null;
+
     }
 
 
@@ -174,6 +194,7 @@ const skinIconServers = [
         const normalId = String(id);
 
         let imageUrl = null;
+
 
         // ID NGOẠI LỆ
 
@@ -317,17 +338,17 @@ const skinIconServers = [
                 card.classList.add("active");
             }
 
+
             const img = document.createElement("img");
 
             img.className = "skin-thumb";
-
-            loadSkinThumb(img, thumbId);
 
             img.alt = `${hero.name} Skin ${skinId}`;
 
             img.loading = "lazy";
 
             img.decoding = "async";
+
 
             img.onerror = function () {
 
@@ -336,6 +357,11 @@ const skinIconServers = [
                 this.src = "assets/image/IMG_4113.png";
 
             };
+
+
+            // TÌM ICON SKIN
+            loadSkinThumb(img, thumbId);
+
 
             card.appendChild(img);
 
@@ -376,12 +402,17 @@ const skinIconServers = [
         const today = new Date();
 
         return (
+
             today.getFullYear() +
+
             String(today.getMonth() + 1).padStart(2, "0") +
+
             String(today.getDate()).padStart(2, "0")
+
         );
 
     }
+
 
 
     // ==========================================
@@ -397,6 +428,7 @@ const skinIconServers = [
             let finished = false;
 
             let loadedCount = 0;
+
 
             const timeout = setTimeout(() => {
                 finish(null);
@@ -426,35 +458,6 @@ const skinIconServers = [
                 resolve(result);
 
             }
-            
-            // ==========================================
-// TÌM ICON SKIN TRÊN 7 SERVER
-// ==========================================
-
-async function loadSkinThumb(image, thumbId) {
-
-    const urls = skinIconServers.map(server =>
-        server(thumbId)
-    );
-
-    const imageUrl = await checkImageFromServers(
-        urls,
-        2500
-    );
-
-    if (imageUrl) {
-
-        image.src = imageUrl;
-
-    } else {
-
-        image.onerror = null;
-
-        image.src = "assets/image/IMG_4113.png";
-
-    }
-
-}
 
 
             urls.forEach(url => {
@@ -488,6 +491,38 @@ async function loadSkinThumb(image, thumbId) {
 
 
     // ==========================================
+    // TÌM ICON SKIN TRÊN 7 SERVER
+    // ĐÃ SỬA LỖI SCOPE
+    // ==========================================
+
+    async function loadSkinThumb(image, thumbId) {
+
+        const urls = skinIconServers.map(server =>
+            server(thumbId)
+        );
+
+        const imageUrl = await checkImageFromServers(
+            urls,
+            2500
+        );
+
+        if (imageUrl) {
+
+            image.src = imageUrl;
+
+        } else {
+
+            image.onerror = null;
+
+            image.src = "assets/image/IMG_4113.png";
+
+        }
+
+    }
+
+
+
+    // ==========================================
     // BỘ ĐẾM TỔNG SKIN CÓ SPLASH ART
     // TỰ ĐỘNG QUÉT KHI MỞ TRANG
     // ==========================================
@@ -505,12 +540,14 @@ async function loadSkinThumb(image, thumbId) {
         skinArtCount.textContent = "Đang đếm...";
 
 
-        // Kiểm tra ảnh lớn của một skin
+        // KIỂM TRA ẢNH LỚN CỦA MỘT SKIN
+
         async function checkSkinArt(id) {
 
             const urls = [];
 
-            // Kiểm tra ID ngoại lệ trước
+            // KIỂM TRA ID NGOẠI LỆ TRƯỚC
+
             const specialId = specialArtIds[String(id)];
 
             if (specialId) {
@@ -521,10 +558,13 @@ async function loadSkinThumb(image, thumbId) {
 
             }
 
-            // Các server ảnh lớn thông thường
+
+            // CÁC SERVER ẢNH LỚN THÔNG THƯỜNG
+
             artServers.forEach(server => {
                 urls.push(server(id));
             });
+
 
             return await checkImageFromServers(
                 urls,
@@ -535,14 +575,12 @@ async function loadSkinThumb(image, thumbId) {
 
 
         // WORKER QUÉT SKIN
+
         async function worker() {
 
             while (currentIndex < totalSkins) {
 
                 const index = currentIndex++;
-
-                // Bắt đầu từ skin 01
-                // Không quét skin mặc định 00
 
                 const skinId =
                     String(index).padStart(2, "0");
@@ -553,11 +591,11 @@ async function loadSkinThumb(image, thumbId) {
                 const imageUrl =
                     await checkSkinArt(artId);
 
+
                 if (imageUrl) {
 
                     totalCount++;
 
-                    // Cập nhật ngay khi tìm thấy ảnh
                     skinArtCount.textContent =
                         `${totalCount} skin`;
 
@@ -568,19 +606,24 @@ async function loadSkinThumb(image, thumbId) {
         }
 
 
-        // Chạy 3 worker song song
+        // CHẠY 3 WORKER SONG SONG
+
         await Promise.all([
+
             worker(),
+
             worker(),
+
             worker()
+
         ]);
 
 
-        // Kết quả cuối cùng
         skinArtCount.textContent =
             `${totalCount} skin`;
 
     }
+
 
 
     // ==========================================
@@ -614,6 +657,7 @@ async function loadSkinThumb(image, thumbId) {
     ];
 
 
+
     // ==========================================
     // THÀNH PHẦN NÚT
     // ==========================================
@@ -641,6 +685,7 @@ async function loadSkinThumb(image, thumbId) {
         }
 
     ];
+
 
 
     // ==========================================
@@ -709,6 +754,7 @@ async function loadSkinThumb(image, thumbId) {
 
             const componentUrl = componentUrls[index];
 
+
             if (componentUrl) {
 
                 const image = document.createElement("img");
@@ -727,6 +773,7 @@ async function loadSkinThumb(image, thumbId) {
                 slot.appendChild(image);
 
             }
+
 
             componentsGrid.appendChild(slot);
 
@@ -860,8 +907,11 @@ async function loadSkinThumb(image, thumbId) {
         // CHẠY 2 WORKER
 
         await Promise.all([
+
             worker(),
+
             worker()
+
         ]);
 
     }
@@ -1026,6 +1076,7 @@ async function loadSkinThumb(image, thumbId) {
         // LƯU CÁC HÀNG SKIN
 
         const danceRows = new Map();
+
 
 
         // ======================================
@@ -1215,9 +1266,13 @@ async function loadSkinThumb(image, thumbId) {
         // CHẠY 3 WORKER
 
         await Promise.all([
+
             worker(),
+
             worker(),
+
             worker()
+
         ]);
 
     }
