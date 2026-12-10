@@ -1,6 +1,10 @@
 
 (() => {
 
+    // ==========================================
+    // ELEMENTS
+    // ==========================================
+
     const heroGrid = document.getElementById("heroGrid");
     const heroSearch = document.getElementById("heroSearch");
     const heroCount = document.getElementById("heroCount");
@@ -14,11 +18,20 @@
         document.getElementById("skinScanStatus");
 
 
+    const heroes = window.HEROES || [];
+
     let selectedRole = "all";
     let selectedSort = "default";
 
+    let currentFilteredHeroes = [];
 
-    const heroes = window.HEROES || [];
+    const heroCards = new Map();
+
+
+    if (!heroGrid || !heroSearch || !window.HEROES) {
+        console.error("Không tìm thấy dữ liệu hoặc phần tử danh sách tướng.");
+        return;
+    }
 
 
     // ==========================================
@@ -79,7 +92,7 @@
     // CACHE THEO NGÀY
     // ==========================================
 
-    const CACHE_KEY = "littlewitch_skin_counts_v1";
+    const CACHE_KEY = "littlewitch_skin_counts_v2";
 
 
     function getTodayKey() {
@@ -87,9 +100,13 @@
         const today = new Date();
 
         return (
+
             today.getFullYear() +
+
             String(today.getMonth() + 1).padStart(2, "0") +
+
             String(today.getDate()).padStart(2, "0")
+
         );
 
     }
@@ -115,7 +132,7 @@
 
         } catch (error) {
 
-            console.warn("Không thể đọc cache skin:", error);
+            console.warn("Không đọc được cache:", error);
 
         }
 
@@ -128,7 +145,7 @@
 
 
     // ==========================================
-    // KHỞI TẠO DỮ LIỆU ĐẾM SKIN
+    // KHỞI TẠO TRẠNG THÁI SKIN
     // ==========================================
 
     const skinStates = new Map();
@@ -138,10 +155,14 @@
 
         const id = String(hero.id);
 
+        // totalSkins là số ô skin, bao gồm skin 00.
+        // Chỉ đếm skin 01 trở đi.
+
         const total = Math.max(
             0,
             (Number(hero.totalSkins) || 0) - 1
         );
+
 
         const saved = savedCache[id] || {};
 
@@ -158,11 +179,13 @@
                     const number = Number(index);
 
                     if (
+                        Number.isInteger(number) &&
                         number >= 1 &&
-                        number <= total
+                        number <= total &&
+                        typeof found === "boolean"
                     ) {
 
-                        checked[number] = Boolean(found);
+                        checked[number] = found;
 
                         if (found) {
                             count++;
@@ -176,19 +199,19 @@
         }
 
 
-        const completedCount =
+        const checkedCount =
             Object.keys(checked).length;
 
 
         skinStates.set(id, {
 
-            checked,
+            checked: checked,
 
-            count,
+            count: count,
 
-            total,
+            total: total,
 
-            complete: completedCount >= total
+            complete: checkedCount >= total
 
         });
 
@@ -232,7 +255,7 @@
 
         } catch (error) {
 
-            console.warn("Không thể lưu cache skin:", error);
+            console.warn("Không thể lưu cache:", error);
 
         }
 
@@ -240,12 +263,16 @@
 
 
     // ==========================================
-    // KIỂM TRA ẢNH TRÊN 7 SERVER
+    // KIỂM TRA ẢNH TRÊN NHIỀU SERVER
+    //
+    // true      = tìm thấy ảnh
+    // false     = tất cả server báo lỗi
+    // undefined = timeout, chưa xác định
     // ==========================================
 
     function checkImageFromServers(
         urls,
-        timeoutMs = 2500
+        timeoutMs = 8000
     ) {
 
         return new Promise(resolve => {
@@ -259,7 +286,7 @@
 
             const timeout = setTimeout(() => {
 
-                finish(null);
+                finish(undefined);
 
             }, timeoutMs);
 
@@ -272,6 +299,7 @@
 
                 clearTimeout(timeout);
 
+
                 images.forEach(img => {
 
                     img.onload = null;
@@ -281,6 +309,7 @@
                     img.src = "";
 
                 });
+
 
                 resolve(result);
 
@@ -296,7 +325,7 @@
 
                 img.onload = () => {
 
-                    finish(url);
+                    finish(true);
 
                 };
 
@@ -307,7 +336,7 @@
 
                     if (loadedCount === urls.length) {
 
-                        finish(null);
+                        finish(false);
 
                     }
 
@@ -330,6 +359,7 @@
     async function checkSkinArt(id) {
 
         const urls = [];
+
 
         // ID NGOẠI LỆ
 
@@ -357,48 +387,8 @@
 
         return await checkImageFromServers(
             urls,
-            2500
+            8000
         );
-
-    }
-
-
-    // ==========================================
-    // CẬP NHẬT TRẠNG THÁI QUÉT
-    // ==========================================
-
-    function updateScanStatus() {
-
-        let completed = 0;
-
-        heroes.forEach(hero => {
-
-            const state = skinStates.get(
-                String(hero.id)
-            );
-
-            if (state?.complete) {
-                completed++;
-            }
-
-        });
-
-
-        if (skinScanStatus) {
-
-            if (completed === heroes.length) {
-
-                skinScanStatus.textContent =
-                    `Đã kiểm tra ${completed}/${heroes.length} tướng · Dữ liệu cập nhật hằng ngày`;
-
-            } else {
-
-                skinScanStatus.textContent =
-                    `Đang kiểm tra trang phục: ${completed}/${heroes.length} tướng`;
-
-            }
-
-        }
 
     }
 
@@ -413,13 +403,13 @@
             String(hero.id)
         );
 
-        return state?.count || 0;
+        return state ? state.count : 0;
 
     }
 
 
     // ==========================================
-    // KIỂM TRA ĐÃ QUÉT XONG CHƯA
+    // KIỂM TRA HOÀN THÀNH
     // ==========================================
 
     function isSkinScanComplete(hero) {
@@ -428,64 +418,73 @@
             String(hero.id)
         );
 
-        return state?.complete || false;
+        return state ? state.complete : false;
 
     }
 
 
     // ==========================================
-    // TẠO DANH SÁCH TƯỚNG
+    // TRẠNG THÁI QUÉT
     // ==========================================
 
-    function renderHeroes() {
+    function updateScanStatus() {
 
-        if (!heroGrid) return;
+        let completed = 0;
 
+        heroes.forEach(hero => {
 
-        const keyword = heroSearch.value
-            .trim()
-            .toLowerCase();
+            if (isSkinScanComplete(hero)) {
 
+                completed++;
 
-        const filteredHeroes = heroes
-            .filter(hero => {
+            }
 
-                const matchName = hero.name
-                    .toLowerCase()
-                    .includes(keyword);
+        });
 
 
-                const matchRole =
-                    selectedRole === "all" ||
-                    hero.role === selectedRole;
+        if (!skinScanStatus) return;
 
 
-                return matchName && matchRole;
+        if (completed === heroes.length) {
 
-            });
+            skinScanStatus.textContent =
+                `Đã kiểm tra ${completed}/${heroes.length} tướng · Dữ liệu cập nhật hằng ngày`;
+
+        } else {
+
+            skinScanStatus.textContent =
+                `Đang kiểm tra trang phục: ${completed}/${heroes.length} tướng`;
+
+        }
+
+    }
 
 
-        // ======================================
-        // SẮP XẾP
-        // ======================================
+    // ==========================================
+    // SẮP XẾP DANH SÁCH
+    // ==========================================
 
-        filteredHeroes.sort((a, b) => {
+    function sortHeroes(list) {
 
-            if (selectedSort === "asc" ||
-                selectedSort === "desc") {
+        return [...list].sort((a, b) => {
 
-                const aComplete =
+            if (
+                selectedSort === "asc" ||
+                selectedSort === "desc"
+            ) {
+
+                const completeA =
                     isSkinScanComplete(a);
 
-                const bComplete =
+                const completeB =
                     isSkinScanComplete(b);
 
 
-                // TƯỚNG ĐÃ QUÉT XẾP TRƯỚC
+                // TƯỚNG ĐÃ QUÉT XONG XẾP TRƯỚC
 
-                if (aComplete !== bComplete) {
+                if (completeA !== completeB) {
 
-                    return aComplete ? -1 : 1;
+                    return completeA ? -1 : 1;
 
                 }
 
@@ -506,7 +505,7 @@
             }
 
 
-            // MẶC ĐỊNH / KHI BẰNG NHAU
+            // MẶC ĐỊNH: TÊN A-Z
 
             return a.name.localeCompare(
                 b.name,
@@ -516,106 +515,242 @@
 
         });
 
-
-        // ======================================
-        // RENDER
-        // ======================================
-
-        heroGrid.innerHTML = "";
+    }
 
 
-        filteredHeroes.forEach(hero => {
+    // ==========================================
+    // CẬP NHẬT SỐ SKIN TRÊN THẺ
+    // ==========================================
 
-            const card = document.createElement("a");
+    function updateHeroCard(hero) {
 
-            card.className = "hero-card";
+        const card = heroCards.get(
+            String(hero.id)
+        );
 
-            card.href = `hero.html?id=${hero.id}`;
-
-
-            // ẢNH ĐẠI DIỆN
-
-            const avatar = document.createElement("div");
-
-            avatar.className = "hero-avatar";
+        if (!card) return;
 
 
-            const img = document.createElement("img");
+        const label = card.querySelector(
+            ".hero-skin-count"
+        );
 
-            const thumbId = `30${hero.id}0`;
-
-
-            img.src =
-                `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
-
-            img.alt = hero.name;
-
-            img.loading = "lazy";
-
-            img.decoding = "async";
-
-            img.style.width = "100%";
-
-            img.style.height = "100%";
-
-            img.style.objectFit = "cover";
-
-            img.style.borderRadius = "8px";
+        if (!label) return;
 
 
-            avatar.appendChild(img);
+        const state = skinStates.get(
+            String(hero.id)
+        );
 
 
-            // TÊN TƯỚNG
+        if (state.complete) {
 
-            const name = document.createElement("span");
+            label.textContent =
+                `${state.count} skin`;
 
-            name.className = "hero-card-name";
+            label.classList.remove("count-loading");
 
-            name.textContent = hero.name;
+            label.classList.add("count-ready");
+
+        } else {
+
+            label.textContent =
+                `Đang đếm... (${state.count})`;
+
+            label.classList.remove("count-ready");
+
+            label.classList.add("count-loading");
+
+        }
+
+    }
 
 
-            // SỐ SKIN THỰC TẾ
+    // ==========================================
+    // SẮP XẾP LẠI THẺ HIỆN CÓ
+    // KHÔNG TẠO LẠI ẢNH
+    // ==========================================
 
-            const skinCount = document.createElement("small");
+    function reorderExistingCards() {
 
-            skinCount.className = "hero-skin-count";
+        const sorted = sortHeroes(currentFilteredHeroes);
+
+        const fragment = document.createDocumentFragment();
 
 
-            if (isSkinScanComplete(hero)) {
+        sorted.forEach(hero => {
 
-                skinCount.textContent =
-                    `${getSkinCount(hero)} skin`;
+            const card = heroCards.get(
+                String(hero.id)
+            );
 
-                skinCount.classList.add("count-ready");
+            if (card) {
 
-            } else {
-
-                skinCount.textContent = "Đang đếm...";
-
-                skinCount.classList.add("count-loading");
+                fragment.appendChild(card);
 
             }
-
-
-            card.appendChild(avatar);
-
-            card.appendChild(name);
-
-            card.appendChild(skinCount);
-
-
-            heroGrid.appendChild(card);
 
         });
 
 
-        heroCount.textContent =
-            `${filteredHeroes.length} tướng`;
+        heroGrid.appendChild(fragment);
+
+    }
 
 
-        emptyState.hidden =
-            filteredHeroes.length !== 0;
+    // ==========================================
+    // TẠO THẺ TƯỚNG
+    // ==========================================
+
+    function createHeroCard(hero) {
+
+        const card = document.createElement("a");
+
+        card.className = "hero-card";
+
+        card.href = `hero.html?id=${hero.id}`;
+
+        card.dataset.heroId = String(hero.id);
+
+
+        // ẢNH ĐẠI DIỆN
+
+        const avatar = document.createElement("div");
+
+        avatar.className = "hero-avatar";
+
+
+        const img = document.createElement("img");
+
+        const thumbId = `30${hero.id}0`;
+
+
+        img.src =
+            `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
+
+        img.alt = hero.name;
+
+        img.loading = "lazy";
+
+        img.decoding = "async";
+
+        img.style.width = "100%";
+
+        img.style.height = "100%";
+
+        img.style.objectFit = "cover";
+
+        img.style.borderRadius = "8px";
+
+
+        avatar.appendChild(img);
+
+
+        // TÊN TƯỚNG
+
+        const name = document.createElement("span");
+
+        name.className = "hero-card-name";
+
+        name.textContent = hero.name;
+
+
+        // SỐ SKIN
+
+        const skinCount = document.createElement("small");
+
+        skinCount.className = "hero-skin-count";
+
+
+        card.appendChild(avatar);
+
+        card.appendChild(name);
+
+        card.appendChild(skinCount);
+
+
+        heroCards.set(
+            String(hero.id),
+            card
+        );
+
+
+        updateHeroCard(hero);
+
+
+        return card;
+
+    }
+
+
+    // ==========================================
+    // RENDER DANH SÁCH TƯỚNG
+    // ==========================================
+
+    function renderHeroes() {
+
+        const keyword = heroSearch.value
+            .trim()
+            .toLowerCase();
+
+
+        currentFilteredHeroes = heroes.filter(hero => {
+
+            const matchName = hero.name
+                .toLowerCase()
+                .includes(keyword);
+
+
+            const matchRole =
+                selectedRole === "all" ||
+                hero.role === selectedRole;
+
+
+            return matchName && matchRole;
+
+        });
+
+
+        const sortedHeroes = sortHeroes(
+            currentFilteredHeroes
+        );
+
+
+        heroGrid.innerHTML = "";
+
+        heroCards.clear();
+
+
+        const fragment =
+            document.createDocumentFragment();
+
+
+        sortedHeroes.forEach(hero => {
+
+            fragment.appendChild(
+                createHeroCard(hero)
+            );
+
+        });
+
+
+        heroGrid.appendChild(fragment);
+
+
+        if (heroCount) {
+
+            heroCount.textContent =
+                `${sortedHeroes.length} tướng`;
+
+        }
+
+
+        if (emptyState) {
+
+            emptyState.hidden =
+                sortedHeroes.length !== 0;
+
+        }
 
     }
 
@@ -631,21 +766,22 @@
         const remaining = new Map();
 
 
-        // TẠO DANH SÁCH SKIN CẦN QUÉT
+        // TẠO DANH SÁCH SKIN CHƯA KIỂM TRA
 
         heroes.forEach(hero => {
 
-            const id = String(hero.id);
+            const heroId = String(hero.id);
 
-            const state = skinStates.get(id);
+            const state = skinStates.get(heroId);
 
             let pending = 0;
 
 
-            // BẮT ĐẦU TỪ SKIN 01
-            // KHÔNG ĐẾM SKIN MẶC ĐỊNH 00
-
-            for (let i = 1; i <= state.total; i++) {
+            for (
+                let i = 1;
+                i <= state.total;
+                i++
+            ) {
 
                 if (
                     Object.prototype.hasOwnProperty.call(
@@ -661,7 +797,7 @@
 
                 jobs.push({
 
-                    hero,
+                    hero: hero,
 
                     index: i,
 
@@ -676,7 +812,7 @@
             }
 
 
-            remaining.set(id, pending);
+            remaining.set(heroId, pending);
 
 
             if (pending === 0) {
@@ -698,6 +834,8 @@
 
 
         if (jobs.length === 0) {
+
+            saveCache();
 
             return;
 
@@ -724,20 +862,103 @@
                 const state = skinStates.get(heroId);
 
 
-                const imageUrl = await checkSkinArt(
-                    job.artId
-                );
+                let result = undefined;
 
 
-                // LƯU KẾT QUẢ
+                // THỬ TỐI ĐA 3 LẦN
 
-                state.checked[job.index] =
-                    Boolean(imageUrl);
+                for (
+                    let attempt = 1;
+                    attempt <= 3;
+                    attempt++
+                ) {
+
+                    result = await checkSkinArt(
+                        job.artId
+                    );
 
 
-                if (imageUrl) {
+                    if (result !== undefined) {
 
-                    state.count++;
+                        break;
+
+                    }
+
+
+                    if (attempt < 3) {
+
+                        await new Promise(resolve => {
+
+                            setTimeout(resolve, 1200);
+
+                        });
+
+                    }
+
+                }
+
+
+                // CHỈ LƯU KHI CÓ KẾT QUẢ XÁC ĐỊNH
+
+                if (result !== undefined) {
+
+                    state.checked[job.index] =
+                        result;
+
+
+                    if (result) {
+
+                        state.count++;
+
+                    }
+
+
+                    const left =
+                        remaining.get(heroId) - 1;
+
+                    remaining.set(heroId, left);
+
+
+                    // CẬP NHẬT THẺ
+
+                    updateHeroCard(job.hero);
+
+
+                    // HOÀN THÀNH TƯỚNG
+
+                    if (left === 0) {
+
+                        state.complete =
+                            Object.keys(state.checked).length >=
+                            state.total;
+
+
+                        updateHeroCard(job.hero);
+
+                        updateScanStatus();
+
+
+                        // SẮP XẾP LẠI NẾU ĐANG DÙNG A-Z / Z-A
+
+                        if (
+                            selectedSort === "asc" ||
+                            selectedSort === "desc"
+                        ) {
+
+                            reorderExistingCards();
+
+                        }
+
+                    }
+
+                } else {
+
+                    // KHÔNG LƯU TIMEOUT THÀNH 0
+                    // ĐỂ LẦN SAU QUÉT LẠI
+
+                    console.warn(
+                        `Chưa xác định được skin: ${job.artId}`
+                    );
 
                 }
 
@@ -745,33 +966,13 @@
                 finishedJobs++;
 
 
-                // KIỂM TRA TIẾN ĐỘ TƯỚNG
-
-                const left =
-                    remaining.get(heroId) - 1;
-
-                remaining.set(heroId, left);
-
-
-                if (left === 0) {
-
-                    state.complete = true;
-
-                    // CẬP NHẬT THẺ TƯỚNG
-                    renderHeroes();
-
-                    updateScanStatus();
-
-                    saveCache();
-
-                }
-
-
                 // LƯU ĐỊNH KỲ
 
-                if (finishedJobs % 20 === 0) {
+                if (finishedJobs % 10 === 0) {
 
                     saveCache();
+
+                    updateScanStatus();
 
                 }
 
@@ -781,16 +982,10 @@
 
 
         // ======================================
-        // CHẠY 5 WORKER SONG SONG
+        // CHẠY 2 WORKER SONG SONG
         // ======================================
 
         await Promise.all([
-
-            worker(),
-
-            worker(),
-
-            worker(),
 
             worker(),
 
@@ -799,13 +994,49 @@
         ]);
 
 
-        // LƯU KẾT QUẢ CUỐI
+        // ======================================
+        // KIỂM TRA HOÀN TẤT
+        // ======================================
+
+        skinStates.forEach((state, heroId) => {
+
+            state.complete =
+                Object.keys(state.checked).length >=
+                state.total;
+
+
+        });
+
 
         saveCache();
 
+        updateScanStatus();
+
         renderHeroes();
 
-        updateScanStatus();
+
+        // THÔNG BÁO NẾU CÒN SKIN CHƯA XÁC ĐỊNH
+
+        let incomplete = 0;
+
+        skinStates.forEach(state => {
+
+            if (!state.complete) {
+
+                incomplete++;
+
+            }
+
+        });
+
+
+        if (incomplete > 0) {
+
+            console.warn(
+                `${incomplete} tướng còn skin chưa xác định do timeout. Sẽ được kiểm tra lại ở lần truy cập tiếp theo.`
+            );
+
+        }
 
     }
 
@@ -824,61 +1055,69 @@
     // LỌC VAI TRÒ
     // ==========================================
 
-    roleFilters.addEventListener("click", event => {
+    if (roleFilters) {
 
-        const button = event.target.closest(".role-chip");
+        roleFilters.addEventListener("click", event => {
 
-        if (!button) return;
+            const button = event.target.closest(".role-chip");
 
-
-        selectedRole = button.dataset.role;
-
-
-        roleFilters.querySelectorAll(".role-chip")
-            .forEach(item => {
-
-                item.classList.remove("selected");
-
-            });
+            if (!button) return;
 
 
-        button.classList.add("selected");
+            selectedRole = button.dataset.role;
 
 
-        renderHeroes();
+            roleFilters.querySelectorAll(".role-chip")
+                .forEach(item => {
 
-    });
+                    item.classList.remove("selected");
+
+                });
+
+
+            button.classList.add("selected");
+
+
+            renderHeroes();
+
+        });
+
+    }
 
 
     // ==========================================
-    // SẮP XẾP SỐ SKIN
+    // SẮP XẾP SỐ TRANG PHỤC
     // ==========================================
 
-    skinSortControls.addEventListener("click", event => {
+    if (skinSortControls) {
 
-        const button = event.target.closest(".skin-sort-btn");
+        skinSortControls.addEventListener("click", event => {
 
-        if (!button) return;
+            const button = event.target.closest(".skin-sort-btn");
 
-
-        selectedSort = button.dataset.sort;
-
-
-        skinSortControls
-            .querySelectorAll(".skin-sort-btn")
-            .forEach(item => {
-
-                item.classList.remove("selected");
-
-            });
+            if (!button) return;
 
 
-        button.classList.add("selected");
+            selectedSort = button.dataset.sort;
 
 
-        renderHeroes();
+            skinSortControls
+                .querySelectorAll(".skin-sort-btn")
+                .forEach(item => {
 
-    });
+                    item.classList.remove("selected");
+
+                });
+
+
+            button.classList.add("selected");
+
+
+            renderHeroes();
+
+        });
+
+    }
 
 
     // ==========================================
