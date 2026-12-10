@@ -3470,3 +3470,153 @@ body.light-theme .dance-row .dance-card {
 
     white-space: nowrap;
 }
+
+
+/* ==========================================
+   SKIN SORT - LITTLE WITCH
+========================================== */
+
+.skin-sort-row {
+    margin: 8px 0 15px;
+    padding: 13px;
+
+    background: rgba(217, 189, 131, 0.045);
+
+    border: 1px solid rgba(217, 189, 131, 0.16);
+
+    border-radius: 12px;
+}
+
+.skin-sort-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 11px;
+
+    color: var(--gold);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.skin-sort-heading span {
+    font-size: 17px;
+}
+
+.skin-sort-control {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.skin-sort-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    min-width: 0;
+    padding: 9px 4px;
+
+    border: 1px solid #39364b;
+    border-radius: 9px;
+
+    background: #151523;
+
+    color: #aaa7b8;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.skin-sort-btn small {
+    font-size: 9px;
+    font-weight: 400;
+    color: #858195;
+}
+
+.skin-sort-btn.selected {
+    color: var(--gold);
+
+    background: rgba(217, 189, 131, 0.12);
+
+    border-color: rgba(217, 189, 131, 0.55);
+
+    box-shadow: 0 0 12px rgba(217, 189, 131, 0.06);
+}
+
+.skin-sort-btn.selected small {
+    color: #c5ae81;
+}
+
+.skin-sort-btn:active {
+    transform: scale(.97);
+}
+
+/* TRẠNG THÁI QUÉT */
+
+.skin-scan-status {
+    margin: 10px 0 0;
+
+    color: #858195;
+
+    font-size: 9px;
+    letter-spacing: .3px;
+    text-align: right;
+}
+
+/* ==========================================
+   SỐ SKIN TRÊN THẺ TƯỚNG
+========================================== */
+
+.hero-card {
+    gap: 5px;
+}
+
+.hero-card-name {
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.hero-skin-count {
+    display: block;
+
+    min-height: 15px;
+
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: .2px;
+}
+
+.hero-skin-count.count-ready {
+    color: var(--gold);
+}
+
+.hero-skin-count.count-loading {
+    color: #777487;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .skin-sort-row {
+        padding: 11px;
+    }
+
+    .skin-sort-btn {
+        padding: 9px 3px;
+    }
+
+    .skin-scan-status {
+        font-size: 8px;
+    }
+
+}
