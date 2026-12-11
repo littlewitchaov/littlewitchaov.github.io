@@ -860,7 +860,7 @@
             if (
                 !saved ||
                 !Number.isFinite(saved.checkedAt) ||
-                Date.now() - saved.checkedAt > CACHE_TTL
+                Date.now() - saved.checkedAt > CACHE_TTL ||
                 saved.totalSlots !== Number(hero.totalSkins)
             ) {
                 return;
