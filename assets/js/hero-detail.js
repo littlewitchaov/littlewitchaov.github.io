@@ -333,7 +333,7 @@
         mainImage.onerror = null;
 
         mainImage.src =
-            imageUrl || "assets/image/IMG_4113.png";
+            imageUrl || "assets/image/no-splash.png";
 
     }
 
