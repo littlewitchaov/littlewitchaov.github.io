@@ -27,7 +27,7 @@ function loadMainImage(id, index = 0) {
 
     if (index >= artServers.length) {
         mainImage.onerror = null;
-        mainImage.src = "assets/image/IMG_4113.png";
+        mainImage.src = "assets/image/no-splash.png";
         return;
     }
 
