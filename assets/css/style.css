@@ -3571,3 +3571,16 @@ body.light-theme .dance-row .dance-card {
     letter-spacing: .3px;
     text-align: right;
 }
+
+/* FIX: XÓA BÓNG ĐEN Ở CẠNH PHẢI MÀN HÌNH */
+
+/* Khi menu đóng */
+.drawer {
+    box-shadow: none !important;
+}
+
+/* Khi menu mở */
+.drawer.open {
+    box-shadow: -18px 0 55px #0008 !important;
+}
+
