@@ -803,7 +803,6 @@
 
 
             button.classList.add("selected");
-
             renderHeroes();
 
         });
@@ -860,7 +859,8 @@
 
             if (
                 !saved ||
-                Date.now() - saved.checkedAt > CACHE_TTL ||
+                !Number.isFinite(saved.checkedAt) ||
+                Date.now() - saved.checkedAt > CACHE_TTL
                 saved.totalSlots !== Number(hero.totalSkins)
             ) {
                 return;
