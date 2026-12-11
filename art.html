@@ -21,18 +21,14 @@
 </head>
 
 <body>
-    
-<!-- =========================
-     MAIN CONTENT
-========================= -->
 
 <main class="page-wrap">
 
     <!-- PAGE TITLE -->
+
     <header class="page-title">
 
-        <p class="eyebrow">
-        </p>
+        <p class="eyebrow"></p>
 
         <h1>
             <span>SPLASH ART</span>
@@ -45,9 +41,7 @@
     </header>
 
 
-    <!-- =========================
-         SEARCH
-    ========================= -->
+    <!-- SEARCH -->
 
     <div class="search-row">
 
@@ -62,9 +56,7 @@
     </div>
 
 
-    <!-- =========================
-         ROLE FILTERS
-    ========================= -->
+    <!-- ROLE FILTERS -->
 
     <div
         class="role-strip"
@@ -113,57 +105,66 @@
         </button>
 
     </div>
-    
-    
-<!-- =========================
-     SKIN SORT
-========================= -->
 
-<div class="skin-sort-row">
 
-    <div class="skin-sort-heading">
-        <span>✧</span>
-        SỐ TRANG PHỤC
+    <!-- SKIN SORT -->
+
+    <div class="skin-sort-row">
+
+        <div class="skin-sort-heading">
+            <span>✧</span>
+            SỐ TRANG PHỤC
+        </div>
+
+        <div
+            class="skin-sort-control"
+            id="skinSortControls">
+
+            <button
+                type="button"
+                class="skin-sort-btn selected"
+                data-sort="default">
+
+                Mặc định
+
+            </button>
+
+            <button
+                type="button"
+                class="skin-sort-btn"
+                data-sort="asc">
+
+                A–Z
+
+                <small>Ít → Nhiều</small>
+
+            </button>
+
+            <button
+                type="button"
+                class="skin-sort-btn"
+                data-sort="desc">
+
+                Z–A
+
+                <small>Nhiều → Ít</small>
+
+            </button>
+
+        </div>
+
+        <p
+            class="skin-scan-status"
+            id="skinScanStatus">
+
+            Đang chuẩn bị kiểm tra trang phục...
+
+        </p>
+
     </div>
 
-    <div class="skin-sort-control" id="skinSortControls">
 
-        <button
-            type="button"
-            class="skin-sort-btn selected"
-            data-sort="default">
-            Mặc định
-        </button>
-
-        <button
-            type="button"
-            class="skin-sort-btn"
-            data-sort="asc">
-            A–Z
-            <small>Ít → Nhiều</small>
-        </button>
-
-        <button
-            type="button"
-            class="skin-sort-btn"
-            data-sort="desc">
-            Z–A
-            <small>Nhiều → Ít</small>
-        </button>
-
-    </div>
-
-    <p class="skin-scan-status" id="skinScanStatus">
-        Đang chuẩn bị kiểm tra trang phục...
-    </p>
-
-</div>
-
-
-
-    <!-- =========================
-         RESULTS
-    ========================= -->
+    <!-- RESULTS -->
 
     <div class="results-line">
 
@@ -171,15 +172,12 @@
             0 tướng
         </span>
 
-        <span>
-        </span>
+        <span></span>
 
     </div>
 
 
-    <!-- =========================
-         HERO GRID
-    ========================= -->
+    <!-- HERO GRID -->
 
     <div
         class="hero-grid"
@@ -188,6 +186,7 @@
 
 
     <!-- EMPTY STATE -->
+
     <div
         class="empty-state"
         id="emptyState"
@@ -200,21 +199,20 @@
 </main>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER -->
 
 <footer>
     LITTLE WITCH AOV
 </footer>
 
 
-<!-- =========================
-     JAVASCRIPT
-========================= -->
+<!-- JAVASCRIPT -->
 
-<script src="assets/js/heroes.js"></script>
-<script src="assets/js/art.js?v=202612111"></script>
+<script src="assets/js/heroes.js?v=20261212"></script>
+
+<script src="assets/js/art.js?v=20261212"></script>
+
 <script src="assets/js/header-loader.js"></script>
+
 </body>
 </html>
