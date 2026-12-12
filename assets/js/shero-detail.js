@@ -23,6 +23,7 @@ const artServers = [
 // TỰ ĐỘNG THỬ SERVER ẢNH LỚN
 // =========================
 
+
 function loadMainImage(id, index = 0) {
 
     if (index >= artServers.length) {
@@ -35,8 +36,16 @@ function loadMainImage(id, index = 0) {
         loadMainImage(id, index + 1);
     };
 
+    mainImage.onload = function () {
+        mainImage.style.width = "100%";
+        mainImage.style.aspectRatio = "1136 / 640";
+        mainImage.style.height = "auto";
+        mainImage.style.objectFit = "fill";
+    };
+
     mainImage.src = artServers[index](id);
 }
+
 
 
 // =========================
