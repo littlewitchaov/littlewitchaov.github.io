@@ -15,6 +15,9 @@
     const QUARTERS = [0, 1, 2, 3];
     const PAGES = [1, 2, 3, 4];
 
+    const CHECK_TIMEOUT = 8000;
+    const MAX_CONCURRENT_SEASONS = 6;
+
     // ==========================================
     // ELEMENTS
     // ==========================================
@@ -77,7 +80,10 @@
     let currentSeason = null;
     let currentQuarter = 0;
     let currentPage = 1;
+
     let currentImages = [];
+
+    let previousScrollY = 0;
 
     // ==========================================
     // IMAGE URL
@@ -93,7 +99,178 @@
     }
 
     // ==========================================
-    // IMAGE FALLBACK
+    // CHECK IMAGE AVAILABILITY
+    // ==========================================
+
+    function checkImage(url) {
+
+        return new Promise(resolve => {
+
+            const image = new Image();
+
+            let finished = false;
+
+            const timeout = setTimeout(() => {
+
+                finish(false);
+
+            }, CHECK_TIMEOUT);
+
+            function finish(success) {
+
+                if (finished) return;
+
+                finished = true;
+
+                clearTimeout(timeout);
+
+                image.onload = null;
+                image.onerror = null;
+
+                resolve(success ? url : null);
+
+            }
+
+            image.onload = () => finish(true);
+
+            image.onerror = () => finish(false);
+
+            image.src = url;
+
+        });
+
+    }
+
+    // ==========================================
+    // CHECK ONE SEASON
+    // ==========================================
+
+    async function checkSeason(season) {
+
+        // Check first page of all 4 quarters first
+
+        const firstPages = await Promise.all(
+
+            QUARTERS.map(quarter =>
+
+                checkImage(
+                    getImageUrl(season, quarter, 1)
+                )
+
+            )
+
+        );
+
+        const firstAvailable = firstPages.find(Boolean);
+
+        if (firstAvailable) {
+
+            return {
+                season,
+                cover: firstAvailable
+            };
+
+        }
+
+        // If all first pages are missing,
+        // check remaining pages
+
+        const remainingImages = [];
+
+        QUARTERS.forEach(quarter => {
+
+            [2, 3, 4].forEach(page => {
+
+                remainingImages.push(
+                    getImageUrl(season, quarter, page)
+                );
+
+            });
+
+        });
+
+        const remainingResults = await Promise.all(
+            remainingImages.map(checkImage)
+        );
+
+        const available = remainingResults.find(Boolean);
+
+        if (!available) return null;
+
+        return {
+            season,
+            cover: available
+        };
+
+    }
+
+    // ==========================================
+    // CHECK ALL SEASONS WITH LIMITED CONCURRENCY
+    // ==========================================
+
+    async function findAvailableSeasons() {
+
+        const seasons = [];
+
+        for (
+            let season = LAST_SEASON;
+            season >= FIRST_SEASON;
+            season--
+        ) {
+
+            seasons.push(season);
+
+        }
+
+        const results = new Array(seasons.length);
+
+        let nextIndex = 0;
+
+        async function worker() {
+
+            while (true) {
+
+                const index = nextIndex++;
+
+                if (index >= seasons.length) return;
+
+                const season = seasons[index];
+
+                try {
+
+                    results[index] =
+                        await checkSeason(season);
+
+                } catch (error) {
+
+                    results[index] = null;
+
+                }
+
+            }
+
+        }
+
+        const workers = [];
+
+        for (
+            let i = 0;
+            i < MAX_CONCURRENT_SEASONS;
+            i++
+        ) {
+
+            workers.push(worker());
+
+        }
+
+        await Promise.all(workers);
+
+        return results.filter(Boolean);
+
+    }
+
+    // ==========================================
+    // FALLBACK
     // ==========================================
 
     function createFallback(text = "✧") {
@@ -101,6 +278,7 @@
         const fallback = document.createElement("div");
 
         fallback.className = "season-image-fallback";
+
         fallback.textContent = text;
 
         return fallback;
@@ -124,106 +302,172 @@
     }
 
     // ==========================================
-    // CREATE SEASON LIST
+    // CREATE SEASON CARD
     // ==========================================
 
-    function createSeasonList() {
+    function createSeasonCard(data) {
 
-        timeline.innerHTML = "";
+        const item = document.createElement("div");
 
-        const fragment = document.createDocumentFragment();
+        item.className = "season-timeline-item";
 
-        for (
-            let season = LAST_SEASON;
-            season >= FIRST_SEASON;
-            season--
-        ) {
+        const button = document.createElement("button");
 
-            const item = document.createElement("div");
+        button.type = "button";
 
-            item.className = "season-timeline-item";
+        button.className = "season-card";
 
-            const button = document.createElement("button");
+        button.dataset.season = data.season;
 
-            button.type = "button";
-            button.className = "season-card";
+        // COVER
 
-            button.dataset.season = season;
+        const imageBox = document.createElement("div");
 
-            // IMAGE
-            const imageBox = document.createElement("div");
+        imageBox.className = "season-card-image";
 
-            imageBox.className = "season-card-image";
+        const image = document.createElement("img");
 
-            const image = document.createElement("img");
+        image.src = data.cover;
 
-            image.src = getImageUrl(season, 0, 1);
-            image.alt = `Truyện mùa ${season}`;
-            image.loading = "lazy";
-            image.decoding = "async";
+        image.alt = `Truyện mùa ${data.season}`;
 
-            image.onerror = function () {
-                handleImageError(this);
-            };
+        image.loading = "lazy";
 
-            imageBox.appendChild(image);
+        image.decoding = "async";
 
-            // INFORMATION
-            const info = document.createElement("div");
+        image.onerror = function () {
 
-            info.className = "season-card-info";
+            handleImageError(this);
 
-            const label = document.createElement("span");
+        };
 
-            label.className = "season-card-label";
-            label.textContent = "SEASON ARCHIVE";
+        imageBox.appendChild(image);
 
-            const title = document.createElement("h3");
+        // INFORMATION
 
-            title.textContent = `Season ${season}`;
+        const info = document.createElement("div");
 
-            const description = document.createElement("p");
+        info.className = "season-card-info";
 
-            description.textContent = "4 quý · 16 tranh";
+        const label = document.createElement("span");
 
-            info.append(
-                label,
-                title,
-                description
-            );
+        label.className = "season-card-label";
 
-            // ARROW
-            const arrow = document.createElement("span");
+        label.textContent = "SEASON ARCHIVE";
 
-            arrow.className = "season-card-arrow";
-            arrow.textContent = "›";
+        const title = document.createElement("h3");
 
-            button.append(
-                imageBox,
-                info,
-                arrow
-            );
+        title.textContent = `Season ${data.season}`;
 
-            item.appendChild(button);
+        const description = document.createElement("p");
 
-            fragment.appendChild(item);
+        description.textContent = "4 quý · 16 tranh";
 
-        }
+        info.append(
+            label,
+            title,
+            description
+        );
 
-        timeline.appendChild(fragment);
+        // ARROW
 
-        seasonTotal.textContent =
-            LAST_SEASON - FIRST_SEASON + 1;
+        const arrow = document.createElement("span");
+
+        arrow.className = "season-card-arrow";
+
+        arrow.textContent = "›";
+
+        button.append(
+            imageBox,
+            info,
+            arrow
+        );
+
+        item.appendChild(button);
+
+        return item;
 
     }
 
     // ==========================================
-    // SEARCH SEASON
+    // LOAD AVAILABLE SEASONS
+    // ==========================================
+
+    async function createSeasonList() {
+
+        timeline.innerHTML = "";
+
+        timeline.appendChild(
+            Object.assign(
+                document.createElement("div"),
+                {
+                    className: "season-loading",
+                    textContent: "Đang kiểm tra ảnh các mùa..."
+                }
+            )
+        );
+
+        seasonEmpty.hidden = true;
+
+        try {
+
+            const availableSeasons =
+                await findAvailableSeasons();
+
+            timeline.innerHTML = "";
+
+            const fragment =
+                document.createDocumentFragment();
+
+            availableSeasons.forEach(data => {
+
+                fragment.appendChild(
+                    createSeasonCard(data)
+                );
+
+            });
+
+            timeline.appendChild(fragment);
+
+            seasonTotal.textContent =
+                availableSeasons.length;
+
+            seasonEmpty.hidden =
+                availableSeasons.length !== 0;
+
+            if (availableSeasons.length === 0) {
+
+                timeline.innerHTML = "";
+
+            }
+
+            filterSeasons();
+
+        } catch (error) {
+
+            timeline.innerHTML = "";
+
+            const message = document.createElement("div");
+
+            message.className = "season-loading";
+
+            message.textContent =
+                "Không thể kiểm tra ảnh. Vui lòng tải lại trang.";
+
+            timeline.appendChild(message);
+
+        }
+
+    }
+
+    // ==========================================
+    // SEARCH
     // ==========================================
 
     function filterSeasons() {
 
-        const keyword = searchInput.value.trim();
+        const keyword =
+            searchInput.value.trim();
 
         const items = timeline.querySelectorAll(
             ".season-timeline-item"
@@ -234,20 +478,21 @@
         items.forEach(item => {
 
             const season =
-                item.querySelector(".season-card").dataset.season;
+                item.querySelector(".season-card")
+                    .dataset.season;
 
             const matches =
-                keyword === "" || season.includes(keyword);
+                keyword === "" ||
+                season.includes(keyword);
 
             item.hidden = !matches;
 
-            if (matches) {
-                visibleCount++;
-            }
+            if (matches) visibleCount++;
 
         });
 
-        seasonEmpty.hidden = visibleCount !== 0;
+        seasonEmpty.hidden =
+            visibleCount !== 0;
 
     }
 
@@ -272,17 +517,21 @@
 
     function openSeason(season) {
 
+        // Remember previous scroll position
+
+        previousScrollY = window.scrollY;
+
         currentSeason = Number(season);
 
         currentQuarter = 0;
 
         listSection.hidden = true;
+
         detailSection.hidden = false;
 
         detailTitle.textContent =
             `SEASON ${currentSeason}`;
 
-        // Reset tabs
         document.querySelectorAll(
             ".season-quarter-tab"
         ).forEach(tab => {
@@ -298,7 +547,7 @@
 
         window.scrollTo({
             top: 0,
-            behavior: "smooth"
+            behavior: "auto"
         });
 
     }
@@ -312,13 +561,20 @@
         closeLightbox();
 
         detailSection.hidden = true;
+
         listSection.hidden = false;
 
         currentSeason = null;
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+        // Restore exact previous position
+
+        requestAnimationFrame(() => {
+
+            window.scrollTo({
+                top: previousScrollY,
+                behavior: "auto"
+            });
+
         });
 
     }
@@ -359,7 +615,8 @@
 
         currentImages = [];
 
-        const fragment = document.createDocumentFragment();
+        const fragment =
+            document.createDocumentFragment();
 
         PAGES.forEach(page => {
 
@@ -374,18 +631,24 @@
                 page
             });
 
-            const card = document.createElement("button");
+            const card =
+                document.createElement("button");
 
             card.type = "button";
+
             card.className = "season-art-card";
 
             card.dataset.page = page;
 
-            const imageBox = document.createElement("div");
+            // IMAGE
+
+            const imageBox =
+                document.createElement("div");
 
             imageBox.className = "season-art-image";
 
-            const image = document.createElement("img");
+            const image =
+                document.createElement("img");
 
             image.src = url;
 
@@ -393,23 +656,31 @@
                 `Season ${currentSeason} - Quý ${currentQuarter} - Tranh ${page}`;
 
             image.loading = "lazy";
+
             image.decoding = "async";
 
             image.onerror = function () {
+
                 handleImageError(this);
+
             };
 
             imageBox.appendChild(image);
 
-            const caption = document.createElement("div");
+            // CAPTION
+
+            const caption =
+                document.createElement("div");
 
             caption.className = "season-art-caption";
 
-            const name = document.createElement("strong");
+            const name =
+                document.createElement("strong");
 
             name.textContent = `Tranh ${page}`;
 
-            const number = document.createElement("span");
+            const number =
+                document.createElement("span");
 
             number.textContent =
                 String(page).padStart(2, "0");
@@ -433,7 +704,7 @@
     }
 
     // ==========================================
-    // QUARTER TAB CLICK
+    // QUARTER TABS
     // ==========================================
 
     document.querySelectorAll(
@@ -481,6 +752,14 @@
         if (!imageData) return;
 
         lightboxImage.src = imageData.url;
+
+        lightboxImage.onerror = function () {
+
+            this.onerror = null;
+
+            this.src = "";
+
+        };
 
         lightboxCaption.textContent =
             `Season ${currentSeason} · Quý ${currentQuarter} · Tranh ${currentPage}`;
@@ -535,26 +814,25 @@
     lightbox.addEventListener("click", event => {
 
         if (event.target === lightbox) {
+
             closeLightbox();
+
         }
 
     });
 
     // ==========================================
-    // NEXT / PREVIOUS IMAGE
+    // NEXT / PREVIOUS
     // ==========================================
 
     function changeLightboxImage(direction) {
 
-        let nextPage = currentPage + direction;
+        let nextPage =
+            currentPage + direction;
 
-        if (nextPage > 4) {
-            nextPage = 1;
-        }
+        if (nextPage > 4) nextPage = 1;
 
-        if (nextPage < 1) {
-            nextPage = 4;
-        }
+        if (nextPage < 1) nextPage = 4;
 
         openLightbox(nextPage);
 
@@ -581,15 +859,21 @@
         if (!lightbox.classList.contains("open")) return;
 
         if (event.key === "Escape") {
+
             closeLightbox();
+
         }
 
         if (event.key === "ArrowLeft") {
+
             changeLightboxImage(-1);
+
         }
 
         if (event.key === "ArrowRight") {
+
             changeLightboxImage(1);
+
         }
 
     });
