@@ -367,26 +367,17 @@
             detailSection.hidden = false;
         }
 
-        const title = document.getElementById("seasonDetailTitle");
+        const title = document.getElementById("detailSeasonTitle");
 
         if (title) {
-            title.textContent = `MÙA ${season}`;
+            title.textContent = `SEASON ${season}`;
         }
-
-        const name = document.getElementById("seasonTitle");
-
-        if (name) {
-            name.textContent = `MÙA ${season}`;
+        
+        const quarterTitle = document.getElementById("quarterTitle");
+        
+        if (quarterTitle) {
+            quarterTitle.textContent = `Quý ${currentQuarter}`;
         }
-
-        renderQuarterTabs();
-        renderSeasonImages();
-
-        window.scrollTo({
-            top: 0,
-            behavior: "instant"
-        });
-    }
 
     // ==========================================
     // QUÝ
@@ -533,41 +524,31 @@
 
     function openLightbox(index) {
 
-        if (!currentImages.length || !lightbox || !lightboxImage) {
-            return;
-        }
-
-        currentImageIndex = index;
-
-        updateLightbox();
-
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
+    if (!currentImages.length || !lightbox || !lightboxImage) {
+        return;
     }
 
-    function updateLightbox() {
+    currentImageIndex = index;
 
-        if (!currentImages.length) return;
+    updateLightbox();
 
-        lightboxImage.src = currentImages[currentImageIndex].url;
+    lightbox.hidden = false;
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
 
-        if (lightboxPrev) {
-            lightboxPrev.disabled = currentImageIndex === 0;
-        }
+    document.body.style.overflow = "hidden";
+}
 
-        if (lightboxNext) {
-            lightboxNext.disabled =
-                currentImageIndex === currentImages.length - 1;
-        }
-    }
+function closeLightbox() {
 
-    function closeLightbox() {
+    if (!lightbox) return;
 
-        if (!lightbox) return;
+    lightbox.classList.remove("active");
+    lightbox.hidden = true;
+    lightbox.setAttribute("aria-hidden", "true");
 
-        lightbox.hidden = true;
-        document.body.style.overflow = "";
-    }
+    document.body.style.overflow = "";
+}
 
     function previousImage() {
 
@@ -614,7 +595,10 @@
 
     document.addEventListener("keydown", event => {
 
-        if (!lightbox || lightbox.hidden) return;
+        if (
+    !lightbox ||
+    lightbox.getAttribute("aria-hidden") === "true"
+) return;
 
         if (event.key === "Escape") {
             closeLightbox();
