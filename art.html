@@ -1,0 +1,260 @@
+
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color"
+          content="#090912">
+
+    <title>Danh sách Splash Art</title>
+
+    <link rel="stylesheet"
+          href="assets/css/style.css?v=20261213">
+</head>
+
+<body>
+
+<!-- =====================================
+     DANH SÁCH TƯỚNG
+===================================== -->
+
+<div id="heroListView">
+
+    <main class="page-wrap">
+
+        <header class="page-title">
+
+            <p class="eyebrow"></p>
+
+            <h1>
+                <span>SPLASH ART</span>
+            </h1>
+
+            <p>
+                Thư viện Ảnh Mờ Viền
+            </p>
+
+        </header>
+
+        <!-- SEARCH -->
+
+        <div class="search-row">
+
+            <span>⌕</span>
+
+            <input
+                type="search"
+                id="heroSearch"
+                placeholder="Tìm kiếm tướng..."
+                autocomplete="off">
+
+        </div>
+
+        <!-- ROLE FILTERS -->
+
+        <div class="role-strip" id="roleFilters">
+
+            <button class="role-chip selected"
+                    data-role="all">
+                Tất cả
+            </button>
+
+            <button class="role-chip"
+                    data-role="Đấu sĩ">
+                ⚔ Đấu sĩ
+            </button>
+
+            <button class="role-chip"
+                    data-role="Đỡ đòn">
+                ◆ Đỡ đòn
+            </button>
+
+            <button class="role-chip"
+                    data-role="Pháp sư">
+                ♟ Pháp sư
+            </button>
+
+            <button class="role-chip"
+                    data-role="Sát thủ">
+                ⚔ Sát thủ
+            </button>
+
+            <button class="role-chip"
+                    data-role="Trợ thủ">
+                ✧ Trợ thủ
+            </button>
+
+            <button class="role-chip"
+                    data-role="Xạ thủ">
+                ➶ Xạ thủ
+            </button>
+
+        </div>
+
+        <!-- RESULTS -->
+
+        <div class="results-line">
+
+            <span id="heroCount">0 tướng</span>
+
+            <span></span>
+
+        </div>
+
+        <!-- HERO GRID -->
+
+        <div class="hero-grid" id="heroGrid"></div>
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state"
+             id="emptyState"
+             hidden>
+
+            Không tìm thấy tướng.
+
+        </div>
+
+    </main>
+
+    <footer>
+        LITTLE WITCH AOV
+    </footer>
+
+</div>
+
+
+<!-- =====================================
+     CHI TIẾT TƯỚNG
+===================================== -->
+
+<div id="heroDetailView" hidden>
+
+    <main class="detail-wrap">
+
+        <a class="back-link"
+           id="backToHeroes"
+           href="art.html">
+
+            ← <span>Quay lại</span>
+
+        </a>
+
+        <!-- TÊN TƯỚNG -->
+
+        <header class="character-heading">
+
+            <span class="ornament">✧</span>
+
+            <h1 id="heroName">
+                Loading...
+            </h1>
+
+            <p id="heroId">
+                ID ---
+            </p>
+
+        </header>
+
+        <!-- SPLASH ART -->
+
+        <div class="main-art-image">
+
+            <img
+                id="mainArtImage"
+                src=""
+                alt="Hero Splash Art"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high">
+
+        </div>
+
+        <!-- TRANG PHỤC -->
+
+        <section class="skins-section">
+
+            <div class="section-heading">
+
+                <span class="heading-arrow"></span>
+
+                <h2>Trang phục</h2>
+
+                <span id="skinArtCount"
+                      class="skin-art-count">
+                    Đang đếm...
+                </span>
+
+            </div>
+
+            <div class="skin-strip"
+                 id="skinStrip"></div>
+
+        </section>
+
+        <!-- NÚT TRANG PHỤC -->
+
+        <section
+            class="skin-buttons-section"
+            id="skinButtonsSection"
+            hidden>
+
+            <div class="section-heading">
+
+                <span></span>
+
+                <h2>Nút Trang Phục</h2>
+
+            </div>
+
+            <div class="skin-buttons-grid"
+                 id="skinButtonsGrid"></div>
+
+        </section>
+
+        <!-- ĐIỆU NHẢY -->
+
+        <section
+            class="dance-section"
+            id="danceSection"
+            hidden>
+
+            <div class="section-heading">
+
+                <span></span>
+
+                <h2>Điệu Nhảy</h2>
+
+            </div>
+
+            <div class="skin-buttons-grid"
+                 id="danceGrid"></div>
+
+        </section>
+
+        <footer>
+            LITTLE WITCH AOV
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="assets/js/heroes.js?v=20261213"></script>
+
+<script src="assets/js/art.js?v=20261213"></script>
+
+<script src="assets/js/header-loader.js"></script>
+
+</body>
+</html>
