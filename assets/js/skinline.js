@@ -1,9 +1,7 @@
 
 (() => {
-    "use strict";
-
     // ==========================================
-    // CONFIGURATION
+    // CẤU HÌNH
     // ==========================================
 
     const SERVER =
@@ -15,73 +13,39 @@
     const QUARTERS = [0, 1, 2, 3];
     const PAGES = [1, 2, 3, 4];
 
-    const CHECK_TIMEOUT = 8000;
-    const MAX_CONCURRENT_SEASONS = 6;
+    const IMAGE_TIMEOUT = 2200;
+    const MAX_WORKERS = 12;
 
     // ==========================================
     // ELEMENTS
     // ==========================================
 
-    const listSection =
-        document.getElementById("seasonListSection");
+    const listSection = document.getElementById("seasonListSection");
+    const detailSection = document.getElementById("seasonDetailSection");
 
-    const detailSection =
-        document.getElementById("seasonDetailSection");
+    const timeline = document.getElementById("seasonTimeline");
+    const searchInput = document.getElementById("seasonSearch");
 
-    const timeline =
-        document.getElementById("seasonTimeline");
+    const backButton = document.getElementById("seasonBack");
+    const artGrid = document.getElementById("seasonArtGrid");
 
-    const searchInput =
-        document.getElementById("seasonSearch");
+    const lightbox = document.getElementById("seasonLightbox");
+    const lightboxImage = document.getElementById("seasonLightboxImage");
+    const lightboxPrev = document.getElementById("seasonLightboxPrev");
+    const lightboxNext = document.getElementById("seasonLightboxNext");
 
-    const clearSearch =
-        document.getElementById("clearSeasonSearch");
-
-    const seasonEmpty =
-        document.getElementById("seasonEmpty");
-
-    const seasonTotal =
-        document.getElementById("seasonTotal");
-
-    const detailTitle =
-        document.getElementById("detailSeasonTitle");
-
-    const artGrid =
-        document.getElementById("seasonArtGrid");
-
-    const quarterTitle =
-        document.getElementById("quarterTitle");
-
-    const backButton =
-        document.getElementById("seasonBack");
-
-    const lightbox =
-        document.getElementById("seasonLightbox");
-
-    const lightboxImage =
-        document.getElementById("seasonLightboxImage");
-
-    const lightboxCaption =
-        document.getElementById("seasonLightboxCaption");
-
-    const lightboxClose =
-        document.getElementById("seasonLightboxClose");
-
-    const lightboxPrev =
-        document.getElementById("seasonLightboxPrev");
-
-    const lightboxNext =
-        document.getElementById("seasonLightboxNext");
+    const seasonTotal = document.getElementById("seasonTotal");
+    const seasonEmpty = document.getElementById("seasonEmpty");
 
     // ==========================================
     // STATE
     // ==========================================
 
+    let availableSeasons = [];
     let currentSeason = null;
     let currentQuarter = 0;
-    let currentPage = 1;
-
     let currentImages = [];
+    let currentImageIndex = 0;
 
     let previousScrollY = 0;
 
@@ -90,125 +54,202 @@
     // ==========================================
 
     function getImageUrl(season, quarter, page) {
-
-        return (
-            SERVER +
-            `RankCaricature${season}_m_${quarter}_${page}.jpg`
-        );
-
+        return `${SERVER}RankCaricature${season}_m_${quarter}_${page}.jpg`;
     }
 
     // ==========================================
-    // CHECK IMAGE AVAILABILITY
+    // KIỂM TRA ẢNH
     // ==========================================
 
     function checkImage(url) {
-
         return new Promise(resolve => {
-
             const image = new Image();
-
             let finished = false;
 
-            const timeout = setTimeout(() => {
-
+            const timer = setTimeout(() => {
                 finish(false);
+            }, IMAGE_TIMEOUT);
 
-            }, CHECK_TIMEOUT);
-
-            function finish(success) {
-
+            function finish(result) {
                 if (finished) return;
 
                 finished = true;
-
-                clearTimeout(timeout);
+                clearTimeout(timer);
 
                 image.onload = null;
                 image.onerror = null;
 
-                resolve(success ? url : null);
-
+                resolve(result);
             }
 
-            image.onload = () => finish(true);
+            image.onload = () => {
+                finish(image.naturalWidth > 0);
+            };
 
-            image.onerror = () => finish(false);
+            image.onerror = () => {
+                finish(false);
+            };
 
             image.src = url;
-
         });
-
     }
 
     // ==========================================
-    // CHECK ONE SEASON
+    // KIỂM TRA MỘT MÙA
     // ==========================================
 
     async function checkSeason(season) {
 
-        // Check first page of all 4 quarters first
+        // Kiểm tra trang đầu tiên của 4 quý
+        const firstImages = await Promise.all(
+            QUARTERS.map(async quarter => {
+                const url = getImageUrl(season, quarter, 1);
 
-        const firstPages = await Promise.all(
-
-            QUARTERS.map(quarter =>
-
-                checkImage(
-                    getImageUrl(season, quarter, 1)
-                )
-
-            )
-
+                return await checkImage(url)
+                    ? { quarter, page: 1, url }
+                    : null;
+            })
         );
 
-        const firstAvailable = firstPages.find(Boolean);
+        const foundFirstImages = firstImages.filter(Boolean);
 
-        if (firstAvailable) {
+        // Nếu không có ảnh trang 1 thì kiểm tra trang 2, 3, 4
+        if (foundFirstImages.length === 0) {
+
+            const remainingImages = [];
+
+            for (const quarter of QUARTERS) {
+                for (const page of [2, 3, 4]) {
+                    remainingImages.push({
+                        quarter,
+                        page,
+                        url: getImageUrl(season, quarter, page)
+                    });
+                }
+            }
+
+            const results = await Promise.all(
+                remainingImages.map(async item => {
+                    return await checkImage(item.url) ? item : null;
+                })
+            );
+
+            const foundRemaining = results.filter(Boolean);
+
+            if (foundRemaining.length === 0) {
+                return null;
+            }
 
             return {
                 season,
-                cover: firstAvailable
+                cover: foundRemaining[0].url
             };
-
         }
-
-        // If all first pages are missing,
-        // check remaining pages
-
-        const remainingImages = [];
-
-        QUARTERS.forEach(quarter => {
-
-            [2, 3, 4].forEach(page => {
-
-                remainingImages.push(
-                    getImageUrl(season, quarter, page)
-                );
-
-            });
-
-        });
-
-        const remainingResults = await Promise.all(
-            remainingImages.map(checkImage)
-        );
-
-        const available = remainingResults.find(Boolean);
-
-        if (!available) return null;
 
         return {
             season,
-            cover: available
+            cover: foundFirstImages[0].url
         };
-
     }
 
     // ==========================================
-    // CHECK ALL SEASONS WITH LIMITED CONCURRENCY
+    // TẠO THẺ MÙA
+    // ==========================================
+
+    function createSeasonCard(item) {
+
+        const card = document.createElement("button");
+
+        card.type = "button";
+        card.className = "season-card";
+        card.dataset.season = item.season;
+
+        card.innerHTML = `
+            <div class="season-card-image">
+                <img
+                    src="${item.cover}"
+                    alt="Truyện mùa ${item.season}"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="season-card-info">
+                <span class="season-card-number">
+                    MÙA ${item.season}
+                </span>
+            </div>
+        `;
+
+        card.addEventListener("click", () => {
+            openSeason(item.season);
+        });
+
+        return card;
+    }
+
+    // ==========================================
+    // THÊM MÙA NGAY KHI TÌM THẤY
+    // ==========================================
+
+    function addSeasonImmediately(item) {
+
+        if (availableSeasons.some(
+            season => season.season === item.season
+        )) {
+            return;
+        }
+
+        availableSeasons.push(item);
+
+        // Luôn sắp xếp mùa giảm dần
+        availableSeasons.sort(
+            (a, b) => b.season - a.season
+        );
+
+        const card = createSeasonCard(item);
+
+        const existingCards = [
+            ...timeline.querySelectorAll(".season-card")
+        ];
+
+        const nextCard = existingCards.find(
+            element =>
+                Number(element.dataset.season) < item.season
+        );
+
+        if (nextCard) {
+            timeline.insertBefore(card, nextCard);
+        } else {
+            timeline.appendChild(card);
+        }
+
+        if (seasonTotal) {
+            seasonTotal.textContent = availableSeasons.length;
+        }
+
+        if (seasonEmpty) {
+            seasonEmpty.hidden = true;
+        }
+
+        applySearch();
+    }
+
+    // ==========================================
+    // TÌM CÁC MÙA CÓ ẢNH
     // ==========================================
 
     async function findAvailableSeasons() {
+
+        availableSeasons = [];
+        timeline.innerHTML = "";
+
+        if (seasonTotal) {
+            seasonTotal.textContent = "0";
+        }
+
+        if (seasonEmpty) {
+            seasonEmpty.hidden = true;
+        }
 
         const seasons = [];
 
@@ -217,671 +258,381 @@
             season >= FIRST_SEASON;
             season--
         ) {
-
             seasons.push(season);
-
         }
-
-        const results = new Array(seasons.length);
 
         let nextIndex = 0;
+        let completed = 0;
 
+        const total = seasons.length;
+
+        // 12 luồng kiểm tra song song
         async function worker() {
 
-            while (true) {
+            while (nextIndex < total) {
 
                 const index = nextIndex++;
-
-                if (index >= seasons.length) return;
-
                 const season = seasons[index];
 
-                try {
+                const result = await checkSeason(season);
 
-                    results[index] =
-                        await checkSeason(season);
+                completed++;
 
-                } catch (error) {
-
-                    results[index] = null;
-
+                if (result) {
+                    addSeasonImmediately(result);
                 }
 
+                // Cập nhật trạng thái nếu trang có phần tử này
+                const status = document.getElementById("seasonStatus");
+
+                if (status) {
+                    status.textContent =
+                        `Đang kiểm tra ${completed}/${total} mùa`;
+                }
             }
-
         }
 
-        const workers = [];
-
-        for (
-            let i = 0;
-            i < MAX_CONCURRENT_SEASONS;
-            i++
-        ) {
-
-            workers.push(worker());
-
-        }
+        const workers = Array.from(
+            { length: Math.min(MAX_WORKERS, total) },
+            () => worker()
+        );
 
         await Promise.all(workers);
 
-        return results.filter(Boolean);
-
-    }
-
-    // ==========================================
-    // FALLBACK
-    // ==========================================
-
-    function createFallback(text = "✧") {
-
-        const fallback = document.createElement("div");
-
-        fallback.className = "season-image-fallback";
-
-        fallback.textContent = text;
-
-        return fallback;
-
-    }
-
-    function handleImageError(image) {
-
-        image.onerror = null;
-
-        const container = image.parentElement;
-
-        if (!container) return;
-
-        image.remove();
-
-        container.appendChild(
-            createFallback("✧")
-        );
-
-    }
-
-    // ==========================================
-    // CREATE SEASON CARD
-    // ==========================================
-
-    function createSeasonCard(data) {
-
-        const item = document.createElement("div");
-
-        item.className = "season-timeline-item";
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.className = "season-card";
-
-        button.dataset.season = data.season;
-
-        // COVER
-
-        const imageBox = document.createElement("div");
-
-        imageBox.className = "season-card-image";
-
-        const image = document.createElement("img");
-
-        image.src = data.cover;
-
-        image.alt = `Truyện mùa ${data.season}`;
-
-        image.loading = "lazy";
-
-        image.decoding = "async";
-
-        image.onerror = function () {
-
-            handleImageError(this);
-
-        };
-
-        imageBox.appendChild(image);
-
-        // INFORMATION
-
-        const info = document.createElement("div");
-
-        info.className = "season-card-info";
-
-        const label = document.createElement("span");
-
-        label.className = "season-card-label";
-
-        label.textContent = "SEASON ARCHIVE";
-
-        const title = document.createElement("h3");
-
-        title.textContent = `Season ${data.season}`;
-
-        const description = document.createElement("p");
-
-        description.textContent = "4 quý · 16 tranh";
-
-        info.append(
-            label,
-            title,
-            description
-        );
-
-        // ARROW
-
-        const arrow = document.createElement("span");
-
-        arrow.className = "season-card-arrow";
-
-        arrow.textContent = "›";
-
-        button.append(
-            imageBox,
-            info,
-            arrow
-        );
-
-        item.appendChild(button);
-
-        return item;
-
-    }
-
-    // ==========================================
-    // LOAD AVAILABLE SEASONS
-    // ==========================================
-
-    async function createSeasonList() {
-
-        timeline.innerHTML = "";
-
-        timeline.appendChild(
-            Object.assign(
-                document.createElement("div"),
-                {
-                    className: "season-loading",
-                    textContent: "Đang kiểm tra ảnh các mùa..."
-                }
-            )
-        );
-
-        seasonEmpty.hidden = true;
-
-        try {
-
-            const availableSeasons =
-                await findAvailableSeasons();
-
-            timeline.innerHTML = "";
-
-            const fragment =
-                document.createDocumentFragment();
-
-            availableSeasons.forEach(data => {
-
-                fragment.appendChild(
-                    createSeasonCard(data)
-                );
-
-            });
-
-            timeline.appendChild(fragment);
-
-            seasonTotal.textContent =
-                availableSeasons.length;
-
-            seasonEmpty.hidden =
-                availableSeasons.length !== 0;
-
-            if (availableSeasons.length === 0) {
-
-                timeline.innerHTML = "";
-
-            }
-
-            filterSeasons();
-
-        } catch (error) {
-
-            timeline.innerHTML = "";
-
-            const message = document.createElement("div");
-
-            message.className = "season-loading";
-
-            message.textContent =
-                "Không thể kiểm tra ảnh. Vui lòng tải lại trang.";
-
-            timeline.appendChild(message);
-
+        if (seasonEmpty) {
+            seasonEmpty.hidden = availableSeasons.length > 0;
         }
 
+        const status = document.getElementById("seasonStatus");
+
+        if (status) {
+            status.textContent =
+                `Đã tìm thấy ${availableSeasons.length} mùa có ảnh`;
+        }
+
+        applySearch();
     }
 
     // ==========================================
-    // SEARCH
+    // TÌM KIẾM
     // ==========================================
 
-    function filterSeasons() {
+    function applySearch() {
 
-        const keyword =
-            searchInput.value.trim();
+        if (!timeline) return;
 
-        const items = timeline.querySelectorAll(
-            ".season-timeline-item"
-        );
+        const keyword = searchInput
+            ? searchInput.value.trim().toLowerCase()
+            : "";
 
-        let visibleCount = 0;
+        const cards = timeline.querySelectorAll(".season-card");
 
-        items.forEach(item => {
+        cards.forEach(card => {
 
-            const season =
-                item.querySelector(".season-card")
-                    .dataset.season;
+            const season = card.dataset.season;
 
-            const matches =
-                keyword === "" ||
-                season.includes(keyword);
-
-            item.hidden = !matches;
-
-            if (matches) visibleCount++;
-
+            card.hidden = !season.includes(keyword);
         });
-
-        seasonEmpty.hidden =
-            visibleCount !== 0;
-
     }
 
-    searchInput.addEventListener(
-        "input",
-        filterSeasons
-    );
+    if (searchInput) {
+        searchInput.addEventListener("input", applySearch);
+    }
 
-    clearSearch.addEventListener("click", () => {
+    const searchClear = document.getElementById("seasonSearchClear");
 
-        searchInput.value = "";
-
-        filterSeasons();
-
-        searchInput.focus();
-
-    });
+    if (searchClear && searchInput) {
+        searchClear.addEventListener("click", () => {
+            searchInput.value = "";
+            applySearch();
+        });
+    }
 
     // ==========================================
-    // OPEN SEASON
+    // MỞ CHI TIẾT MÙA
     // ==========================================
 
     function openSeason(season) {
 
-        // Remember previous scroll position
-
         previousScrollY = window.scrollY;
 
-        currentSeason = Number(season);
-
+        currentSeason = season;
         currentQuarter = 0;
 
-        listSection.hidden = true;
+        if (listSection) {
+            listSection.hidden = true;
+        }
 
-        detailSection.hidden = false;
+        if (detailSection) {
+            detailSection.hidden = false;
+        }
 
-        detailTitle.textContent =
-            `SEASON ${currentSeason}`;
+        const title = document.getElementById("seasonDetailTitle");
 
-        document.querySelectorAll(
-            ".season-quarter-tab"
-        ).forEach(tab => {
+        if (title) {
+            title.textContent = `MÙA ${season}`;
+        }
 
-            tab.classList.toggle(
-                "active",
-                Number(tab.dataset.quarter) === 0
-            );
+        const name = document.getElementById("seasonTitle");
 
-        });
+        if (name) {
+            name.textContent = `MÙA ${season}`;
+        }
 
-        renderQuarter();
+        renderQuarterTabs();
+        renderSeasonImages();
 
         window.scrollTo({
             top: 0,
-            behavior: "auto"
+            behavior: "instant"
         });
-
     }
 
     // ==========================================
-    // BACK TO SEASON LIST
+    // QUÝ
+    // ==========================================
+
+    function renderQuarterTabs() {
+
+        document.querySelectorAll(".season-quarter-tab")
+            .forEach(tab => {
+
+                const quarter = Number(tab.dataset.quarter);
+
+                tab.classList.toggle(
+                    "active",
+                    quarter === currentQuarter
+                );
+            });
+    }
+
+    document.querySelectorAll(".season-quarter-tab")
+        .forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                currentQuarter = Number(tab.dataset.quarter);
+
+                renderQuarterTabs();
+                renderSeasonImages();
+            });
+        });
+
+    // ==========================================
+    // HIỂN THỊ ẢNH TRONG QUÝ
+    // ==========================================
+
+    async function renderSeasonImages() {
+
+        if (!artGrid || currentSeason === null) return;
+
+        artGrid.innerHTML = "";
+
+        const season = currentSeason;
+        const quarter = currentQuarter;
+
+        const imageItems = PAGES.map(page => ({
+            page,
+            url: getImageUrl(season, quarter, page)
+        }));
+
+        const results = await Promise.all(
+            imageItems.map(async item => {
+
+                const exists = await checkImage(item.url);
+
+                return exists ? item : null;
+            })
+        );
+
+        // Không hiển thị kết quả cũ nếu người dùng đã chuyển mùa/quý
+        if (
+            currentSeason !== season ||
+            currentQuarter !== quarter
+        ) {
+            return;
+        }
+
+        currentImages = results.filter(Boolean);
+
+        if (currentImages.length === 0) {
+
+            artGrid.innerHTML = `
+                <div class="season-no-image">
+                    Chưa có hình ảnh cho quý này.
+                </div>
+            `;
+
+            return;
+        }
+
+        currentImages.forEach((item, index) => {
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+            card.className = "season-art-card";
+            card.dataset.index = index;
+
+            card.innerHTML = `
+                <div class="season-art-image">
+                    <img
+                        src="${item.url}"
+                        alt="Mùa ${season} - Quý ${quarter} - Trang ${item.page}"
+                        loading="lazy"
+                    >
+                </div>
+            `;
+
+            card.addEventListener("click", () => {
+                openLightbox(index);
+            });
+
+            artGrid.appendChild(card);
+        });
+    }
+
+    // ==========================================
+    // QUAY LẠI DANH SÁCH
     // ==========================================
 
     function backToList() {
 
-        closeLightbox();
+        if (detailSection) {
+            detailSection.hidden = true;
+        }
 
-        detailSection.hidden = true;
-
-        listSection.hidden = false;
+        if (listSection) {
+            listSection.hidden = false;
+        }
 
         currentSeason = null;
 
-        // Restore exact previous position
-
         requestAnimationFrame(() => {
 
-            window.scrollTo({
-                top: previousScrollY,
-                behavior: "auto"
+            const root = document.documentElement;
+            const oldBehavior = root.style.scrollBehavior;
+
+            root.style.scrollBehavior = "auto";
+
+            window.scrollTo(0, previousScrollY);
+
+            requestAnimationFrame(() => {
+                root.style.scrollBehavior = oldBehavior;
             });
-
         });
-
     }
 
-    backButton.addEventListener(
-        "click",
-        backToList
-    );
-
-    // ==========================================
-    // SEASON CARD CLICK
-    // ==========================================
-
-    timeline.addEventListener("click", event => {
-
-        const card = event.target.closest(
-            ".season-card"
-        );
-
-        if (!card) return;
-
-        openSeason(card.dataset.season);
-
-    });
-
-    // ==========================================
-    // RENDER QUARTER
-    // ==========================================
-
-    function renderQuarter() {
-
-        if (currentSeason === null) return;
-
-        artGrid.innerHTML = "";
-
-        quarterTitle.textContent =
-            `Quý ${currentQuarter}`;
-
-        currentImages = [];
-
-        const fragment =
-            document.createDocumentFragment();
-
-        PAGES.forEach(page => {
-
-            const url = getImageUrl(
-                currentSeason,
-                currentQuarter,
-                page
-            );
-
-            currentImages.push({
-                url,
-                page
-            });
-
-            const card =
-                document.createElement("button");
-
-            card.type = "button";
-
-            card.className = "season-art-card";
-
-            card.dataset.page = page;
-
-            // IMAGE
-
-            const imageBox =
-                document.createElement("div");
-
-            imageBox.className = "season-art-image";
-
-            const image =
-                document.createElement("img");
-
-            image.src = url;
-
-            image.alt =
-                `Season ${currentSeason} - Quý ${currentQuarter} - Tranh ${page}`;
-
-            image.loading = "lazy";
-
-            image.decoding = "async";
-
-            image.onerror = function () {
-
-                handleImageError(this);
-
-            };
-
-            imageBox.appendChild(image);
-
-            // CAPTION
-
-            const caption =
-                document.createElement("div");
-
-            caption.className = "season-art-caption";
-
-            const name =
-                document.createElement("strong");
-
-            name.textContent = `Tranh ${page}`;
-
-            const number =
-                document.createElement("span");
-
-            number.textContent =
-                String(page).padStart(2, "0");
-
-            caption.append(
-                name,
-                number
-            );
-
-            card.append(
-                imageBox,
-                caption
-            );
-
-            fragment.appendChild(card);
-
-        });
-
-        artGrid.appendChild(fragment);
-
+    if (backButton) {
+        backButton.addEventListener("click", backToList);
     }
 
     // ==========================================
-    // QUARTER TABS
+    // LIGHTBOX
     // ==========================================
 
-    document.querySelectorAll(
-        ".season-quarter-tab"
-    ).forEach(tab => {
+    function openLightbox(index) {
 
-        tab.addEventListener("click", () => {
+        if (!currentImages.length || !lightbox || !lightboxImage) {
+            return;
+        }
 
-            const quarter =
-                Number(tab.dataset.quarter);
+        currentImageIndex = index;
 
-            if (quarter === currentQuarter) return;
+        updateLightbox();
 
-            currentQuarter = quarter;
-
-            document.querySelectorAll(
-                ".season-quarter-tab"
-            ).forEach(button => {
-
-                button.classList.toggle(
-                    "active",
-                    button === tab
-                );
-
-            });
-
-            renderQuarter();
-
-        });
-
-    });
-
-    // ==========================================
-    // OPEN LIGHTBOX
-    // ==========================================
-
-    function openLightbox(page) {
-
-        currentPage = Number(page);
-
-        const imageData = currentImages.find(
-            item => item.page === currentPage
-        );
-
-        if (!imageData) return;
-
-        lightboxImage.src = imageData.url;
-
-        lightboxImage.onerror = function () {
-
-            this.onerror = null;
-
-            this.src = "";
-
-        };
-
-        lightboxCaption.textContent =
-            `Season ${currentSeason} · Quý ${currentQuarter} · Tranh ${currentPage}`;
-
-        lightbox.classList.add("open");
-
-        lightbox.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
+        lightbox.hidden = false;
         document.body.style.overflow = "hidden";
-
     }
 
-    artGrid.addEventListener("click", event => {
+    function updateLightbox() {
 
-        const card = event.target.closest(
-            ".season-art-card"
-        );
+        if (!currentImages.length) return;
 
-        if (!card) return;
+        lightboxImage.src = currentImages[currentImageIndex].url;
 
-        openLightbox(card.dataset.page);
+        if (lightboxPrev) {
+            lightboxPrev.disabled = currentImageIndex === 0;
+        }
 
-    });
-
-    // ==========================================
-    // CLOSE LIGHTBOX
-    // ==========================================
+        if (lightboxNext) {
+            lightboxNext.disabled =
+                currentImageIndex === currentImages.length - 1;
+        }
+    }
 
     function closeLightbox() {
 
-        lightbox.classList.remove("open");
+        if (!lightbox) return;
 
-        lightbox.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
-        lightboxImage.src = "";
-
+        lightbox.hidden = true;
         document.body.style.overflow = "";
-
     }
 
-    lightboxClose.addEventListener(
-        "click",
-        closeLightbox
-    );
+    function previousImage() {
 
-    lightbox.addEventListener("click", event => {
-
-        if (event.target === lightbox) {
-
-            closeLightbox();
-
+        if (currentImageIndex > 0) {
+            currentImageIndex--;
+            updateLightbox();
         }
-
-    });
-
-    // ==========================================
-    // NEXT / PREVIOUS
-    // ==========================================
-
-    function changeLightboxImage(direction) {
-
-        let nextPage =
-            currentPage + direction;
-
-        if (nextPage > 4) nextPage = 1;
-
-        if (nextPage < 1) nextPage = 4;
-
-        openLightbox(nextPage);
-
     }
 
-    lightboxPrev.addEventListener("click", () => {
+    function nextImage() {
 
-        changeLightboxImage(-1);
+        if (currentImageIndex < currentImages.length - 1) {
+            currentImageIndex++;
+            updateLightbox();
+        }
+    }
 
-    });
+    if (lightboxPrev) {
+        lightboxPrev.addEventListener("click", previousImage);
+    }
 
-    lightboxNext.addEventListener("click", () => {
+    if (lightboxNext) {
+        lightboxNext.addEventListener("click", nextImage);
+    }
 
-        changeLightboxImage(1);
+    const lightboxClose = document.getElementById("seasonLightboxClose");
 
-    });
+    if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+    }
+
+    if (lightbox) {
+        lightbox.addEventListener("click", event => {
+
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    }
 
     // ==========================================
-    // KEYBOARD
+    // BÀN PHÍM
     // ==========================================
 
     document.addEventListener("keydown", event => {
 
-        if (!lightbox.classList.contains("open")) return;
+        if (!lightbox || lightbox.hidden) return;
 
         if (event.key === "Escape") {
-
             closeLightbox();
-
         }
 
         if (event.key === "ArrowLeft") {
-
-            changeLightboxImage(-1);
-
+            previousImage();
         }
 
         if (event.key === "ArrowRight") {
-
-            changeLightboxImage(1);
-
+            nextImage();
         }
-
     });
 
     // ==========================================
-    // INITIALIZE
+    // KHỞI ĐỘNG
     // ==========================================
 
-    createSeasonList();
+    findAvailableSeasons();
 
 })();
