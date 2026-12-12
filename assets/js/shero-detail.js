@@ -24,11 +24,58 @@ const artServers = [
 // =========================
 
 
+
+// =========================
+// TỰ ĐỘNG THỬ SERVER ẢNH LỚN
+// ĐỒNG BỘ TỶ LỆ 1136 x 640
+// =========================
+
+function resizeMainImage() {
+
+    const width = mainImage.parentElement.clientWidth;
+
+    if (!width) return;
+
+    mainImage.style.setProperty("width", "100%", "important");
+
+    mainImage.style.setProperty(
+        "height",
+        `${width * 640 / 1136}px`,
+        "important"
+    );
+
+    mainImage.style.setProperty(
+        "object-fit",
+        "fill",
+        "important"
+    );
+
+    mainImage.style.setProperty(
+        "display",
+        "block",
+        "important"
+    );
+}
+
+
+// TỰ ĐỘNG ĐIỀU CHỈNH KHI ĐỔI KÍCH THƯỚC MÀN HÌNH
+
+const mainImageObserver = new ResizeObserver(() => {
+    resizeMainImage();
+});
+
+mainImageObserver.observe(mainImage.parentElement);
+
+
+// TÌM ẢNH TỪ 7 SERVER
+
 function loadMainImage(id, index = 0) {
 
     if (index >= artServers.length) {
+
         mainImage.onerror = null;
         mainImage.src = "assets/image/no-splash.png";
+
         return;
     }
 
@@ -37,14 +84,12 @@ function loadMainImage(id, index = 0) {
     };
 
     mainImage.onload = function () {
-        mainImage.style.width = "100%";
-        mainImage.style.aspectRatio = "1136 / 640";
-        mainImage.style.height = "auto";
-        mainImage.style.objectFit = "fill";
+        resizeMainImage();
     };
 
     mainImage.src = artServers[index](id);
 }
+
 
 
 
