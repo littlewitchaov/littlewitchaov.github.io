@@ -842,3 +842,14 @@ body.light-theme .season-timeline-item::before {
     }
 
 }
+/* =================================
+   LIGHTBOX FIX
+================================= */
+
+.season-lightbox[hidden] {
+    display: none !important;
+}
+
+.season-lightbox.active {
+    display: flex !important;
+}
