@@ -339,7 +339,7 @@
         searchInput.addEventListener("input", applySearch);
     }
 
-    const searchClear = document.getElementById("seasonSearchClear");
+    const searchClear = document.getElementById("clearSeasonSearch");
 
     if (searchClear && searchInput) {
         searchClear.addEventListener("click", () => {
