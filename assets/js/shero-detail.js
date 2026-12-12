@@ -18,25 +18,29 @@ const artServers = [
     id => `https://image.game.actozsg.com/INDIA/HI/PVPShare/Share_${id}.jpg`
 ];
 
-
-// =========================
-// TỰ ĐỘNG THỬ SERVER ẢNH LỚN
-// =========================
-
-
-
 // =========================
 // TỰ ĐỘNG THỬ SERVER ẢNH LỚN
 // ĐỒNG BỘ TỶ LỆ 1136 x 640
 // =========================
 
+
+// =========================
+// ĐỒNG BỘ ẢNH LỚN 1136 x 640
+// =========================
+
 function resizeMainImage() {
 
-    const width = mainImage.parentElement.clientWidth;
+    // LẤY CHIỀU RỘNG THỰC TẾ CỦA ẢNH
+    const width = mainImage.getBoundingClientRect().width;
 
     if (!width) return;
 
-    mainImage.style.setProperty("width", "100%", "important");
+    // ÉP ẢNH VỀ TỶ LỆ 16:9
+    mainImage.style.setProperty(
+        "width",
+        "100%",
+        "important"
+    );
 
     mainImage.style.setProperty(
         "height",
@@ -51,31 +55,25 @@ function resizeMainImage() {
     );
 
     mainImage.style.setProperty(
-        "display",
-        "block",
+        "max-height",
+        "none",
         "important"
     );
 }
 
-
-// TỰ ĐỘNG ĐIỀU CHỈNH KHI ĐỔI KÍCH THƯỚC MÀN HÌNH
-
-const mainImageObserver = new ResizeObserver(() => {
-    resizeMainImage();
-});
-
-mainImageObserver.observe(mainImage.parentElement);
+// TỰ ĐỘNG ĐIỀU CHỈNH KHI ĐỔI MÀN HÌNH
+window.addEventListener("resize", resizeMainImage);
 
 
+// =========================
 // TÌM ẢNH TỪ 7 SERVER
+// =========================
 
 function loadMainImage(id, index = 0) {
 
     if (index >= artServers.length) {
-
         mainImage.onerror = null;
         mainImage.src = "assets/image/no-splash.png";
-
         return;
     }
 
@@ -89,8 +87,6 @@ function loadMainImage(id, index = 0) {
 
     mainImage.src = artServers[index](id);
 }
-
-
 
 
 // =========================
