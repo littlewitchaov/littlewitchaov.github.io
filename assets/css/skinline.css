@@ -1,0 +1,760 @@
+
+/* =========================================
+   LITTLE WITCH - SEASON STORY ARCHIVE
+========================================= */
+
+.season-page {
+    width: min(100% - 30px, 920px);
+    margin: 0 auto;
+    padding-top: 32px;
+    color: var(--text);
+}
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.season-heading {
+    text-align: center;
+    padding: 32px 10px 30px;
+}
+
+.season-eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.season-heading h1 {
+    margin: 15px 0 10px;
+    font-size: clamp(34px, 8vw, 52px);
+    letter-spacing: 2px;
+    color: #eeeaf4;
+}
+
+.season-heading h1 span {
+    color: var(--gold);
+}
+
+.season-heading > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.season-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.season-decoration span {
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold)
+    );
+}
+
+.season-decoration span:last-child {
+    transform: rotate(180deg);
+}
+
+.season-decoration i {
+    color: var(--gold);
+    font-style: normal;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   TOOLBAR
+========================================= */
+
+.season-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.season-toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.season-title-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #211d32;
+    border: 1px solid #49405b;
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.season-toolbar-title h2 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.season-toolbar-title p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.season-count {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+}
+
+.season-count strong {
+    font-size: 23px;
+    color: var(--gold);
+}
+
+.season-count span {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.season-search {
+    height: 47px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--gold);
+    margin-bottom: 23px;
+}
+
+.season-search > span {
+    font-size: 24px;
+}
+
+.season-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.season-search input::-webkit-inner-spin-button,
+.season-search input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.season-search input {
+    appearance: textfield;
+}
+
+.season-search input::placeholder {
+    color: var(--muted);
+}
+
+.season-search button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.season-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 23px;
+}
+
+.season-timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 18px;
+    bottom: 18px;
+    width: 1px;
+    background: linear-gradient(
+        180deg,
+        var(--gold),
+        #55466d 55%,
+        transparent
+    );
+}
+
+.season-timeline-item {
+    position: relative;
+    min-width: 0;
+}
+
+.season-timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 26px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 9px #d9bd8370;
+}
+
+.season-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 11px;
+    border: 1px solid #343247;
+    border-radius: 15px;
+    background: linear-gradient(
+        110deg,
+        #1b1a2b,
+        #11111d
+    );
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+}
+
+.season-card:hover {
+    transform: translateX(4px);
+    border-color: var(--gold);
+    background: #211e32;
+}
+
+.season-card-image {
+    width: 116px;
+    aspect-ratio: 16 / 10;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: linear-gradient(
+        135deg,
+        #29243e,
+        #10101b
+    );
+    border: 1px solid #454057;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.season-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.season-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.season-card-label {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    margin-bottom: 6px;
+}
+
+.season-card-info h3 {
+    margin: 0;
+    font-size: 21px;
+    color: var(--gold);
+}
+
+.season-card-info p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.season-card-arrow {
+    color: var(--gold);
+    font-size: 22px;
+    padding: 0 5px;
+}
+
+
+/* =========================================
+   DETAIL
+========================================= */
+
+.season-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.season-back span {
+    font-size: 19px;
+}
+
+.season-detail-heading {
+    text-align: center;
+    padding: 27px 10px 23px;
+}
+
+.season-detail-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+.season-detail-heading h2 {
+    margin: 9px 0;
+    color: var(--gold);
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: 2px;
+}
+
+.season-detail-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   QUARTER TABS
+========================================= */
+
+.season-quarter-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    padding: 6px;
+    border: 1px solid #343247;
+    background: #11111d;
+    border-radius: 13px;
+}
+
+.season-quarter-tab {
+    min-width: 0;
+    padding: 12px 4px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #aaa6b9;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.season-quarter-tab.active {
+    background: linear-gradient(
+        135deg,
+        #453950,
+        #28243a
+    );
+    color: #f0d9a9;
+    border-color: #827052;
+    box-shadow: 0 0 12px #d9bd8310;
+}
+
+
+/* =========================================
+   ART HEADING
+========================================= */
+
+.season-art-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0 15px;
+}
+
+.season-art-heading > div > span {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.season-art-heading h3 {
+    color: var(--gold);
+    font-size: 19px;
+    margin: 4px 0 0;
+}
+
+.season-art-count {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   ART GRID
+========================================= */
+
+.season-art-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding-bottom: 30px;
+}
+
+.season-art-card {
+    min-width: 0;
+    padding: 8px;
+    background: #151522;
+    border: 1px solid #343247;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.season-art-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.season-art-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #211e32;
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.season-art-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.season-art-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 10px 2px 3px;
+}
+
+.season-art-caption strong {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.season-art-caption span {
+    color: var(--gold);
+    font-size: 9px;
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.season-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 45px;
+    background: rgba(0, 0, 0, .94);
+    backdrop-filter: blur(12px);
+}
+
+.season-lightbox.open {
+    display: flex;
+}
+
+.season-lightbox-content {
+    width: 100%;
+    max-width: 1100px;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.season-lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.season-lightbox-content p {
+    color: #d9bd83;
+    font-size: 12px;
+    text-align: center;
+}
+
+.season-lightbox-close,
+.season-lightbox-prev,
+.season-lightbox-next {
+    position: absolute;
+    border: 1px solid #555064;
+    background: #171522;
+    color: #f0d9a9;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.season-lightbox-close {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.season-lightbox-prev,
+.season-lightbox-next {
+    top: 50%;
+    width: 38px;
+    height: 48px;
+    border-radius: 10px;
+    font-size: 30px;
+    transform: translateY(-50%);
+}
+
+.season-lightbox-prev {
+    left: 8px;
+}
+
+.season-lightbox-next {
+    right: 8px;
+}
+
+
+/* =========================================
+   EMPTY / LOADING
+========================================= */
+
+.season-loading,
+.season-empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.season-empty {
+    color: #c8b68f;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.season-footer {
+    text-align: center;
+    padding: 25px 10px 35px;
+    border-top: 1px solid #302d40;
+}
+
+.season-footer > span {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.season-footer p {
+    color: #d9bd83;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 8px 0;
+}
+
+.season-footer small {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+body.light-theme .season-card {
+    background: linear-gradient(
+        110deg,
+        #ffffff,
+        #f1eff7
+    );
+    border-color: #ded8e8;
+    color: #29243b;
+}
+
+body.light-theme .season-card-info h3,
+body.light-theme .season-heading h1,
+body.light-theme .season-detail-heading h2 {
+    color: #78613c;
+}
+
+body.light-theme .season-search,
+body.light-theme .season-quarter-tabs {
+    background: #ffffff;
+    border-color: #ded8e8;
+}
+
+body.light-theme .season-search input {
+    color: #29243b;
+}
+
+body.light-theme .season-art-card {
+    background: #ffffff;
+    border-color: #ded8e8;
+}
+
+body.light-theme .season-art-caption strong {
+    color: #29243b;
+}
+
+body.light-theme .season-quarter-tab.active {
+    background: #eee8f5;
+    color: #80663e;
+}
+
+body.light-theme .season-timeline::before {
+    background: linear-gradient(
+        180deg,
+        #b18d54,
+        #d6c5a5 55%,
+        transparent
+    );
+}
+
+body.light-theme .season-timeline-item::before {
+    border-color: #f4f3f8;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+
+    .season-page {
+        width: calc(100% - 24px);
+        padding-top: 20px;
+    }
+
+    .season-heading {
+        padding: 25px 5px;
+    }
+
+    .season-toolbar-title h2 {
+        font-size: 15px;
+    }
+
+    .season-card {
+        gap: 10px;
+        padding: 8px;
+    }
+
+    .season-card-image {
+        width: 96px;
+    }
+
+    .season-card-info h3 {
+        font-size: 18px;
+    }
+
+    .season-card-info p {
+        font-size: 10px;
+    }
+
+    .season-quarter-tabs {
+        gap: 4px;
+    }
+
+    .season-quarter-tab {
+        font-size: 11px;
+        padding: 11px 2px;
+    }
+
+    .season-art-grid {
+        gap: 9px;
+    }
+
+    .season-art-card {
+        padding: 6px;
+    }
+
+    .season-art-caption strong {
+        font-size: 11px;
+    }
+
+    .season-lightbox {
+        padding: 50px 35px;
+    }
+
+    .season-lightbox-content img {
+        max-height: 75vh;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .season-card,
+    .season-art-card,
+    .season-quarter-tab {
+        transition: none;
+    }
+}
