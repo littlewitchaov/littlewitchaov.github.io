@@ -85,7 +85,8 @@ document.addEventListener("DOMContentLoaded", () => {
         bobao68: "Capheny Echo",
         bobao69: "Placeholder",
         bobao70: "Bolt Baron Veldora Tempest",
-        bobao71: "Tachi Benimaru"
+        bobao71: "Tachi Benimaru",
+        bobao73: "Violet Cloud Heaven"
     };
 
     // =====================================================
