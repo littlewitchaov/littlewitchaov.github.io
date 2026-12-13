@@ -3743,3 +3743,74 @@ body.light-theme .accessory-row .accessory-card {
         gap: 8px;
     }
 }
+
+/* =========================================
+   NÚT TRANG PHỤC - ĐIỀU CHỈNH KÍCH THƯỚC
+========================================= */
+
+#skinButtonsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+/* KHUNG MỖI SKIN */
+
+#skinButtonsGrid .skin-button-card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* BG.Jpg - LỚN HƠN */
+
+#skinButtonsGrid .skin-button-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* KHUNG 4 THÀNH PHẦN */
+
+#skinButtonsGrid .skin-components-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 8px;
+}
+
+/* TỪNG Ô THÀNH PHẦN - NHỎ HƠN */
+
+#skinButtonsGrid .skin-component-slot {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+/* ẢNH THÀNH PHẦN */
+
+#skinButtonsGrid .skin-component-image {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 480px) {
+    #skinButtonsGrid {
+        gap: 8px;
+    }
+
+    #skinButtonsGrid .skin-components-grid {
+        gap: 4px;
+        padding: 6px;
+    }
+
+    #skinButtonsGrid .skin-component-image {
+        width: 76%;
+        height: 76%;
+    }
+}
