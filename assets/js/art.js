@@ -994,7 +994,7 @@ function initializeHeroDetail(hero, token) {
             const artId = `${hero.id}${skinNumber}`;
 
             for (const group of accessoryGroups) {
-                for (let number = 1; number <= 5; number++) {
+                for (let number = 1; number <= 9; number++) {
 
                     const accessoryNumber = String(group + number)
                         .padStart(2, "0");
