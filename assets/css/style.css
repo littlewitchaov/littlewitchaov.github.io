@@ -3584,3 +3584,123 @@ body.light-theme .dance-row .dance-card {
     box-shadow: -18px 0 55px #0008 !important;
 }
 
+
+/* ==========================================
+   PHỤ KIỆN - HIỂN THỊ THEO TỪNG SKIN
+========================================== */
+
+.accessory-section {
+    margin-top: 35px;
+}
+
+#accessoryGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+/* Mỗi skin là một hàng */
+.accessory-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+/* Ảnh skin hình tròn bên trái */
+.accessory-skin-icon {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 100px;
+    justify-self: center;
+}
+
+.accessory-skin-icon img:first-child {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Viền ảnh skin */
+.accessory-skin-icon .dance-skin-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Ô phụ kiện */
+.accessory-row .accessory-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100px;
+    justify-self: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-sizing: border-box;
+    padding: 7px 5px;
+
+    border: 1.5px solid #a995d8;
+    border-radius: 13px;
+
+    background: rgba(143, 124, 196, 0.12);
+
+    box-shadow:
+        0 0 7px rgba(143, 124, 196, 0.18),
+        inset 0 0 7px rgba(143, 124, 196, 0.08);
+}
+
+/* Ảnh phụ kiện */
+.accessory-row .dance-icon-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+/* ID phụ kiện */
+.accessory-row .dance-icon-label {
+    margin: 5px 0 0;
+    font-size: 11px;
+    text-align: center;
+    color: #d8c5ff;
+    overflow-wrap: anywhere;
+}
+
+/* Chế độ sáng */
+body.light-theme .accessory-row .accessory-card {
+    border-color: #c5b5df;
+    background: rgba(143, 124, 196, 0.08);
+}
+
+/* Hiệu ứng chạm */
+.accessory-row .accessory-card:active {
+    border-color: #d5b8ff;
+    background: rgba(143, 124, 196, 0.22);
+    transform: scale(.97);
+}
+
+/* Màn hình nhỏ */
+@media (max-width: 360px) {
+    .accessory-row {
+        gap: 6px;
+    }
+
+    .accessory-row .accessory-card {
+        padding: 5px 3px;
+    }
+
+    .accessory-row .dance-icon-label {
+        font-size: 9px;
+    }
+}
