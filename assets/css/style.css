@@ -1625,22 +1625,23 @@ body.light-theme footer {
 
 }
 
-/* =====================================
-   SHARED HEADER
-===================================== */
+/* SHARED HEADER - IPHONE SAFARI FIX */
 
 .topbar {
-    position: fixed;
+    position: sticky !important;
     top: 0;
-    left: 0;
+    left: auto;
     width: 100%;
     height: 64px;
     z-index: 50;
+
+    transform: none !important;
+    -webkit-transform: none !important;
 }
 
-/* Nội dung không bị Header che */
+/* Sticky tự chiếm chỗ, không cần padding bù */
 body {
-    padding-top: 64px;
+    padding-top: 0 !important;
 }
 
 /* Drawer nằm trên Header */
@@ -2945,21 +2946,6 @@ window.addEventListener("pageshow", function () {
 
     width: 82vw;
     max-width: 330px;
-}
-
-/* 2. HEADER SAFARI FIX */
-
-.topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    width: 100%;
-    z-index: 50;
-
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
 }
 
 /* 3. TOUCH INTERACTION */
