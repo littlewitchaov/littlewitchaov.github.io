@@ -959,172 +959,166 @@ function initializeHeroDetail(hero, token) {
 // PHỤ KIỆN - CHIA THEO TỪNG SKIN
 // =====================================================
 
-    async function loadSkinPartIcons() {
-        if (!isCurrent()) return;
 
-        const accessorySection = document.getElementById("accessorySection");
-        const accessoryGrid = document.getElementById("accessoryGrid");
+async function loadSkinPartIcons() {
+    if (!isCurrent()) return;
 
-        if (!accessorySection || !accessoryGrid) {
-            console.warn("Không tìm thấy khu vực Phụ kiện.");
-            return;
-        }
+    const accessorySection = document.getElementById("accessorySection");
+    const accessoryGrid = document.getElementById("accessoryGrid");
 
-        accessoryGrid.innerHTML = "";
-        accessorySection.hidden = true;
+    if (!accessorySection || !accessoryGrid) {
+        console.warn("Không tìm thấy khu vực Phụ kiện.");
+        return;
+    }
 
-        // MỖI SKIN CÓ 27 ID:
-        // 01-09, 11-19, 21-29
+    accessoryGrid.innerHTML = "";
+    accessorySection.hidden = true;
 
-        const accessoryGroups = [0, 10, 20];
-        const accessoryIds = [];
+    // Mỗi skin có 27 ID phụ kiện
+    const accessoryGroups = [0, 10, 20];
+    const accessoriesPerSkin = accessoryGroups.length * 9;
 
-        const ACCESSORIES_PER_SKIN = 27;
+    const accessoryIds = [];
 
-        for (let i = 0; i < totalSlots; i++) {
-            const skinNumber = String(i).padStart(2, "0");
-            const artId = `${hero.id}${skinNumber}`;
+    for (let i = 0; i < totalSlots; i++) {
+        const skinNumber = String(i).padStart(2, "0");
+        const artId = `${hero.id}${skinNumber}`;
 
-            for (const group of accessoryGroups) {
-                for (let number = 1; number <= 9; number++) {
-                    const accessoryNumber = String(group + number)
-                        .padStart(2, "0");
+        for (const group of accessoryGroups) {
+            for (let number = 1; number <= 9; number++) {
+                const accessoryNumber = String(group + number)
+                    .padStart(2, "0");
 
-                    accessoryIds.push({
-                        id: `${artId}${accessoryNumber}`,
-                        artId: artId,
-                        skinIndex: i,
-                        order: group + number
-                    });
-                }
+                accessoryIds.push(`${artId}${accessoryNumber}`);
             }
         }
+    }
 
-        let currentIndex = 0;
+    let currentIndex = 0;
+    const accessoryRows = new Map();
 
-        const accessoryRows = new Map();
+    // Tạo hàng cho từng skin
+    function getAccessoryRow(artId, skinIndex) {
+        if (accessoryRows.has(artId)) {
+            return accessoryRows.get(artId);
+        }
 
-        // ---------------------------------------------
-        // TẠO HÀNG SKIN
-        // ---------------------------------------------
+        const row = document.createElement("div");
+        row.className = "accessory-row";
+        row.dataset.skinIndex = skinIndex;
 
-        function getAccessoryRow(artId, skinIndex) {
-            if (accessoryRows.has(artId)) {
-                return accessoryRows.get(artId);
-            }
+        // ICON SKIN
+        const skinIcon = document.createElement("div");
+        skinIcon.className = "accessory-skin-icon";
 
-            const row = document.createElement("div");
+        const heroId = artId.slice(0, -2);
+        const skinNumber = Number(artId.slice(-2));
+        const thumbId = `30${heroId}${skinNumber}`;
 
-            row.className = "accessory-row";
-            row.dataset.skinIndex = skinIndex;
+        const skinImage = document.createElement("img");
 
-            // ICON SKIN
+        skinImage.src = skinIconServers[0](thumbId);
+        skinImage.alt = `Skin ${artId}`;
+        skinImage.loading = "lazy";
+        skinImage.decoding = "async";
 
-            const skinIcon = document.createElement("div");
+        skinImage.onerror = function() {
+            this.onerror = null;
+            this.src = "assets/image/IMG_4113.png";
+        };
 
-            skinIcon.className = "accessory-skin-icon";
+        const skinFrame = document.createElement("img");
 
-            const skinImage = document.createElement("img");
+        skinFrame.src = "assets/image/vien-icon.png";
+        skinFrame.className = "dance-skin-frame";
+        skinFrame.alt = "";
 
-            const heroId = artId.slice(0, -2);
-            const skinNumber = Number(artId.slice(-2));
+        skinIcon.append(skinImage, skinFrame);
 
-            const thumbId = `30${heroId}${skinNumber}`;
+        // KHUNG RIÊNG CHỨA CÁC PHỤ KIỆN
+        const itemsGrid = document.createElement("div");
+        itemsGrid.className = "accessory-items-grid";
 
-            skinImage.src = skinIconServers[0](thumbId);
-            skinImage.alt = `Skin ${artId}`;
-            skinImage.loading = "lazy";
-            skinImage.decoding = "async";
+        row.append(skinIcon, itemsGrid);
 
-            skinImage.onerror = function() {
-                this.onerror = null;
-                this.src = "assets/image/IMG_4113.png";
-            };
-
-            const skinFrame = document.createElement("img");
-
-            skinFrame.src = "assets/image/vien-icon.png";
-            skinFrame.className = "dance-skin-frame";
-            skinFrame.alt = "";
-
-            skinIcon.append(skinImage, skinFrame);
-            row.appendChild(skinIcon);
-
-            // GIỮ ĐÚNG THỨ TỰ SKIN
-
-            const nextRow = Array.from(
-                accessoryGrid.children
-            ).find(item =>
+        // Giữ thứ tự skin
+        const nextRow = Array.from(accessoryGrid.children)
+            .find(item =>
                 Number(item.dataset.skinIndex) > skinIndex
             );
 
-            if (nextRow) {
-                accessoryGrid.insertBefore(row, nextRow);
-            } else {
-                accessoryGrid.appendChild(row);
-            }
-
-            accessoryRows.set(artId, row);
-
-            return row;
+        if (nextRow) {
+            accessoryGrid.insertBefore(row, nextRow);
+        } else {
+            accessoryGrid.appendChild(row);
         }
 
+        accessoryRows.set(artId, {
+            row,
+            itemsGrid
+        });
 
-        // ---------------------------------------------
-        // QUÉT VÀ HIỂN THỊ PHỤ KIỆN
-        // ---------------------------------------------
-
-        async function worker() {
-            while (isCurrent() && currentIndex < accessoryIds.length) {
-                const index = currentIndex++;
-                const accessory = accessoryIds[index];
-
-                const imageUrl = await checkSkinPartIcon(accessory.id);
-
-                if (!isCurrent()) return;
-                if (!imageUrl) continue;
-
-                const row = getAccessoryRow(
-                    accessory.artId,
-                    accessory.skinIndex
-                );
-
-                const card = createSkinPartCard(
-                    accessory.id,
-                    imageUrl
-                );
-
-                // DÙNG SỐ THỨ TỰ THỰC TẾ ĐỂ SẮP XẾP
-
-                card.dataset.accessoryIndex = accessory.order;
-
-                const nextCard = Array.from(
-                    row.querySelectorAll(".accessory-card")
-                ).find(item =>
-                    Number(item.dataset.accessoryIndex) >
-                    accessory.order
-                );
-
-                if (nextCard) {
-                    row.insertBefore(card, nextCard);
-                } else {
-                    row.appendChild(card);
-                }
-
-                accessorySection.hidden = false;
-            }
-        }
-
-        // ---------------------------------------------
-        // CHẠY 3 WORKER SONG SONG
-        // ---------------------------------------------
-
-        await Promise.all([
-            worker(),
-            worker(),
-            worker()
-        ]);
+        return accessoryRows.get(artId);
     }
+
+    // Quét phụ kiện
+    async function worker() {
+        while (isCurrent() && currentIndex < accessoryIds.length) {
+            const index = currentIndex++;
+            const accessoryId = accessoryIds[index];
+
+            const imageUrl = await checkSkinPartIcon(accessoryId);
+
+            if (!isCurrent()) return;
+            if (!imageUrl) continue;
+
+            // Xác định skin chính xác
+            const artId = accessoryId.slice(0, -2);
+
+            const skinIndex = Math.floor(
+                index / accessoriesPerSkin
+            );
+
+            // Thứ tự phụ kiện trong skin
+            const accessoryOrder = index % accessoriesPerSkin;
+
+            const { itemsGrid } = getAccessoryRow(
+                artId,
+                skinIndex
+            );
+
+            const card = createSkinPartCard(
+                accessoryId,
+                imageUrl
+            );
+
+            card.dataset.accessoryIndex = accessoryOrder;
+
+            // Sắp xếp phụ kiện đúng thứ tự
+            const nextCard = Array.from(
+                itemsGrid.querySelectorAll(".accessory-card")
+            ).find(item =>
+                Number(item.dataset.accessoryIndex) > accessoryOrder
+            );
+
+            if (nextCard) {
+                itemsGrid.insertBefore(card, nextCard);
+            } else {
+                itemsGrid.appendChild(card);
+            }
+
+            accessorySection.hidden = false;
+        }
+    }
+
+    // Chạy 3 worker song song
+    await Promise.all([
+        worker(),
+        worker(),
+        worker()
+    ]);
+}
+
 
     setTimeout(() => {
         if (isCurrent()) loadSkinPartIcons();
