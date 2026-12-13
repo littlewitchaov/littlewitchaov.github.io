@@ -3849,3 +3849,84 @@ body.light-theme .accessory-row .accessory-card {
         height: 85%;
     }
 }
+
+/* =========================================
+   PHỤ KIỆN - BỐ CỤC THEO TỪNG SKIN
+========================================= */
+
+#accessoryGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+/* MỖI HÀNG SKIN */
+
+.accessory-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+}
+
+/* ICON SKIN */
+
+.accessory-skin-icon {
+    position: relative;
+    width: 112px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+}
+
+.accessory-skin-icon > img:first-child {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.accessory-skin-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* DANH SÁCH PHỤ KIỆN */
+
+.accessory-items-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+}
+
+/* CARD PHỤ KIỆN */
+
+.accessory-items-grid .accessory-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 480px) {
+    .accessory-row {
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .accessory-skin-icon {
+        width: 58px;
+    }
+
+    .accessory-items-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+    }
+}
