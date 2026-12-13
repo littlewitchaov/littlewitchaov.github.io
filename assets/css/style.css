@@ -3704,3 +3704,42 @@ body.light-theme .accessory-row .accessory-card {
         font-size: 9px;
     }
 }
+
+/* =========================================
+   NÚT TRANG PHỤC - 2 SKIN MỖI HÀNG
+========================================= */
+
+#skinButtonsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+#skinButtonsGrid .skin-button-card {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+#skinButtonsGrid .skin-button-banner {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Các icon thành phần */
+#skinButtonsGrid .skin-components-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+    #skinButtonsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
