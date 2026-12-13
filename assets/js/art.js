@@ -93,10 +93,20 @@ function renderHeroes() {
     const filteredHeroes = window.HEROES
         .filter(hero => {
             const matchName = String(hero.name).toLowerCase().includes(keyword);
-            const matchRole = selectedRole === "all" || hero.role === selectedRole;
+
+            const roles = Array.isArray(hero.role)
+                ? hero.role
+                : [hero.role];
+
+            const matchRole =
+                selectedRole === "all" ||
+                roles.includes(selectedRole);
+
             return matchName && matchRole;
         })
-        .sort((a, b) => a.name.localeCompare(b.name, "vi", { sensitivity: "base" }));
+        .sort((a, b) =>
+            a.name.localeCompare(b.name, "vi", { sensitivity: "base" })
+        );
 
     heroGrid.innerHTML = "";
 
@@ -127,7 +137,12 @@ function renderHeroes() {
         card.append(avatar, name);
 
         card.addEventListener("click", event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+            if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.button !== 0
+            ) return;
 
             event.preventDefault();
             showDetail(hero.id, true);
@@ -157,7 +172,7 @@ roleFilters.addEventListener("click", event => {
 
 
 // =====================================================
-// CHI TIẾT TƯỚNG - KHỞI TẠO LẠI THEO TỪNG LẦN MỞ
+// CHI TIẾT TƯỚNG
 // =====================================================
 
 function initializeHeroDetail(hero, token) {
@@ -175,8 +190,6 @@ function initializeHeroDetail(hero, token) {
     const danceSection = document.getElementById("danceSection");
     const danceGrid = document.getElementById("danceGrid");
 
-    // Xóa dữ liệu của tướng trước.
-
     mainImage.onerror = null;
     mainImage.src = "";
 
@@ -190,9 +203,9 @@ function initializeHeroDetail(hero, token) {
     skinArtCount.textContent = "Đang đếm...";
 
 
-    // -------------------------------------------------
-    // CACHE SỐ SKIN
-    // -------------------------------------------------
+// =====================================================
+// CACHE SỐ SKIN
+// =====================================================
 
     const THUMB_CACHE_KEY = "littlewitch_thumbnail_skin_counts_v1";
     const THUMB_CACHE_VERSION = 1;
@@ -204,7 +217,11 @@ function initializeHeroDetail(hero, token) {
             try {
                 const data = JSON.parse(localStorage.getItem(THUMB_CACHE_KEY));
 
-                if (data && data.version === THUMB_CACHE_VERSION && data.heroes) {
+                if (
+                    data &&
+                    data.version === THUMB_CACHE_VERSION &&
+                    data.heroes
+                ) {
                     saved = data.heroes;
                 }
             } catch (_) {}
@@ -215,10 +232,13 @@ function initializeHeroDetail(hero, token) {
                 checkedAt: Date.now()
             };
 
-            localStorage.setItem(THUMB_CACHE_KEY, JSON.stringify({
-                version: THUMB_CACHE_VERSION,
-                heroes: saved
-            }));
+            localStorage.setItem(
+                THUMB_CACHE_KEY,
+                JSON.stringify({
+                    version: THUMB_CACHE_VERSION,
+                    heroes: saved
+                })
+            );
 
         } catch (error) {
             console.warn("Không thể lưu số skin:", error);
@@ -226,9 +246,9 @@ function initializeHeroDetail(hero, token) {
     }
 
 
-    // -------------------------------------------------
-    // SERVER SPLASH ART
-    // -------------------------------------------------
+// =====================================================
+// SERVER SPLASH ART
+// =====================================================
 
     const artServers = [
         id => `https://dl.ops.kgvn.garenanow.com/hok/VN/SkinShowPic_B36/${id}.jpg`,
@@ -241,9 +261,9 @@ function initializeHeroDetail(hero, token) {
     ];
 
 
-    // -------------------------------------------------
-    // 7 SERVER ICON SKIN
-    // -------------------------------------------------
+// =====================================================
+// 7 SERVER ICON SKIN
+// =====================================================
 
     const skinIconServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${id}head.jpg`,
@@ -256,9 +276,9 @@ function initializeHeroDetail(hero, token) {
     ];
 
 
-    // -------------------------------------------------
-    // ID SPLASH ART NGOẠI LỆ
-    // -------------------------------------------------
+// =====================================================
+// ID SPLASH ART NGOẠI LỆ
+// =====================================================
 
     const specialArtIds = {
         "10600": "10600_B37",
@@ -278,7 +298,6 @@ function initializeHeroDetail(hero, token) {
         "50100": "50100_B36",
         "51400": "51400_B37"
     };
-
 
     function testArtImage(url, timeoutMs = 3500) {
         return new Promise(resolve => {
@@ -351,9 +370,9 @@ function initializeHeroDetail(hero, token) {
     }
 
 
-    // -------------------------------------------------
-    // THÔNG TIN TƯỚNG + SPLASH ART MẶC ĐỊNH
-    // -------------------------------------------------
+// =====================================================
+// THÔNG TIN TƯỚNG + SPLASH ART
+// =====================================================
 
     heroName.textContent = hero.name;
     heroIdText.textContent = `ID ${hero.id}`;
@@ -366,9 +385,9 @@ function initializeHeroDetail(hero, token) {
     loadMainImage(`${hero.id}00`);
 
 
-    // -------------------------------------------------
-    // DANH SÁCH SKIN + ĐẾM THUMBNAIL
-    // -------------------------------------------------
+// =====================================================
+// DANH SÁCH SKIN + ĐẾM THUMBNAIL
+// =====================================================
 
     const totalSlots = Number(hero.totalSkins) || 0;
     const countableTotal = Math.max(0, totalSlots - 1);
@@ -401,7 +420,6 @@ function initializeHeroDetail(hero, token) {
 
         saveThumbnailSkinCount(hero.id, totalSlots, thumbnailCount);
     }
-
 
     function loadSkinThumb(image, thumbId) {
         const urls = skinIconServers.map(server => server(thumbId));
@@ -459,7 +477,6 @@ function initializeHeroDetail(hero, token) {
         });
     }
 
-
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < totalSlots; i++) {
@@ -473,9 +490,7 @@ function initializeHeroDetail(hero, token) {
         card.type = "button";
         card.dataset.artId = artId;
 
-        if (i === 0) {
-            card.classList.add("active");
-        }
+        if (i === 0) card.classList.add("active");
 
         const img = document.createElement("img");
 
@@ -523,9 +538,9 @@ function initializeHeroDetail(hero, token) {
     }
 
 
-    // -------------------------------------------------
-    // CACHE KEY THEO NGÀY
-    // -------------------------------------------------
+// =====================================================
+// CACHE KEY THEO NGÀY
+// =====================================================
 
     function getImageCacheKey() {
         const today = new Date();
@@ -536,15 +551,14 @@ function initializeHeroDetail(hero, token) {
     }
 
 
-    // -------------------------------------------------
-    // KIỂM TRA ẢNH NHIỀU SERVER SONG SONG
-    // -------------------------------------------------
+// =====================================================
+// KIỂM TRA ẢNH NHIỀU SERVER SONG SONG
+// =====================================================
 
     function checkImageFromServers(urls, timeoutMs = 1800) {
         return new Promise(resolve => {
             const images = [];
             let finished = false;
-            let loadedCount = 0;
 
             const timeout = setTimeout(() => finish(null), timeoutMs);
 
@@ -573,9 +587,13 @@ function initializeHeroDetail(hero, token) {
                 img.onload = () => finish(url);
 
                 img.onerror = () => {
-                    loadedCount++;
+                    if (finished) return;
 
-                    if (loadedCount === urls.length) {
+                    const failed = images.filter(item =>
+                        item.complete && item.naturalWidth === 0
+                    ).length;
+
+                    if (failed === urls.length) {
                         finish(null);
                     }
                 };
@@ -586,9 +604,9 @@ function initializeHeroDetail(hero, token) {
     }
 
 
-    // -------------------------------------------------
-    // SERVER NÚT TRANG PHỤC
-    // -------------------------------------------------
+// =====================================================
+// SERVER NÚT TRANG PHỤC
+// =====================================================
 
     const skinButtonServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/ButtonIntro/${id}/`,
@@ -659,7 +677,6 @@ function initializeHeroDetail(hero, token) {
         return card;
     }
 
-
     async function loadSkinButtons() {
         if (!isCurrent()) return;
 
@@ -719,10 +736,7 @@ function initializeHeroDetail(hero, token) {
             }
         }
 
-        await Promise.all([
-            worker(),
-            worker()
-        ]);
+        await Promise.all([worker(), worker()]);
     }
 
     setTimeout(() => {
@@ -730,9 +744,9 @@ function initializeHeroDetail(hero, token) {
     }, 400);
 
 
-    // =================================================
-    // ĐIỆU NHẢY
-    // =================================================
+// =====================================================
+// ĐIỆU NHẢY
+// =====================================================
 
     const danceIconServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/SkinMotionIcon_beta22/${id}_icon.png`,
@@ -765,13 +779,12 @@ function initializeHeroDetail(hero, token) {
         const label = document.createElement("p");
 
         label.className = "dance-icon-label";
-        label.textContent = `${id}`;
+        label.textContent = id;
 
         card.append(image, label);
 
         return card;
     }
-
 
     async function loadDanceIcons() {
         if (!isCurrent()) return;
@@ -806,8 +819,6 @@ function initializeHeroDetail(hero, token) {
             row.className = "dance-row";
             row.dataset.skinIndex = skinIndex;
 
-            // ICON SKIN
-
             const skinIcon = document.createElement("div");
 
             skinIcon.className = "dance-skin-icon";
@@ -828,18 +839,13 @@ function initializeHeroDetail(hero, token) {
                 this.src = "assets/image/IMG_4113.png";
             };
 
-            // VIỀN ICON
-
             const skinFrame = document.createElement("img");
 
             skinFrame.src = "assets/image/vien-icon.png";
             skinFrame.className = "dance-skin-frame";
 
             skinIcon.append(skinImage, skinFrame);
-
             row.appendChild(skinIcon);
-
-            // GIỮ THỨ TỰ SKIN
 
             const nextRow = Array.from(
                 danceGrid.children
@@ -858,12 +864,8 @@ function initializeHeroDetail(hero, token) {
             return row;
         }
 
-
         async function worker() {
-            while (
-                isCurrent() &&
-                currentIndex < danceIds.length
-            ) {
+            while (isCurrent() && currentIndex < danceIds.length) {
                 const index = currentIndex++;
                 const danceId = danceIds[index];
 
@@ -875,18 +877,11 @@ function initializeHeroDetail(hero, token) {
                 const artId = danceId.slice(0, -2);
                 const skinIndex = Math.floor(index / 5);
 
-                const row = getDanceRow(
-                    artId,
-                    skinIndex
-                );
+                const row = getDanceRow(artId, skinIndex);
 
-                const card = createDanceCard(
-                    danceId,
-                    imageUrl
-                );
+                const card = createDanceCard(danceId, imageUrl);
 
-                card.dataset.danceIndex =
-                    Number(danceId.slice(-2));
+                card.dataset.danceIndex = Number(danceId.slice(-2));
 
                 const nextCard = Array.from(
                     row.querySelectorAll(".dance-card")
@@ -912,15 +907,14 @@ function initializeHeroDetail(hero, token) {
         ]);
     }
 
-
     setTimeout(() => {
         if (isCurrent()) loadDanceIcons();
     }, 700);
 
 
-    // =================================================
-    // PHỤ KIỆN
-    // =================================================
+// =====================================================
+// PHỤ KIỆN
+// =====================================================
 
     const skinPartIconServers = [
         id => `https://dl.ops.kgtw.garenanow.com/CHT/SkinPartIcon/${id}_item.png`,
@@ -929,7 +923,6 @@ function initializeHeroDetail(hero, token) {
         id => `https://dl.ops.kgid.garenanow.com/ID/client/SkinPartIcon/${id}_item.png`
     ];
 
-
     function checkSkinPartIcon(id) {
         const urls = skinPartIconServers.map(server =>
             server(id) + `?v=${getImageCacheKey()}`
@@ -937,7 +930,6 @@ function initializeHeroDetail(hero, token) {
 
         return checkImageFromServers(urls);
     }
-
 
     function createSkinPartCard(id, imageUrl) {
         const card = document.createElement("div");
@@ -963,9 +955,9 @@ function initializeHeroDetail(hero, token) {
     }
 
 
-    // =================================================
-    // PHỤ KIỆN - CHIA THEO TỪNG SKIN
-    // =================================================
+// =====================================================
+// PHỤ KIỆN - CHIA THEO TỪNG SKIN
+// =====================================================
 
     async function loadSkinPartIcons() {
         if (!isCurrent()) return;
@@ -981,25 +973,29 @@ function initializeHeroDetail(hero, token) {
         accessoryGrid.innerHTML = "";
         accessorySection.hidden = true;
 
-        // ---------------------------------------------
-        // TẠO DANH SÁCH ID PHỤ KIỆN
-        // ---------------------------------------------
+        // MỖI SKIN CÓ 27 ID:
+        // 01-09, 11-19, 21-29
 
-        const accessoryIds = [];
         const accessoryGroups = [0, 10, 20];
+        const accessoryIds = [];
+
+        const ACCESSORIES_PER_SKIN = 27;
 
         for (let i = 0; i < totalSlots; i++) {
-
             const skinNumber = String(i).padStart(2, "0");
             const artId = `${hero.id}${skinNumber}`;
 
             for (const group of accessoryGroups) {
                 for (let number = 1; number <= 9; number++) {
-
                     const accessoryNumber = String(group + number)
                         .padStart(2, "0");
 
-                    accessoryIds.push(`${artId}${accessoryNumber}`);
+                    accessoryIds.push({
+                        id: `${artId}${accessoryNumber}`,
+                        artId: artId,
+                        skinIndex: i,
+                        order: group + number
+                    });
                 }
             }
         }
@@ -1013,7 +1009,6 @@ function initializeHeroDetail(hero, token) {
         // ---------------------------------------------
 
         function getAccessoryRow(artId, skinIndex) {
-
             if (accessoryRows.has(artId)) {
                 return accessoryRows.get(artId);
             }
@@ -1023,7 +1018,7 @@ function initializeHeroDetail(hero, token) {
             row.className = "accessory-row";
             row.dataset.skinIndex = skinIndex;
 
-            // ICON SKIN HÌNH TRÒN
+            // ICON SKIN
 
             const skinIcon = document.createElement("div");
 
@@ -1046,8 +1041,6 @@ function initializeHeroDetail(hero, token) {
                 this.src = "assets/image/IMG_4113.png";
             };
 
-            // VIỀN ICON SKIN
-
             const skinFrame = document.createElement("img");
 
             skinFrame.src = "assets/image/vien-icon.png";
@@ -1055,7 +1048,6 @@ function initializeHeroDetail(hero, token) {
             skinFrame.alt = "";
 
             skinIcon.append(skinImage, skinFrame);
-
             row.appendChild(skinIcon);
 
             // GIỮ ĐÚNG THỨ TỰ SKIN
@@ -1083,54 +1075,34 @@ function initializeHeroDetail(hero, token) {
         // ---------------------------------------------
 
         async function worker() {
-
-            while (
-                isCurrent() &&
-                currentIndex < accessoryIds.length
-            ) {
-
+            while (isCurrent() && currentIndex < accessoryIds.length) {
                 const index = currentIndex++;
-                const accessoryId = accessoryIds[index];
+                const accessory = accessoryIds[index];
 
-                const imageUrl = await checkSkinPartIcon(accessoryId);
+                const imageUrl = await checkSkinPartIcon(accessory.id);
 
                 if (!isCurrent()) return;
                 if (!imageUrl) continue;
 
-                // ID SKIN
-
-                const artId = accessoryId.slice(0, -2);
-
-                // MỖI SKIN CÓ 15 ID PHỤ KIỆN
-
-                const skinIndex = Math.floor(index / 15);
-
-                // VỊ TRÍ PHỤ KIỆN TRONG HÀNG
-
-                const accessoryOrder = index % 15;
-
-                // LẤY HÀNG SKIN
-
                 const row = getAccessoryRow(
-                    artId,
-                    skinIndex
+                    accessory.artId,
+                    accessory.skinIndex
                 );
 
-                // TẠO CARD PHỤ KIỆN
-
                 const card = createSkinPartCard(
-                    accessoryId,
+                    accessory.id,
                     imageUrl
                 );
 
-                card.dataset.accessoryIndex = accessoryOrder;
+                // DÙNG SỐ THỨ TỰ THỰC TẾ ĐỂ SẮP XẾP
 
-                // GIỮ ĐÚNG THỨ TỰ PHỤ KIỆN
+                card.dataset.accessoryIndex = accessory.order;
 
                 const nextCard = Array.from(
                     row.querySelectorAll(".accessory-card")
                 ).find(item =>
-                    Number(item.dataset.accessoryIndex) > accessoryOrder
+                    Number(item.dataset.accessoryIndex) >
+                    accessory.order
                 );
 
                 if (nextCard) {
@@ -1143,7 +1115,6 @@ function initializeHeroDetail(hero, token) {
             }
         }
 
-
         // ---------------------------------------------
         // CHẠY 3 WORKER SONG SONG
         // ---------------------------------------------
@@ -1154,9 +1125,6 @@ function initializeHeroDetail(hero, token) {
             worker()
         ]);
     }
-
-
-    // KHỞI CHẠY PHỤ KIỆN
 
     setTimeout(() => {
         if (isCurrent()) loadSkinPartIcons();
