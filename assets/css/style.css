@@ -3814,3 +3814,38 @@ body.light-theme .accessory-row .accessory-card {
         height: 76%;
     }
 }
+
+/* 4 THÀNH PHẦN XẾP TRÊN 1 HÀNG NGANG */
+
+#skinButtonsGrid .skin-components-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+}
+
+#skinButtonsGrid .skin-component-slot {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+#skinButtonsGrid .skin-component-image {
+    width: 76%;
+    height: 76%;
+    object-fit: contain;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #skinButtonsGrid .skin-components-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 3px;
+        padding: 5px;
+    }
+
+    #skinButtonsGrid .skin-component-image {
+        width: 85%;
+        height: 85%;
+    }
+}
