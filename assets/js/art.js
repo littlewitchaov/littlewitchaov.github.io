@@ -80,6 +80,7 @@ document.getElementById("backToHeroes").addEventListener("click", event => {
     showList(true);
 });
 
+
 // =====================================================
 // DANH SÁCH TƯỚNG
 // =====================================================
@@ -109,6 +110,7 @@ function renderHeroes() {
 
         const img = document.createElement("img");
         const thumbId = `30${hero.id}0`;
+
         img.src = `https://dl.ops.kgtw.garenanow.com/CHT/HeroHeadPath/${thumbId}head.jpg`;
         img.alt = hero.name;
         img.loading = "lazy";
@@ -126,6 +128,7 @@ function renderHeroes() {
 
         card.addEventListener("click", event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+
             event.preventDefault();
             showDetail(hero.id, true);
         });
@@ -152,6 +155,7 @@ roleFilters.addEventListener("click", event => {
     renderHeroes();
 });
 
+
 // =====================================================
 // CHI TIẾT TƯỚNG - KHỞI TẠO LẠI THEO TỪNG LẦN MỞ
 // =====================================================
@@ -164,20 +168,27 @@ function initializeHeroDetail(hero, token) {
     const heroName = document.getElementById("heroName");
     const heroIdText = document.getElementById("heroId");
     const skinArtCount = document.getElementById("skinArtCount");
+
     const skinButtonsSection = document.getElementById("skinButtonsSection");
     const skinButtonsGrid = document.getElementById("skinButtonsGrid");
+
     const danceSection = document.getElementById("danceSection");
     const danceGrid = document.getElementById("danceGrid");
 
     // Xóa dữ liệu của tướng trước để không lẫn nội dung.
+
     mainImage.onerror = null;
     mainImage.src = "";
+
     skinStrip.innerHTML = "";
     skinButtonsGrid.innerHTML = "";
     danceGrid.innerHTML = "";
+
     skinButtonsSection.hidden = true;
     danceSection.hidden = true;
+
     skinArtCount.textContent = "Đang đếm...";
+
 
     // -------------------------------------------------
     // CACHE SỐ SKIN
@@ -189,8 +200,10 @@ function initializeHeroDetail(hero, token) {
     function saveThumbnailSkinCount(heroId, totalSlots, count) {
         try {
             let saved = {};
+
             try {
                 const data = JSON.parse(localStorage.getItem(THUMB_CACHE_KEY));
+
                 if (data && data.version === THUMB_CACHE_VERSION && data.heroes) {
                     saved = data.heroes;
                 }
@@ -206,10 +219,12 @@ function initializeHeroDetail(hero, token) {
                 version: THUMB_CACHE_VERSION,
                 heroes: saved
             }));
+
         } catch (error) {
             console.warn("Không thể lưu số skin:", error);
         }
     }
+
 
     // -------------------------------------------------
     // SERVER SPLASH ART
@@ -225,6 +240,7 @@ function initializeHeroDetail(hero, token) {
         id => `https://image.game.actozsg.com/INDIA/HI/HeroTrainingLoading/${id}.jpg`
     ];
 
+
     // -------------------------------------------------
     // 7 SERVER ICON SKIN
     // -------------------------------------------------
@@ -238,6 +254,7 @@ function initializeHeroDetail(hero, token) {
         id => `https://image.ngame.proximabeta.com/eoa/Languages/JP_Tencent_JP/image/JA/HeroHead/${id}head.jpg`,
         id => `https://image.game.actozsg.com/INDIA/HI/CDNHeroHeadPath/${id}head.jpg`
     ];
+
 
     // -------------------------------------------------
     // ID SPLASH ART NGOẠI LỆ
@@ -262,6 +279,7 @@ function initializeHeroDetail(hero, token) {
         "51400": "51400_B37"
     };
 
+
     function testArtImage(url, timeoutMs = 3500) {
         return new Promise(resolve => {
             const img = new Image();
@@ -271,16 +289,21 @@ function initializeHeroDetail(hero, token) {
 
             function finish(success) {
                 if (finished) return;
+
                 finished = true;
                 clearTimeout(timeout);
+
                 img.onload = null;
                 img.onerror = null;
+
                 if (!success) img.src = "";
+
                 resolve(success ? url : null);
             }
 
             img.onload = () => finish(true);
             img.onerror = () => finish(false);
+
             img.src = url;
         });
     }
@@ -296,12 +319,14 @@ function initializeHeroDetail(hero, token) {
             if (!isCurrent() || requestId !== mainImageRequest) return null;
             if (result) return result;
         }
+
         return null;
     }
 
     async function loadMainImage(id) {
         const requestId = ++mainImageRequest;
         const normalId = String(id);
+
         let imageUrl = null;
 
         const specialId = specialArtIds[normalId];
@@ -311,15 +336,20 @@ function initializeHeroDetail(hero, token) {
                 `https://dl.ops.kgtw.garenanow.com/CHT/HeroTrainingLoadingNew_B36/${specialId}.jpg`;
 
             imageUrl = await testArtImage(specialUrl, 3500);
+
             if (!isCurrent() || requestId !== mainImageRequest) return;
         }
 
-        if (!imageUrl) imageUrl = await findNormalArt(normalId, requestId);
+        if (!imageUrl) {
+            imageUrl = await findNormalArt(normalId, requestId);
+        }
+
         if (!isCurrent() || requestId !== mainImageRequest) return;
 
         mainImage.onerror = null;
         mainImage.src = imageUrl || "assets/image/no-splash.png";
     }
+
 
     // -------------------------------------------------
     // THÔNG TIN TƯỚNG + SPLASH ART MẶC ĐỊNH
@@ -327,12 +357,14 @@ function initializeHeroDetail(hero, token) {
 
     heroName.textContent = hero.name;
     heroIdText.textContent = `ID ${hero.id}`;
+
     mainImage.alt = `${hero.name} Splash Art`;
     mainImage.loading = "eager";
     mainImage.decoding = "async";
     mainImage.setAttribute("fetchpriority", "high");
 
     loadMainImage(`${hero.id}00`);
+
 
     // -------------------------------------------------
     // DANH SÁCH SKIN + ĐẾM THUMBNAIL
@@ -345,7 +377,9 @@ function initializeHeroDetail(hero, token) {
     let resolvedCount = 0;
     let unknownCount = 0;
 
-    skinArtCount.textContent = countableTotal > 0 ? "Đang đếm..." : "0 skin";
+    skinArtCount.textContent = countableTotal > 0
+        ? "Đang đếm..."
+        : "0 skin";
 
     function updateThumbnailCount() {
         if (!isCurrent()) return;
@@ -354,6 +388,7 @@ function initializeHeroDetail(hero, token) {
             skinArtCount.textContent = thumbnailCount > 0
                 ? `${thumbnailCount} skin · Đang đếm...`
                 : "Đang đếm...";
+
             return;
         }
 
@@ -363,11 +398,14 @@ function initializeHeroDetail(hero, token) {
         }
 
         skinArtCount.textContent = `${thumbnailCount} skin`;
+
         saveThumbnailSkinCount(hero.id, totalSlots, thumbnailCount);
     }
 
+
     function loadSkinThumb(image, thumbId) {
         const urls = skinIconServers.map(server => server(thumbId));
+
         let currentIndex = 0;
         let hadTimeout = false;
 
@@ -377,12 +415,17 @@ function initializeHeroDetail(hero, token) {
 
             function finish(result) {
                 if (finished) return;
+
                 finished = true;
                 clearTimeout(timeout);
+
                 image.onload = null;
                 image.onerror = null;
 
-                if (result !== true) image.src = "assets/image/IMG_4113.png";
+                if (result !== true) {
+                    image.src = "assets/image/IMG_4113.png";
+                }
+
                 resolve(result);
             }
 
@@ -403,6 +446,7 @@ function initializeHeroDetail(hero, token) {
 
                 image.onload = () => finish(true);
                 image.onerror = () => tryNextServer();
+
                 image.src = url;
 
                 timeout = setTimeout(() => {
@@ -415,6 +459,7 @@ function initializeHeroDetail(hero, token) {
         });
     }
 
+
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < totalSlots; i++) {
@@ -423,12 +468,17 @@ function initializeHeroDetail(hero, token) {
         const thumbId = `30${hero.id}${i}`;
 
         const card = document.createElement("button");
+
         card.className = "skin-card";
         card.type = "button";
         card.dataset.artId = artId;
-        if (i === 0) card.classList.add("active");
+
+        if (i === 0) {
+            card.classList.add("active");
+        }
 
         const img = document.createElement("img");
+
         img.className = "skin-thumb";
         img.alt = `${hero.name} Skin ${skinId}`;
         img.loading = "eager";
@@ -437,8 +487,11 @@ function initializeHeroDetail(hero, token) {
         loadSkinThumb(img, thumbId).then(found => {
             if (!isCurrent() || i === 0) return;
 
-            if (found === true) thumbnailCount++;
-            else if (found === undefined) unknownCount++;
+            if (found === true) {
+                thumbnailCount++;
+            } else if (found === undefined) {
+                unknownCount++;
+            }
 
             resolvedCount++;
             updateThumbnailCount();
@@ -450,11 +503,13 @@ function initializeHeroDetail(hero, token) {
             if (!isCurrent()) return;
 
             loadMainImage(artId);
+
             mainImage.alt = `${hero.name} Skin ${skinId}`;
 
             skinStrip.querySelectorAll(".skin-card").forEach(item => {
                 item.classList.remove("active");
             });
+
             card.classList.add("active");
         });
 
@@ -467,16 +522,19 @@ function initializeHeroDetail(hero, token) {
         saveThumbnailSkinCount(hero.id, totalSlots, 0);
     }
 
+
     // -------------------------------------------------
     // CACHE KEY THEO NGÀY
     // -------------------------------------------------
 
     function getImageCacheKey() {
         const today = new Date();
+
         return today.getFullYear()
             + String(today.getMonth() + 1).padStart(2, "0")
             + String(today.getDate()).padStart(2, "0");
     }
+
 
     // -------------------------------------------------
     // KIỂM TRA ẢNH NHIỀU SERVER SONG SONG
@@ -492,13 +550,17 @@ function initializeHeroDetail(hero, token) {
 
             function finish(result) {
                 if (finished) return;
+
                 finished = true;
                 clearTimeout(timeout);
 
                 images.forEach(img => {
                     img.onload = null;
                     img.onerror = null;
-                    if (result !== img.src) img.src = "";
+
+                    if (result !== img.src) {
+                        img.src = "";
+                    }
                 });
 
                 resolve(result);
@@ -509,15 +571,20 @@ function initializeHeroDetail(hero, token) {
                 images.push(img);
 
                 img.onload = () => finish(url);
+
                 img.onerror = () => {
                     loadedCount++;
-                    if (loadedCount === urls.length) finish(null);
+
+                    if (loadedCount === urls.length) {
+                        finish(null);
+                    }
                 };
 
                 img.src = url;
             });
         });
     }
+
 
     // -------------------------------------------------
     // SERVER NÚT TRANG PHỤC
@@ -541,26 +608,32 @@ function initializeHeroDetail(hero, token) {
         const urls = skinButtonServers.map(server =>
             server(id) + fileName + `?v=${getImageCacheKey()}`
         );
+
         return checkImageFromServers(urls);
     }
 
     function createSkinButtonImage(id, bannerUrl, componentUrls) {
         const card = document.createElement("div");
+
         card.className = "skin-button-card";
 
         const banner = document.createElement("img");
+
         banner.className = "skin-button-banner";
         banner.src = bannerUrl;
         banner.alt = `${hero.name} - Nút Trang Phục ${id}`;
         banner.loading = "lazy";
         banner.decoding = "async";
+
         card.appendChild(banner);
 
         const componentsGrid = document.createElement("div");
+
         componentsGrid.className = "skin-components-grid";
 
         skinComponentTypes.forEach((component, index) => {
             const slot = document.createElement("div");
+
             slot.className = "skin-component-slot";
             slot.title = component.name;
 
@@ -568,11 +641,13 @@ function initializeHeroDetail(hero, token) {
 
             if (componentUrl) {
                 const image = document.createElement("img");
+
                 image.className = "skin-component-image";
                 image.src = componentUrl;
                 image.alt = `${hero.name} ${id} - ${component.name}`;
                 image.loading = "lazy";
                 image.decoding = "async";
+
                 slot.appendChild(image);
             }
 
@@ -580,8 +655,10 @@ function initializeHeroDetail(hero, token) {
         });
 
         card.appendChild(componentsGrid);
+
         return card;
     }
+
 
     async function loadSkinButtons() {
         if (!isCurrent()) return;
@@ -674,9 +751,11 @@ function initializeHeroDetail(hero, token) {
 
     function createDanceCard(id, imageUrl) {
         const card = document.createElement("div");
+
         card.className = "skin-button-card dance-card";
 
         const image = document.createElement("img");
+
         image.className = "dance-icon-image";
         image.src = imageUrl;
         image.alt = `${hero.name} - Điệu nhảy ${id}`;
@@ -684,6 +763,7 @@ function initializeHeroDetail(hero, token) {
         image.decoding = "async";
 
         const label = document.createElement("p");
+
         label.className = "dance-icon-label";
         label.textContent = `${id}`;
 
@@ -691,6 +771,7 @@ function initializeHeroDetail(hero, token) {
 
         return card;
     }
+
 
     async function loadDanceIcons() {
         if (!isCurrent()) return;
@@ -721,12 +802,14 @@ function initializeHeroDetail(hero, token) {
             }
 
             const row = document.createElement("div");
+
             row.className = "dance-row";
             row.dataset.skinIndex = skinIndex;
 
             // ICON SKIN
 
             const skinIcon = document.createElement("div");
+
             skinIcon.className = "dance-skin-icon";
 
             const skinImage = document.createElement("img");
@@ -748,10 +831,12 @@ function initializeHeroDetail(hero, token) {
             // VIỀN ICON
 
             const skinFrame = document.createElement("img");
+
             skinFrame.src = "assets/image/vien-icon.png";
             skinFrame.className = "dance-skin-frame";
 
             skinIcon.append(skinImage, skinFrame);
+
             row.appendChild(skinIcon);
 
             // GIỮ THỨ TỰ SKIN
@@ -772,6 +857,7 @@ function initializeHeroDetail(hero, token) {
 
             return row;
         }
+
 
         async function worker() {
             while (
@@ -836,11 +922,155 @@ function initializeHeroDetail(hero, token) {
         ]);
     }
 
+
     setTimeout(() => {
         if (isCurrent()) loadDanceIcons();
     }, 700);
 
+
+    // =================================================
+    // PHỤ KIỆN
+    // =================================================
+
+    const skinPartIconServers = [
+        id => `https://dl.ops.kgtw.garenanow.com/CHT/SkinPartIcon/${id}_item.png`,
+        id => `https://dl.ops.kgth.garenanow.com/TH/SkinPartIconNew/${id}_item.png`,
+        id => `https://dl.ops.kgvn.garenanow.com/hok/VN/SkinPartIconNew/${id}_item.png`,
+        id => `https://dl.ops.kgid.garenanow.com/ID/client/SkinPartIcon/${id}_item.png`
+    ];
+
+
+    function checkSkinPartIcon(id) {
+        const urls = skinPartIconServers.map(server =>
+            server(id) + `?v=${getImageCacheKey()}`
+        );
+
+        return checkImageFromServers(urls);
+    }
+
+
+    function createSkinPartCard(id, imageUrl) {
+        const card = document.createElement("div");
+
+        card.className = "skin-button-card dance-card accessory-card";
+
+        const image = document.createElement("img");
+
+        image.className = "dance-icon-image";
+        image.src = imageUrl;
+        image.alt = `${hero.name} - Phụ kiện ${id}`;
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        const label = document.createElement("p");
+
+        label.className = "dance-icon-label";
+        label.textContent = id;
+
+        card.append(image, label);
+
+        return card;
+    }
+
+
+    async function loadSkinPartIcons() {
+        if (!isCurrent()) return;
+
+        const accessorySection = document.getElementById("accessorySection");
+        const accessoryGrid = document.getElementById("accessoryGrid");
+
+        if (!accessorySection || !accessoryGrid) {
+            console.warn("Không tìm thấy khu vực Phụ kiện trong HTML.");
+            return;
+        }
+
+        accessoryGrid.innerHTML = "";
+        accessorySection.hidden = true;
+
+        const accessoryIds = [];
+
+        // MỖI SKIN CÓ 3 NHÓM PHỤ KIỆN:
+        // 01-05
+        // 11-15
+        // 21-25
+
+        const accessoryGroups = [0, 10, 20];
+
+        for (let i = 0; i < totalSlots; i++) {
+            const skinNumber = String(i).padStart(2, "0");
+
+            const artId = `${hero.id}${skinNumber}`;
+
+            for (const group of accessoryGroups) {
+                for (let number = 1; number <= 5; number++) {
+                    const accessoryNumber = String(group + number)
+                        .padStart(2, "0");
+
+                    accessoryIds.push(`${artId}${accessoryNumber}`);
+                }
+            }
+        }
+
+        let currentIndex = 0;
+
+
+        async function worker() {
+            while (
+                isCurrent() &&
+                currentIndex < accessoryIds.length
+            ) {
+                const index = currentIndex++;
+                const accessoryId = accessoryIds[index];
+
+                const imageUrl = await checkSkinPartIcon(accessoryId);
+
+                if (!isCurrent()) return;
+                if (!imageUrl) continue;
+
+                const card = createSkinPartCard(
+                    accessoryId,
+                    imageUrl
+                );
+
+                card.dataset.accessoryIndex = index;
+
+                // GIỮ ĐÚNG THỨ TỰ ID PHỤ KIỆN
+
+                const nextCard = Array.from(
+                    accessoryGrid.children
+                ).find(item =>
+                    Number(item.dataset.accessoryIndex) > index
+                );
+
+                if (nextCard) {
+                    accessoryGrid.insertBefore(card, nextCard);
+                } else {
+                    accessoryGrid.appendChild(card);
+                }
+
+                accessorySection.hidden = false;
+            }
+        }
+
+
+        // CHẠY 3 WORKER SONG SONG
+
+        await Promise.all([
+            worker(),
+            worker(),
+            worker()
+        ]);
+    }
+
+
+    // KHỞI CHẠY PHỤ KIỆN SAU ĐIỆU NHẢY
+
+    setTimeout(() => {
+        if (isCurrent()) loadSkinPartIcons();
+    }, 1000);
+
 }
+
 
 // =====================================================
 // KHỞI ĐỘNG
