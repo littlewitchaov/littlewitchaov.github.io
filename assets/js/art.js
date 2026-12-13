@@ -175,7 +175,7 @@ function initializeHeroDetail(hero, token) {
     const danceSection = document.getElementById("danceSection");
     const danceGrid = document.getElementById("danceGrid");
 
-    // Xóa dữ liệu của tướng trước để không lẫn nội dung.
+    // Xóa dữ liệu của tướng trước.
 
     mainImage.onerror = null;
     mainImage.src = "";
@@ -872,19 +872,13 @@ function initializeHeroDetail(hero, token) {
                 if (!isCurrent()) return;
                 if (!imageUrl) continue;
 
-                // LẤY ID SPLASH ART
-
                 const artId = danceId.slice(0, -2);
                 const skinIndex = Math.floor(index / 5);
-
-                // LẤY HÀNG SKIN
 
                 const row = getDanceRow(
                     artId,
                     skinIndex
                 );
-
-                // TẠO CARD
 
                 const card = createDanceCard(
                     danceId,
@@ -893,8 +887,6 @@ function initializeHeroDetail(hero, token) {
 
                 card.dataset.danceIndex =
                     Number(danceId.slice(-2));
-
-                // GIỮ THỨ TỰ ĐIỆU NHẢY
 
                 const nextCard = Array.from(
                     row.querySelectorAll(".dance-card")
@@ -912,8 +904,6 @@ function initializeHeroDetail(hero, token) {
                 danceSection.hidden = false;
             }
         }
-
-        // CHẠY 3 WORKER
 
         await Promise.all([
             worker(),
@@ -973,6 +963,10 @@ function initializeHeroDetail(hero, token) {
     }
 
 
+    // =================================================
+    // PHỤ KIỆN - CHIA THEO TỪNG SKIN
+    // =================================================
+
     async function loadSkinPartIcons() {
         if (!isCurrent()) return;
 
@@ -980,29 +974,28 @@ function initializeHeroDetail(hero, token) {
         const accessoryGrid = document.getElementById("accessoryGrid");
 
         if (!accessorySection || !accessoryGrid) {
-            console.warn("Không tìm thấy khu vực Phụ kiện trong HTML.");
+            console.warn("Không tìm thấy khu vực Phụ kiện.");
             return;
         }
 
         accessoryGrid.innerHTML = "";
         accessorySection.hidden = true;
 
+        // ---------------------------------------------
+        // TẠO DANH SÁCH ID PHỤ KIỆN
+        // ---------------------------------------------
+
         const accessoryIds = [];
-
-        // MỖI SKIN CÓ 3 NHÓM PHỤ KIỆN:
-        // 01-05
-        // 11-15
-        // 21-25
-
         const accessoryGroups = [0, 10, 20];
 
         for (let i = 0; i < totalSlots; i++) {
-            const skinNumber = String(i).padStart(2, "0");
 
+            const skinNumber = String(i).padStart(2, "0");
             const artId = `${hero.id}${skinNumber}`;
 
             for (const group of accessoryGroups) {
                 for (let number = 1; number <= 5; number++) {
+
                     const accessoryNumber = String(group + number)
                         .padStart(2, "0");
 
@@ -1013,12 +1006,89 @@ function initializeHeroDetail(hero, token) {
 
         let currentIndex = 0;
 
+        const accessoryRows = new Map();
+
+        // ---------------------------------------------
+        // TẠO HÀNG SKIN
+        // ---------------------------------------------
+
+        function getAccessoryRow(artId, skinIndex) {
+
+            if (accessoryRows.has(artId)) {
+                return accessoryRows.get(artId);
+            }
+
+            const row = document.createElement("div");
+
+            row.className = "accessory-row";
+            row.dataset.skinIndex = skinIndex;
+
+            // ICON SKIN HÌNH TRÒN
+
+            const skinIcon = document.createElement("div");
+
+            skinIcon.className = "accessory-skin-icon";
+
+            const skinImage = document.createElement("img");
+
+            const heroId = artId.slice(0, -2);
+            const skinNumber = Number(artId.slice(-2));
+
+            const thumbId = `30${heroId}${skinNumber}`;
+
+            skinImage.src = skinIconServers[0](thumbId);
+            skinImage.alt = `Skin ${artId}`;
+            skinImage.loading = "lazy";
+            skinImage.decoding = "async";
+
+            skinImage.onerror = function() {
+                this.onerror = null;
+                this.src = "assets/image/IMG_4113.png";
+            };
+
+            // VIỀN ICON SKIN
+
+            const skinFrame = document.createElement("img");
+
+            skinFrame.src = "assets/image/vien-icon.png";
+            skinFrame.className = "dance-skin-frame";
+            skinFrame.alt = "";
+
+            skinIcon.append(skinImage, skinFrame);
+
+            row.appendChild(skinIcon);
+
+            // GIỮ ĐÚNG THỨ TỰ SKIN
+
+            const nextRow = Array.from(
+                accessoryGrid.children
+            ).find(item =>
+                Number(item.dataset.skinIndex) > skinIndex
+            );
+
+            if (nextRow) {
+                accessoryGrid.insertBefore(row, nextRow);
+            } else {
+                accessoryGrid.appendChild(row);
+            }
+
+            accessoryRows.set(artId, row);
+
+            return row;
+        }
+
+
+        // ---------------------------------------------
+        // QUÉT VÀ HIỂN THỊ PHỤ KIỆN
+        // ---------------------------------------------
 
         async function worker() {
+
             while (
                 isCurrent() &&
                 currentIndex < accessoryIds.length
             ) {
+
                 const index = currentIndex++;
                 const accessoryId = accessoryIds[index];
 
@@ -1027,25 +1097,46 @@ function initializeHeroDetail(hero, token) {
                 if (!isCurrent()) return;
                 if (!imageUrl) continue;
 
+                // ID SKIN
+
+                const artId = accessoryId.slice(0, -2);
+
+                // MỖI SKIN CÓ 15 ID PHỤ KIỆN
+
+                const skinIndex = Math.floor(index / 15);
+
+                // VỊ TRÍ PHỤ KIỆN TRONG HÀNG
+
+                const accessoryOrder = index % 15;
+
+                // LẤY HÀNG SKIN
+
+                const row = getAccessoryRow(
+                    artId,
+                    skinIndex
+                );
+
+                // TẠO CARD PHỤ KIỆN
+
                 const card = createSkinPartCard(
                     accessoryId,
                     imageUrl
                 );
 
-                card.dataset.accessoryIndex = index;
+                card.dataset.accessoryIndex = accessoryOrder;
 
-                // GIỮ ĐÚNG THỨ TỰ ID PHỤ KIỆN
+                // GIỮ ĐÚNG THỨ TỰ PHỤ KIỆN
 
                 const nextCard = Array.from(
-                    accessoryGrid.children
+                    row.querySelectorAll(".accessory-card")
                 ).find(item =>
-                    Number(item.dataset.accessoryIndex) > index
+                    Number(item.dataset.accessoryIndex) > accessoryOrder
                 );
 
                 if (nextCard) {
-                    accessoryGrid.insertBefore(card, nextCard);
+                    row.insertBefore(card, nextCard);
                 } else {
-                    accessoryGrid.appendChild(card);
+                    row.appendChild(card);
                 }
 
                 accessorySection.hidden = false;
@@ -1053,7 +1144,9 @@ function initializeHeroDetail(hero, token) {
         }
 
 
+        // ---------------------------------------------
         // CHẠY 3 WORKER SONG SONG
+        // ---------------------------------------------
 
         await Promise.all([
             worker(),
@@ -1063,7 +1156,7 @@ function initializeHeroDetail(hero, token) {
     }
 
 
-    // KHỞI CHẠY PHỤ KIỆN SAU ĐIỆU NHẢY
+    // KHỞI CHẠY PHỤ KIỆN
 
     setTimeout(() => {
         if (isCurrent()) loadSkinPartIcons();
