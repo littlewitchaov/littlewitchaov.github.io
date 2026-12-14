@@ -1,0 +1,2027 @@
+# LITTLE WITCH AOV - TEN SKIN
+# Dinh dang: ID_ICON | TEN_SKIN
+# Vi du: 301301 | Thich khach
+# Moi ID chi xuat hien mot lan. Cac dong bat dau bang # la ghi chu.
+
+301050 | Mặc định
+301051 | Đặc cảnh NYPD
+301052 | Trung phong cắm
+301053 | Thần thoại Hy Lạp
+301054 | Ngưu hải vương
+301055 | Bạch mao ngưu
+301056 | Tử Lôi Thần Ngưu
+301057 | Hiểm họa hỗn mang
+301058 | Trâu siêu tốc
+301059 | [ex]
+3010510 | Khiêu chiến
+3010511 | [ex]
+3010512 | [ex]
+3010513 | [ex]
+301060 | Mặc định
+301061 | Công Chúa Bướm
+301062 | Xứ sở thần tiên
+301063 | Tiệc bãi biển
+301064 | Cô tiên thỏ
+301065 | Phó văn nghệ
+301066 | Tiểu yêu nữ
+301067 | Hồ thiên nga
+301068 | Thần thoại Hy Lạp
+301069 | Thủy thủ
+3010610 | [KHÔNG TÌM THẤY TÊN]
+3010611 | Lốc xoáy kinh hoàng Tatsumaki
+3010612 | [ex][DNT]
+3010613 | Nàng tiên nổi loạn
+3010614 | [ex][DNT]
+3010615 | Tiểu hồng mai
+3010616 | [KHÔNG TÌM THẤY TÊN]
+3010617 | Quán quân
+3010618 | Kimono
+3010619 | [ex][DNT]
+3010620 | Phù thủy thời không
+3010621 | Uyên Ương mộng điệp
+3010622 | Cổ Hoàng Tiên Linh
+3010623 | [ex]
+301070 | Mặc định
+301071 | Oán linh
+301072 | [ex][DNT]
+301073 | Hiệp sĩ bí ngô
+301074 | Dung nham
+301075 | Siêu việt
+301076 | Phi thương
+301077 | Tư lệnh viễn chinh
+301078 | Hắc vô thường
+301079 | Inosuke Hashibira
+3010710 | [ex]
+3010711 | Đầu bếp Sashimi
+3010712 | Nghệ nhân đồ chơi
+3010713 | 10713
+3010714 | Kỷ Nguyên Hổ Phách
+3010715 | Đại ca đường phố
+3010716 | Lãnh chúa băng
+3010717 | [ex]
+3010718 | [ex]
+3010719 | [ex]
+301080 | Mặc định
+301081 | Tiệc bãi biển
+301082 | Phượt thủ
+301083 | Đại gia học viện
+301084 | Đại võ sư
+301085 | Thuyền trưởng râu bạc
+301086 | Bác học thiên tài
+301087 | Phù thủy Ba Tư
+301088 | [ex][DNT]
+301089 | Xích Long
+3010810 | 10810
+3010811 | PASULOL
+3010812 | Jiji
+3010813 | [ex]
+3010814 | [ex]
+3010815 | [ex]
+3010816 | [ex]
+3010817 | [ex]
+301090 | Mặc định
+301091 | Cô giáo hắc ám
+301092 | Góa phụ giả kim
+301093 | Nàng dơi tuyết
+301094 | Y tá bạo loạn
+301095 | Thiên nga đen
+301096 | Vũ hội bóng đêm
+301097 | Kimono
+301098 | Vũ điệu samba
+301099 | [ex][DNT]
+3010910 | Đánh cắp trái tim
+3010911 | Dơi hắc ám
+3010912 | A.I love you
+3010913 | Bách hoa tiên nữ
+3010914 | Phù thủy Hội họa
+3010915 | Thất Sát - Thượng Sinh
+3010916 | My Melody‘s Love
+3010917 | Momo
+3010918 | [ex]
+3010919 | Phù thủy Graffiti
+3010920 | [ex]
+3010921 | [ex]
+301100 | Mặc định
+301101 | Cô dâu hắc ám
+301102 | [ex][DNT]
+301103 | Quàng khăn đỏ
+301104 | Kim cô giáo chủ
+301105 | Siêu đầu bếp
+301106 | Vũ hội bóng đêm
+301107 | Tử Điệp
+301108 | Robot hộ lý
+301109 | Rối nước Thủy đình
+3011010 | Linh Hoa thần nữ
+3011011 | Oán nữ Tai ương
+3011012 | [ex]
+3011013 | [ex]
+3011014 | [ex]
+3011015 | [ex]
+3011016 | [ex]
+301110 | Mặc định
+301111 | Nữ hoàng pháo hoa
+301112 | Nữ đặc cảnh
+301113 | Phi công trẻ
+301114 | Mèo siêu quậy
+301115 | Tiệc bãi biển
+301116 | Phó học tập
+301117 | Thứ nguyên vệ thần
+301118 | Pháo hoa Neon
+301119 | Đặc dị
+3011110 | Vợ người ta
+3011111 | Tay súng siêu phàm
+3011112 | Huy chương vàng
+3011113 | Huyết ma thần
+3011114 | Lam tước
+3011115 | Thần Long tỷ tỷ
+3011116 | DJ Câu hồn
+3011117 | Hoa thủy tiên
+3011118 | [KHÔNG TÌM THẤY TÊN]
+3011119 | Vọng nguyệt Long Cơ
+3011120 | Nobara Kugisaki
+3011121 | Nữ quản thú
+3011122 | ECHO
+3011123 | Cloud Heaven
+3011124 | [KHÔNG TÌM THẤY TÊN]
+3011125 | [KHÔNG TÌM THẤY TÊN]
+3011126 | [KHÔNG TÌM THẤY TÊN]
+301120 | Mặc định
+301121 | Cung thủ bóng đêm
+301122 | Thế tử nguyệt tộc
+301123 | Đặc nhiệm SWAT
+301124 | Phá Vân tiễn
+301125 | Long thần soái
+301126 | Nam thần giáng sinh
+301127 | Soái ca học đường
+301128 | Thần thoại Hy Lạp
+301129 | Lục nguyệt cung
+3011210 | [ex][DNT]
+3011211 | Soái ca bãi biển
+3011212 | Vệ Binh ngân hà
+3011213 | Giao long
+3011214 | Ký giả diệu kỳ
+3011215 | Conan Edogawa
+3011216 | Thương nhân sa mạc
+3011217 | Thiên Tiễn Phán Quyết
+3011218 | [ex]
+3011219 | [ex]
+3011220 | [ex]
+3011221 | [ex]
+3011222 | [ex]
+301130 | Mặc định
+301131 | Ác mộng sinh hóa
+301132 | Quang vinh
+301133 | Quang vinh
+301134 | Quân cảnh
+301135 | [ex][DNT]
+301136 | [KHÔNG TÌM THẤY TÊN]
+301137 | Ác mộng Arcade
+301138 | Siêu cấp Pizza
+301139 | [ex][DNT]
+3011310 | [ex]
+3011311 | [ex]
+3011312 | [ex]
+3011313 | [ex]
+301140 | Mặc định
+301141 | Hộ vệ ba bích
+301142 | Người máy xanh
+301143 | Cỗ máy siêu tốc
+301144 | Hộ vệ ba bích
+301145 | Hộ vệ Carano
+301146 | Sứ Thanh Hoa
+301147 | Samurai Cơ Hóa
+301148 | Khởi Nguyên
+301149 | [ex][DNT]
+3011410 | [ex]
+3011411 | [ex]
+3011412 | [ex]
+3011413 | [ex]
+301150 | Mặc định
+301151 | Đại tư tế
+301152 | Dạ xoa vương
+301153 | Hỏa nhãn ma vương
+301154 | Kim quang thánh đồ
+301155 | [ex][DNT]
+301156 | Kim giác
+301157 | Ma thuật sĩ
+301158 | Mafia
+301159 | [ex]
+3011510 | [ex]
+3011511 | [ex]
+3011512 | [ex]
+3011513 | [ex]
+3011514 | [ex]
+301160 | Mặc định
+301161 | Xuân nữ ngổ ngáo
+301162 | Thủy thủ
+301163 | Teen nữ công nghệ
+301164 | Nữ quái nổi loạn
+301165 | Quận chúa đế chế
+301166 | Đông êm đềm
+301167 | Phượng cửu thiên
+301168 | Cẩm y vệ: Chu tước
+301169 | [ex][DNT]
+3011610 | Asuna Tia Chớp
+3011611 | Stacia
+3011612 | [ex][DNT]
+3011613 | Gánh anh đến cùng
+3011614 | Kim Ngư thần nữ
+3011615 | [ex]未命名
+3011616 | Nữ thần Khởi nguyên
+3011617 | [ex]未命名
+3011618 | Tình yêu nổi loạn
+3011619 | Rockgirl Siêu Đẳng
+3011620 | Bình Minh Tận Thế
+3011621 | Ninh Tần
+3011622 | Thỏ may mắn
+3011623 | [ex]
+3011624 | [ex]
+301170 | Mặc định
+301171 | Cựu chiến binh
+301172 | [ex][DNT]
+301173 | Thông thỏa thích
+301174 | Giáo viên thể hình
+301175 | Ông chủ KFC
+301176 | CĐV Cuồng nhiệt
+301177 | Quỷ vệ
+301178 | Chuyện của nhà nông
+301179 | [ex][DNT]
+3011710 | [ex]
+3011711 | [ex]
+3011712 | [ex]
+3011713 | [ex]
+3011714 | [ex]
+3011715 | [ex]
+301180 | Mặc định
+301181 | Nhà chiêm tinh
+301182 | Phi hành gia
+301183 | Bé gấu tuyết
+301184 | Xứ sở thần tiên
+301185 | Dạ hội
+301186 | Tiểu quỷ bí ngô
+301187 | Bé du xuân
+301188 | Quân nhạc Athanor
+301189 | Tiểu tiên tử
+3011810 | The Butterfly Mansion Girl
+3011811 | Phi hành gia
+3011812 | Eternal Sailor Chibi Moon
+3011813 | [ex]未命名
+3011814 | [ex]未命名
+3011815 | [ex]
+3011816 | Xứ sở diệu kỳ
+3011817 | Ốc quế tinh nghịch
+3011818 | Tiên Nữ Mộng Giới
+3011819 | [ex]
+3011820 | [ex]
+3011821 | [ex]
+301190 | Mặc định
+301191 | Hề cung đình
+301192 | Tiệc bánh kẹo
+301193 | Pháp sư mèo
+301194 | Nhà hóa học
+301195 | Độc toàn thân
+301196 | Quái tặc không gian
+301197 | Đèn Thần Hậu Đậu
+301198 | Doombot Huỷ diệt
+301199 | [ex][DNT]
+3011910 | [ex]
+3011911 | [ex]
+3011912 | [ex]
+3011913 | [ex]
+3011914 | [ex]
+301200 | Mặc định
+301201 | Tiểu thư đoạt hồn
+301202 | Chị đại lắm chiêu
+301203 | Tiệc bánh kẹo
+301204 | Kẹo hay ghẹo
+301205 | Lưỡi hái hoàng kim
+301206 | Đào tạo siêu sao
+301207 | Nữ thần Ai Cập
+301208 | Linh xà Yêu vũ
+301209 | [ex][DNT]
+3012010 | [ex]
+3012011 | Xích Huyết Diễm Quỷ
+3012012 | Cẩm y vệ - Kim Ô
+3012013 | Tiệc bãi biển
+3012014 | Y tá máu
+3012015 | [ex]
+3012016 | [ex]
+3012017 | [ex]
+3012018 | [ex]
+301210 | Mặc định
+301211 | Lam Hải yêu hậu
+301212 | Linh xà tư tế
+301213 | Hỏa ngọc nữ vương
+301214 | Yêu nữ săn mồi
+301215 | Chủ hôn
+301216 | Phù Quang Mạc Ảnh
+301217 | Hi Phi
+301218 | Huyết Mẫu Tà Linh
+301219 | [ex][DNT]
+3012110 | [ex]
+3012111 | [ex]
+3012112 | [ex]
+3012113 | [ex]
+3012114 | [ex]
+301230 | Mặc định
+301231 | Ác ma địa ngục
+301232 | Tiệc hóa trang
+301233 | Samurai tử sĩ
+301234 | Đại tướng Rô bốt
+301235 | Ông kẹ bí ngô
+301236 | Ác nhân vô tuyến
+301237 | Vũ hội bóng đêm
+301238 | Đại ca Mukbang
+301239 | Quỷ nhãn ma thể
+3012310 | Đao phủ Dạ Ưng
+3012311 | Đại Thiên Tu La
+3012312 | Đấu Sĩ Đoạt Thẻ
+3012313 | Bách Tướng Ma Nhân
+3012314 | [ex]
+3012315 | [ex]
+3012316 | [ex]
+3012317 | [ex]
+301240 | Mặc định
+301241 | Hỏa thuật sư
+301242 | Quang vinh
+301243 | Bắc băng vương
+301244 | Thầy tế mặt trời
+301245 | Thần mặt trời
+301246 | Nguyệt lão
+301247 | Vì sao con khóc
+301248 | [ex][DNT]
+301249 | [ex][DNT]
+3012410 | [ex]
+3012411 | [ex]
+3012412 | [ex]
+3012413 | [ex]
+3012414 | [ex]
+3012415 | [ex]
+301260 | Mặc định
+301261 | Cận vệ hoàng gia
+301262 | Quang vinh
+301263 | Tà linh hiệp sỹ
+301264 | Chiến binh cổ đại
+301265 | Đường vào tim em
+301266 | Bạch vệ chiến giáp
+301267 | Organ cổ quái
+301268 | Ngạo Hổ Hàn Đao
+301269 | Nhà vô địch
+3012610 | Cự thần Biển Mây
+3012611 | [ex]
+3012612 | [ex]
+3012613 | [ex]
+3012614 | [ex]
+3012615 | [ex]
+301270 | Mặc định
+301271 | Hoàng tử cát
+301272 | Linh hồn lữ khách
+301273 | Ghẹo hay Kẹo
+301274 | Quỷ diện lãng khách
+301275 | Quang vinh 2.0
+301276 | Giáng sinh "An lành"
+301277 | U hồn sa mạc
+301278 | Tông đồ thần miếu
+301279 | [ex][DNT]
+3012710 | [ex]
+3012711 | [ex]
+3012712 | [ex]
+3012713 | [ex]
+3012714 | [ex]
+301280 | Mặc định
+301281 | Tiệc bãi biển
+301282 | Nam vương
+301283 | Long kỵ sĩ
+301284 | Kỵ sĩ âm phủ
+301285 | Đặc nhiệm SWAT
+301286 | Tư lệnh Robot
+301287 | Hỏa long chiến thần
+301288 | Ichigo Kurosaki
+301289 | Thần ngọc
+3012810 | Vũ điệu samba
+3012811 | [ex]未命名
+3012812 | Cửu Thiên Lôi Thần
+3012813 | [ex]未命名
+3012814 | [ex]未命名
+3012815 | [ex]
+3012816 | [ex]
+3012817 | [ex]
+3012818 | [ex]
+3012819 | [ex]
+3012820 | [ex]
+301290 | Mặc định
+301291 | Tiến sĩ thiên tài
+301292 | Đoạt mệnh thương
+301293 | Quý công tử
+301294 | Dũng sĩ đồ long
+301295 | Quang vinh
+301296 | Chiến tướng mùa đông
+301297 | Kỵ sĩ tận thế
+301298 | Cẩm y vệ: Hỏa long
+301299 | [ex][DNT]
+3012910 | Thần tài
+3012911 | [ex]
+3012912 | Minh Chung Long Đế
+3012913 | Chiến Thần Vô Song
+3012914 | Đấu Sĩ Võ Đài
+3012915 | Phá ma thương
+3012916 | [ex]
+3012917 | [ex]
+3012918 | [ex]
+3012919 | [ex]
+3012920 | [ex]
+301300 | Mặc định
+301301 | Thích khách
+301302 | Ninja xanh lá
+301303 | Quái xế công nghệ
+301304 | Cấm vệ nguyệt tộc
+301305 | Kiemono
+301306 | Bạch Kiemono
+301307 | Phó kiếm đạo
+301308 | Tiệc bãi biển
+301309 | Mỵ hồ
+3013010 | Đặc công tử điệp
+3013011 | Bích Hải thánh nữ
+3013012 | Lễ hội mùa xuân
+3013013 | Thánh nữ Xiêm La
+3013014 | [ex][DNT]
+3013015 | Thứ nguyên Vệ thần
+3013016 | [ex]未命名
+3013017 | Ninja ẩm thực
+3013018 | Búp bê Mộng mị
+3013019 | Quản lý tài năng
+3013020 | [ex]
+3013021 | [ex]
+3013022 | [ex]
+3013023 | [ex]
+301310 | Mặc định
+301311 | Thợ săn tiền thưởng
+301312 | M-TP Thần tượng học đường
+301313 | Đồ thần đao
+301314 | Siêu việt
+301315 | Thiên tài sân cỏ
+301316 | Điệp viên Anubis
+301317 | Đặc dị
+301318 | Siêu việt 2.0
+301319 | Chí tôn thần kiếm
+3013110 | Dược sĩ tình yêu
+3013111 | Byakuya Kuchiki
+3013112 | Zenitsu Agatsuma
+3013113 | Thích khách sa mạc
+3013114 | S - Quang vinh
+3013115 | Huyết hỏa cuồng đồ
+3013116 | Tuyệt thế thần binh
+3013117 | Chiến binh đồ chơi
+3013118 | Thiên Luân Kiếm Thánh
+3013119 | Thần Pháo Hoa
+3013120 | [ex]
+3013121 | [ex]
+3013122 | [ex]
+3013123 | [ex]
+301320 | Mặc định
+301321 | Bạch ảnh
+301322 | Chiến binh trăng khuyết
+301323 | Ngân lang
+301324 | Tử thần vũ trụ
+301325 | Quỷ diện
+301326 | Kim ưng sát thủ
+301327 | Bạch lang
+301328 | Bạch vô thường
+301329 | Bóng người dưới trăng
+3013210 | Tu Di thánh đế
+3013211 | Mãnh hổ kim cang
+3013212 | Thống soái Dạ Ưng
+3013213 | Siêu đạo chích Kid
+3013214 | Đầu bếp Yakitori
+3013215 | Thứ nguyên vệ thần
+3013216 | [ex]
+3013217 | [ex]
+3013218 | [ex]
+3013219 | [ex]
+3013220 | [ex]
+301330 | Mặc định
+301331 | Hoàng tử quạ
+301332 | Vũ khí tối thượng
+301333 | [ex][DNT]
+301334 | Đại công tước
+301335 | [KHÔNG TÌM THẤY TÊN]
+301336 | Số 7 thần sầu
+301337 | Khiêu chiến
+301338 | Cá mập "nghiêm túc"
+301339 | Hoàng tử Băng
+3013310 | Thần tài
+3013311 | Xạ thần Kagutsuchi
+3013312 | S - Quang vinh
+3013313 | Đệ nhất thần thám
+3013314 | Thứ nguyên vệ thần
+3013315 | AW5
+3013316 | Mã Hành Vạn Lý
+3013317 | Chiến thần ẩm thực
+3013318 | [ex][DNT]
+3013319 | [ex][DNT]
+3013320 | [ex]
+3013321 | [ex]
+3013322 | [ex]
+3013323 | [ex]
+3013324 | [ex]
+3013325 | [ex]
+301340 | Mặc định
+301341 | [ex][DNT]
+301342 | Sơn tặc
+301343 | Quang vinh
+301344 | Tà linh ma tướng
+301345 | Mafia
+301346 | [ex][DNT]
+301347 | [ex][DNT]
+301348 | Cứu hộ
+301349 | VĐV trượt ván
+3013410 | Quái thần thủy vực
+3013411 | Nhà thám hiểm
+3013412 | [ex]
+3013413 | [ex]
+3013414 | [ex]
+3013415 | [ex]
+301350 | Mặc định
+301351 | Kẻ hủy diệt
+301352 | Hiệp sĩ hoàng kim
+301353 | Quang vinh
+301354 | Mật vụ
+301355 | Bác ong bay vừa
+301356 | Khoảnh khắc vinh quang
+301357 | Dũng sĩ diệt yêu
+301358 | [ex][DNT]
+301359 | [ex][DNT]
+3013510 | [ex]
+3013511 | [ex]
+3013512 | [ex]
+3013513 | [ex]
+3013514 | [ex]
+3013515 | [ex]
+301360 | Mặc định
+301361 | Nữ chúa tuyết
+301362 | Thần mặt trời
+301363 | Hồng hoa hậu
+301364 | Thiên nữ Áo dài
+301365 | Nữ hoàng khí giới
+301366 | Diva nổi loạn
+301367 | Ngược dòng thời gian
+301368 | Quý cô nhà hát
+301369 | Khải Huyền Thiên Hậu
+3013610 | Trọng tài
+3013611 | Thụy Mộc liên hoa
+3013612 | Nộ hải Thiên ngư
+3013613 | Lưỡng Nghi Long Hậu
+3013614 | Hải nữ Oán linh
+3013615 | Shuna
+3013616 | [ex]
+301370 | Mặc định
+301371 | Khúc nhạc tử vong
+301372 | Phi vụ thế kỷ
+301373 | Công tước máu
+301374 | Ô Thước đại hiệp
+301375 | Tử xà bá tước
+301376 | Megumi Fushiguro
+301377 | Cửu Sơn Tương Liễu
+301378 | Giấc mơ ngọt ngào
+301379 | [ex][DNT]
+3013710 | [ex]
+3013711 | [ex]
+3013712 | [ex]
+3013713 | [ex]
+301390 | Mặc định
+301391 | Cảnh vệ biển
+301392 | Quang vinh
+301393 | Chú lính chì
+301394 | Càn Nguyên thủ vệ
+301395 | Hung thần biển sâu
+301396 | Caesar bão tố
+301397 | [ex][DNT]
+301398 | [ex][DNT]
+301399 | [ex][DNT]
+3013910 | [ex]
+3013911 | [ex]
+3013912 | [ex]
+3013913 | [ex]
+301400 | Mặc định
+301401 | Chúa tể công lý
+301402 | Bất công lý
+301403 | [ex][DNT]
+301404 | [ex][DNT]
+301405 | [ex][DNT]
+301406 | [ex][DNT]
+301407 | [ex][DNT]
+301408 | [ex][DNT]
+301409 | [ex][DNT]
+3014010 | [ex]
+3014011 | [ex]
+3014012 | [ex]
+301410 | Mặc định
+301411 | Đọa lạc thiên sứ
+301412 | Hỏa phượng hoàng
+301413 | Phù thủy bí ngô
+301414 | Thánh quang sứ
+301415 | Hoa khôi giáng sinh
+301416 | Lạc thần
+301417 | Tinh vân sứ
+301418 | Tiệc bãi biển
+301419 | Thiên sứ công nghệ
+3014110 | Phi Thiên
+3014111 | Thứ nguyên vệ thần
+3014112 | [ex][DNT]
+3014113 | Vũ khúc hân hoan
+3014114 | Nữ vương học đường
+3014115 | Đôi cánh Nguyệt thực
+3014116 | Nữ vương học đường
+3014117 | Vũ khúc miêu ảnh
+3014118 | Thiên nữ Dạ Ưng
+3014119 | [ex]
+3014120 | Mã Đằng Cửu Thế
+3014121 | [ex]
+3014122 | [ex]
+3014123 | [ex]
+3014124 | [ex]
+3014125 | [ex]
+3014126 | [ex]
+3014127 | [ex]
+3014128 | [ex]
+3014129 | [ex]
+3014130 | [ex]
+301420 | Mặc định
+301421 | Mị muốn đi chơi
+301422 | Nghệ nhân lân
+301423 | Quý cô thủy tề
+301424 | Phó nháy nhí nhảnh
+301425 | Quà quái quỷ
+301426 | Nghiệp hỏa yêu hậu
+301427 | Băng tâm thần nữ
+301428 | Nữ quái công nghệ
+301429 | Nghệ sĩ ma mị
+3014210 | Thần phú quý
+3014211 | [ex][DNT]
+3014212 | Băng lam nữ soái
+3014213 | Nguyệt Ảnh Kiếm Tiên
+3014214 | Kuromi's Heart
+3014215 | Phù Thủy Bóng Đêm
+3014216 | 14216
+3014217 | [ex]
+3014218 | [ex]
+3014219 | [ex]
+3014220 | [ex]
+301440 | Mặc định
+301441 | Đại tù trưởng
+301442 | Lam Hải chiến nữ
+301443 | Hỏa ngọc nữ đế
+301444 | Tiệc bãi biển
+301445 | Hồng môn đường chủ
+301446 | Tư lệnh hải âu
+301447 | Nữ chiến binh
+301448 | Tà Thần Huyết Phủ
+301449 | [ex][DNT]
+3014410 | Hoa hồng đỏ tươi
+3014411 | Thần chiến tranh
+3014412 | Shion
+3014413 | Huyết Nộ Cấm Vệ
+3014414 | [ex]
+3014415 | [ex]
+3014416 | [ex]
+3014417 | [ex]
+301460 | Mặc định
+301461 | Lốc địa ngục
+301462 | Dung nham
+301463 | Cựu thần thiên hà
+301464 | Diệt nguyệt tử sĩ
+301465 | Thần Mộng Mị
+301466 | Phong thần Tu La
+301467 | [ex][DNT]
+301468 | [ex][DNT]
+301469 | [ex][DNT]
+3014610 | Quái xế
+3014611 | Con quay gió
+3014612 | Siêu việt
+3014613 | Bậc Thầy Sushi
+3014614 | [ex]
+3014615 | [ex]
+3014616 | [ex]
+301480 | Mặc định
+301481 | Không tặc
+301482 | Băng hỏa long sư
+301483 | Phi cơ F1
+301484 | Ma độc huyết long
+301485 | Bù nhìn xứ Athanor
+301486 | [ex][DNT]
+301487 | [ex][DNT]
+301488 | [ex][DNT]
+301489 | [ex][DNT]
+3014810 | [ex]
+3014811 | [ex]
+3014812 | [ex]
+3014813 | [ex]
+301490 | Mặc định
+301491 | Thiên sứ hủy diệt
+301492 | Trung vệ thép
+301493 | Kim sí điểu
+301494 | Ma sứ tận thế
+301495 | Tổng lãnh tinh hệ
+301496 | Thần thoại Hy Lạp
+301497 | [ex][DNT]
+301498 | Shipper bánh mỳ
+301499 | Hóa thân Tengu
+3014910 | Tay trống ngang tàng
+3014911 | Cấm vệ
+3014912 | Đại chiến đỉnh cao
+3014913 | [ex]
+3014914 | [ex]
+3014915 | [ex]
+3014916 | [ex]
+3014917 | [ex]
+301500 | Mặc định
+301501 | Chiến binh hỏa ngục
+301502 | Quân đoàn địa ngục
+301503 | Bboy công nghệ
+301504 | Siêu việt
+301505 | Khiêu chiến
+301506 | Quán quân
+301507 | Lôi quang sứ
+301508 | Tiệc bãi biển
+301509 | Thứ nguyên vệ thần
+3015010 | [ex][DNT]
+3015011 | [ex][DNT]
+3015012 | Killua
+3015013 | Quỷ thương Liệp đế
+3015014 | Producer Tia chớp
+3015015 | Bạch Diện chiến thương
+3015016 | Levi
+3015017 | Đô Thị Truyền Kỳ
+3015018 | Thiên Lãng Thủy Thần
+3015019 | [ex]
+3015020 | [ex]
+3015021 | [ex]
+3015022 | [ex]
+301520 | Mặc định
+301521 | Nữ vương anh đào
+301522 | Tiệc bãi biển
+301523 | Nữ y tá
+301524 | WaVe
+301525 | Hoa hậu
+301526 | Phù thủy bí ngô
+301527 | Vũ điệu Nghê Thường
+301528 | Tà linh pháp trượng
+301529 | Mèo công nghệ
+3015210 | Thần ngọc
+3015211 | Thất Tịch tiên tử
+3015212 | Eternal Sailor Moon
+3015213 | Mối tình đầu
+3015214 | [ex][DNT]
+3015215 | [ex][DNT]
+3015216 | Tuế Hàn Đỗ Quyên
+3015217 | Nhật Nguyệt Thánh Linh
+3015218 | Nữ hoàng âm nhạc
+3015219 | [ex]
+3015220 | [ex]
+3015221 | [ex]
+301530 | Mặc định
+301531 | Đôi cánh đại dương
+301532 | Dơi địa ngục
+301533 | Người dơi
+301534 | Chiến binh kim quang
+301535 | Thiếu chủ bóng đêm
+301536 | Thợ săn chính nghĩa
+301537 | [ex][DNT]
+301538 | [ex][DNT]
+301539 | [ex][DNT]
+301540 | Mặc định
+301541 | Khuyên bạc
+301542 | Thỏ may mắn
+301543 | Chiến binh nguyệt tộc
+301544 | Hoạt náo viên
+301545 | Nữ hoàng thể thao
+301546 | Dạ nguyệt thánh nữ
+301547 | Giảng viên tình ái
+301548 | Nữ cướp biển
+301549 | WaVe
+3015410 | Vũ điệu Giáng Sinh
+3015411 | [ex]
+3015412 | Huyền Cửu Thiên
+3015413 | Trấn Yêu Thần Lộc
+3015414 | Thần Sứ kiều diễm
+3015415 | Hoa tiêu Mộng giới
+3015416 | [ex]
+3015417 | [ex]
+3015418 | [ex]
+3015419 | [ex]
+3015420 | [ex]
+301560 | Mặc định
+301561 | Thiếu niên hắc ám
+301562 | Quang vinh
+301563 | Quỷ soái nguyệt tộc
+301564 | Siêu sao bóng rổ
+301565 | Xứ sở thần tiên
+301566 | Tư lệnh viễn chinh
+301567 | Âm dương sư
+301568 | Ảo thuật gia
+301569 | Thống lĩnh hỗn mang
+3015610 | Mật vụ thần thám
+3015611 | HLV bất bại
+3015612 | Ác nhân đồ chơi
+3015613 | [ex]
+3015614 | S - Quang vinh
+3015615 | [ex]
+3015616 | [ex]
+3015617 | [ex]
+3015618 | [ex]
+3015619 | [ex]
+301570 | Mặc định
+301571 | [ex][DNT]
+301572 | Đại tù trưởng
+301573 | Băng quyền quán quân
+301574 | Chiến thần Muay Thái
+301575 | Siêu việt
+301576 | Siêu cấp tin tặc
+301577 | Saitama Cosplay
+301578 | Mãnh lôi thần quyền
+301579 | MC võ đài
+3015710 | Bão vũ Cuồng lôi
+3015711 | Gon
+3015712 | Lễ hội té nước
+3015713 | [ex]
+3015714 | Đại chiến bùng nổ
+3015715 | [ex]
+3015716 | [ex]
+3015717 | [ex]
+3015718 | [ex]
+3015719 | [ex]
+3015720 | [ex]
+301590 | Mặc định
+301591 | Hoa tiêu đại dương
+301592 | Môn đồ tập sự
+301593 | Nhật Ký Tình Yêu
+301594 | Huyễn Ngọc Nhân Ngư
+301595 | Mã Khởi Thiên Ca
+301596 | [KHÔNG TÌM THẤY TÊN]
+301597 | [KHÔNG TÌM THẤY TÊN]
+301598 | [KHÔNG TÌM THẤY TÊN]
+301599 | [KHÔNG TÌM THẤY TÊN]
+301620 | Mặc định
+301621 | Bọ cánh bạc
+301622 | Yêu trùng cổ mộ
+301623 | ST.L-162
+301624 | Bọ cánh cam
+301625 | Tử trùng DDos
+301626 | Bọ hoàng kim
+301627 | Bọ siêu tốc
+301628 | [ex][DNT]
+301629 | [ex][DNT]
+3016210 | [ex]
+3016211 | [ex]
+3016212 | [ex]
+3016213 | [ex]
+3016214 | [ex]
+3016215 | [ex]
+301630 | Mặc định
+301631 | Thợ săn tiền thưởng
+301632 | Đại tướng nguyệt tộc
+301633 | Thanh long bang chủ
+301634 | Samurai huyền thoại
+301635 | Dạ hội
+301636 | Chiến binh Cyborg
+301637 | Ultraman
+301638 | Đặc nhiệm Giáng sinh
+301639 | Khiêu chiến
+3016310 | Ailing Samurai
+3016311 | Maple Frost
+3016312 | [ex]
+3016313 | Thống lãnh quỷ binh
+3016314 | Bá Tước Rừng Đen
+3016315 | [ex]
+3016316 | [ex]
+3016317 | [ex]
+3016318 | [ex]
+3016319 | [ex]
+301660 | Mặc định
+301661 | Hoàng kim cốt
+301662 | Lãnh chúa xương
+301663 | Si tình kiếm
+301664 | Siêu sao Cricket
+301665 | Đặc cảnh băng lôi
+301666 | Hiệp sĩ trăng khuyết
+301667 | Siêu việt
+301668 | Crescent General
+301669 | Tôn Hổ vô song
+3016610 | Hoàng tử Okka
+3016611 | Băng lam kiếm vệ
+3016612 | Pompompurin‘s Oath
+3016613 | Thần Tướng Tróc Quỷ
+3016614 | [ex][DNT]
+3016615 | [ex]
+3016616 | [ex]
+3016617 | [ex]
+3016618 | [ex]
+3016619 | [ex]
+3016620 | [ex]
+301670 | Mặc định
+301671 | Đạo tặc
+301672 | Hỏa nhãn kim tinh
+301673 | Siêu việt
+301674 | Ngộ khá trẩu
+301675 | Siêu việt 2.0
+301676 | Đặc vụ băng hầu
+301677 | Nhóc tì bá đạo
+301678 | Tề Thiên ma hầu
+301679 | Cổ thần Ai Cập
+3016710 | Tân niên Võ thần
+3016711 | Thần Giáp Xích Diễm
+3016712 | Tề Thiên Võ Thánh
+3016713 | Đại náo văn phòng
+3016714 | [ex]未命名
+3016715 | [ex]
+3016716 | [ex]
+3016717 | [ex]
+3016718 | [ex]
+3016719 | [ex]
+3016720 | [ex]
+301680 | Mặc định
+301681 | Dung nham
+301682 | Dung nham
+301683 | Cự thần viễn cổ
+301684 | Máy đào khoáng
+301685 | Vệ binh hỏa diệm
+301686 | Golem thảo nguyên
+301687 | Tóm được ngươi rồi
+301688 | [ex][DNT]
+301689 | [ex][DNT]
+3016810 | [ex]
+3016811 | [ex]
+3016812 | [ex]
+3016813 | [ex]
+3016814 | [ex]
+301690 | Mặc định
+301691 | Thỏ thợ mỏ
+301692 | Chú thỏ ngọc
+301693 | Xứ sở thần tiên
+301694 | Thỏ nhồi bông
+301695 | Giấc mơ trưa
+301696 | Lẩu chua cay
+301697 | Sứ giả thiên giới
+301698 | 16908
+301699 | "Siêu Cấp Tối Thượng"
+3016910 | Linh Hoa đạo sĩ
+3016911 | Thỏ săn Ác mộng
+3016912 | Cam siêu quậy
+3016913 | Chuyên Gia Đổi Thẻ
+3016914 | [ex]
+3016915 | [ex]
+3016916 | [ex]
+3016917 | [ex]
+301700 | Mặc định
+301701 | Anh thợ điện
+301702 | Lính cứu hỏa
+301703 | Binh nhì
+301704 | [ex][DNT]
+301705 | Thợ cắt cáp
+301706 | [ex][DNT]
+301707 | [ex][DNT]
+301708 | [ex][DNT]
+301709 | [ex][DNT]
+3017010 | [ex]
+3017011 | [ex]
+3017012 | [ex]
+3017013 | [ex]
+301710 | Mặc định
+301711 | Thợ sửa cáp
+301712 | Cá cắn cáp
+301713 | Đại sư sushi
+301714 | Tiệc bãi biển
+301715 | [ex][DNT]
+301716 | Bách tướng Lão tam
+301717 | Caesar bão tố
+301718 | Eren Jaegar
+301719 | [ex][DNT]
+3017110 | [ex]
+3017111 | [ex]
+3017112 | [ex]
+3017113 | [ex]
+3017114 | [ex]
+301730 | Mặc định
+301731 | Nhà thám hiểm
+301732 | Đội đặc nhiệm
+301733 | Tiệc bánh kẹo
+301734 | Tuần lộc láu lỉnh
+301735 | Phi hành gia
+301736 | Tay đua F1
+301737 | Shipper Siêu thanh
+301738 | Phi hồ ẩn sĩ
+301739 | Phong tranh thám xuân
+3017310 | Rối Gỗ Tinh Quái
+3017311 | Cáo chiêu tài
+3017312 | Sứ giả may mắn
+3017313 | [ex]
+3017314 | [ex]
+3017315 | [ex]
+3017316 | [ex]
+3017317 | [ex]
+301740 | Mặc định
+301741 | Trò đùa tử vong
+301742 | Vua hề
+301743 | Gã hề
+301744 | Đêm kinh hoàng
+301745 | Đạo tặc tử quang
+301746 | Streamer bí ẩn
+301747 | Dạ Xoa thiếu chủ
+301748 | Siêu trùm phản diện
+301749 | 17409
+3017410 | Đại chiến đỉnh cao
+3017411 | 17411
+3017412 | 17412
+301750 | Mặc định
+301751 | Thuyền trưởng râu đỏ
+301752 | Khô lâu đại tướng
+301753 | Chàng gấu tuyết
+301754 | Đi vào lòng đất
+301755 | Mèo "Thần tài"
+301756 | Sumo
+301757 | Tiệc bãi biển
+301758 | Màu cờ sắc áo
+301759 | Vũ điệu Samba
+3017510 | Cỗ xe tăng
+3017511 | [ex][DNT]
+3017512 | Cận vệ Mafia
+3017513 | [ex][DNT]
+3017514 | [ex][DNT]
+3017515 | [ex]
+3017516 | [ex]
+3017517 | Thần ẩm thực
+3017518 | Thủ vệ Dạ Ưng
+3017519 | Ngũ Cốc Phong Đăng
+3017520 | [ex]
+301770 | Mặc định
+301771 | Thám tử tư
+301772 | Quang thánh tiễn
+301773 | Quang vinh
+301774 | Nữ vương pháo hoa
+301775 | Dạ tiệc
+301776 | Đồng phục Shihakusho
+301777 | [ex][DNT]
+301778 | Đặc vụ thần thám
+301779 | Linh Hoa tiễn
+3017710 | [ex]
+3017711 | [ex]
+3017712 | [ex]
+3017713 | [ex]
+3017714 | [ex]
+3017715 | [ex]
+3017716 | [ex]
+301800 | Mặc định
+301801 | Hiệp sĩ nhí
+301802 | Găng tay vàng
+301803 | Quang vinh
+301804 | Thần đồng sinh hóa
+301805 | Thần thoại Hy Lạp
+301806 | Tiểu King Kong
+301807 | Chuyên gia đập hộp
+301808 | "Không trêu bạn"
+301809 | Trà chanh
+3018010 | Người đưa thư
+3018011 | [ex]
+3018012 | [ex]
+3018013 | [ex]
+3018014 | [ex]
+3018015 | [ex]
+3018016 | [ex]
+3018017 | [ex]
+301840 | Mặc định
+301841 | Cảnh vệ rừng
+301842 | Nghìn lẻ một đêm
+301843 | Ngủ trong rừng
+301844 | Hotgirl Trà sữa
+301845 | Hồng liên tiên tử
+301846 | Xứ sở diệu kỳ
+301847 | Cổ tích Biển xanh
+301848 | Bé hoa xuân
+301849 | Trợ lý nghệ sĩ
+3018410 | Thủy triều thánh âm
+3018411 | [ex]
+3018412 | [ex]
+3018413 | [ex]
+3018414 | [ex]
+3018415 | [ex]
+301860 | Mặc định
+301861 | Xiếc cung đình
+301862 | Mặc định
+301863 | Tay đua Siêu Tốc
+301864 | Thần thoại Hy Lạp
+301865 | Thịt xiên nướng
+301866 | Tanuki chiêu tài
+301867 | [ex][DNT]
+301868 | [ex][DNT]
+301869 | Lẩu nấm
+3018610 | Giấc mơ ngọt ngào
+3018611 | Fan cuồng Esports
+3018612 | [ex]
+3018613 | [ex]
+3018614 | [ex]
+3018615 | [ex]
+3018616 | [ex]
+301870 | Mặc định
+301871 | Thú vệ cổ mộ
+301872 | Vũ khúc long hổ
+301873 | Linh tượng vu nữ
+301874 | Vũ khúc thần sứ
+301875 | Thỏ may mắn
+301876 | Nữ hoàng gấu xám
+301877 | [ex][DNT]
+301878 | Quản lý tài năng
+301879 | Bạn muốn hẹn hò?
+3018710 | [ex]
+3018711 | [ex]
+3018712 | Thần phong Thống lĩnh
+3018713 | Thần tượng nhạc rock
+3018714 | Ký Ức Đại Dương
+3018715 | Chị đại Gangster
+3018716 | [ex]
+3018717 | [ex]
+3018718 | [ex]
+3018719 | [ex]
+301890 | Mặc định
+301891 | Cún siêu quậy
+301892 | Đội đặc nhiệm
+301893 | Nghệ sĩ đường phố
+301894 | [ex][DNT]
+301895 | Trưởng lão
+301896 | Cursed Corpse
+301897 | Thám tử tư
+301898 | Tiến sĩ tắc kè
+301899 | [ex][DNT]
+3018910 | [ex]
+3018911 | [ex]
+3018912 | [ex]
+3018913 | [ex]
+301900 | Mặc định
+301901 | Nhà thám hiểm
+301902 | Tân thần thiên hà
+301903 | Phù thủy kiến tạo
+301904 | Đông êm đềm
+301905 | Phó kỷ luật
+301906 | Tân thần hoàng kim
+301907 | Chí tôn kiếm tiên
+301908 | Dạ hội
+301909 | Thần sứ STL-79
+3019010 | Hỏa thần long tộc
+3019011 | Đại úy Athanor
+3019012 | Tân niên vệ thần
+3019013 | Tiêu Dao Vũ Thần
+3019014 | Giám thị sấm sét
+3019015 | Satoru Gojo
+3019016 | Thiên Cơ Bạch Trạch
+3019017 | [ex]
+3019018 | [ex]
+3019019 | [ex]
+3019020 | [ex]
+3019021 | [ex]
+3019022 | [ex]
+301910 | Mặc định
+301911 | Sứ giả vũ trụ
+301912 | Công chúa hỏa long
+301913 | Tuần lộc đáng yêu
+301914 | Vẹt cầu vồng
+301915 | Sứ giả quang minh
+301916 | Quang vinh
+301917 | [ex][DNT]
+301918 | Thụy mộc Thanh long
+301919 | Linh Sứ Thời không
+3019110 | Mèo hầu gái
+3019111 | Hẹn Ước Tình Yêu
+3019112 | 19112
+3019113 | [ex]
+3019114 | [ex]
+3019115 | [ex]
+3019116 | [ex]
+301920 | Mặc định
+301921 | Nữ cao bồi
+301922 | Đếm cừu
+301923 | S - Quang vinh
+301924 | Tâm hồn trà sữa
+301925 | Băng lam pháo thủ
+301926 | Vịt lướt bọt biển
+301927 | Ảo thuật gia
+301928 | [ex][DNT]
+301929 | [ex][DNT]
+3019210 | [ex]
+3019211 | [ex]
+3019212 | [ex]
+301930 | Sát thủ lưu vong
+301931 | Đặc cảnh NYPD
+301932 | Đặc công Nhện đỏ
+301933 | Thư ký
+301934 | Thỏ may mắn
+301935 | Võ thần thiên hà
+301936 | Hội ám hoàng
+301937 | Nữ đội trưởng
+301938 | [ex][DNT]
+301939 | [ex][DNT]
+3019310 | Khủng long xanh
+3019311 | [ex]
+3019312 | Thám tử trung học
+3019313 | [ex]
+3019314 | [ex]
+3019315 | [ex]
+3019316 | [ex]
+3019317 | [ex]
+301940 | Mặc định
+301941 | [ex][DNT]
+301942 | [ex][DNT]
+301943 | [ex][DNT]
+301944 | [ex][DNT]
+301945 | [ex][DNT]
+301946 | [ex][DNT]
+301947 | [ex][DNT]
+301948 | [ex][DNT]
+301949 | [ex][DNT]
+301950 | Mặc định
+301951 | Phẩm chất quý tộc
+301952 | Chiến binh trăng khuyết
+301953 | Thần thoại Hy Lạp
+301954 | Nhà leo núi
+301955 | Hồng hạc thị vệ
+301956 | Sát quỷ đoàn
+301957 | [ex][DNT]
+301958 | Kurapika
+301959 | Sát thần Bạch Hổ
+3019510 | Cá heo bảnh chọe
+3019511 | Shinobi Đoạt mệnh
+3019512 | [ex]
+3019513 | [ex]
+3019514 | [ex]
+3019515 | [ex]
+3019516 | [ex]
+301960 | Đôi cánh tự do
+301961 | Cảnh vệ thảo nguyên
+301962 | Mafia
+301963 | Guitar tình ái
+301964 | Chiến binh bóng tối
+301965 | Sứ giả tận thế
+301966 | Tuyết ưng
+301967 | Xạ thủ tinh linh
+301968 | [ex][DNT]
+301969 | Trấn Thiên phi hồ
+3019610 | [ex]
+3019611 | Hỏa diệm Chu Tước
+3019612 | Tuyệt ảnh
+3019613 | DJ <Siêu Đẳng>
+3019614 | Xạ Thần Mộng Giới
+3019615 | [ex]
+3019616 | [ex]
+3019617 | [ex]
+3019618 | [ex]
+3019619 | [ex]
+301990 | Mặc định
+301991 | Soái tặc
+301992 | Phi vụ thế kỷ
+301993 | Học viện Carano
+301994 | Siêu thám tử
+301995 | Chú ong bay cao
+301996 | Tuxedo Mask
+301997 | Uyên Ương mộng điệp
+301998 | Mộng Giới Thần Chủ
+301999 | S - Quang vinh
+3019910 | Lãnh Chúa Độc Hành
+3019911 | [ex]
+3019912 | [ex]
+3019913 | [ex]
+3019914 | [ex]
+3019915 | [ex]
+302060 | Mặc định
+302061 | Hexsword
+302062 | [KHÔNG TÌM THẤY TÊN]
+302063 | [KHÔNG TÌM THẤY TÊN]
+302064 | [KHÔNG TÌM THẤY TÊN]
+302065 | [KHÔNG TÌM THẤY TÊN]
+302066 | [KHÔNG TÌM THẤY TÊN]
+302067 | [KHÔNG TÌM THẤY TÊN]
+302068 | [KHÔNG TÌM THẤY TÊN]
+302069 | [KHÔNG TÌM THẤY TÊN]
+305010 | Mặc định
+305011 | Cảnh vệ rừng
+305012 | Giám thị thân thiện
+305013 | Chung tình tiễn
+305014 | Thánh nữ mật hội
+305015 | Thần sứ F.E.E-X1
+305016 | Cẩm y vệ: Phi ưng
+305017 | Dạ hội
+305018 | Thứ nguyên vệ thần
+305019 | [KHÔNG TÌM THẤY TÊN]
+3050110 | Công chúa mộng mơ
+3050111 | Vũ khúc yêu hồ
+3050112 | Tân niên vệ thần
+3050113 | Nghìn lẻ một đêm
+3050114 | Quang vinh
+3050115 | Bách hoa tiên nữ
+3050116 | Ô Thước tiên nữ
+3050117 | Thiên Vũ Thần Long
+3050118 | Jujutsu Socerer
+3050119 | Lân Quang Thánh Điệu
+3050120 | Kỷ Nguyên Hổ Phách
+3050121 | Tiệc bãi biển
+3050122 | S - Quang Vinh
+3050123 | [ex]
+3050124 | [ex]
+3050125 | [ex]
+305020 | Mặc định
+305021 | Bạch kiếm tiểu thư
+305022 | Siêu sao bóng chày
+305023 | Tổ trưởng học đường
+305024 | Thần thoại Hy Lạp
+305025 | Nữ tổng tài
+305026 | Thần trí tuệ
+305027 | Xứ sở diệu kỳ
+305028 | Hoa anh đào
+305029 | Nữ thuyền trưởng
+3050210 | Tiệc bãi biển
+3050211 | Nữ Hoàng Bất Bại
+3050212 | [ex]
+3050213 | [ex]
+3050214 | [ex]
+3050215 | [ex]
+3050216 | [ex]
+305030 | Mặc định
+305031 | Zuka
+305032 | Đại phú ông
+305033 | Giáo sư sừng sỏ
+305034 | Phát tài
+305035 | [KHÔNG TÌM THẤY TÊN]
+305036 | Diệt nguyệt nguyên soái
+305037 | Đầu bếp hoàng cung
+305038 | Mãnh hổ
+305039 | Rapper Big Panda
+3050310 | Ngư ông đắc lợi
+3050311 | Xích Hùng Chiến Giáp
+3050312 | [ex]
+3050313 | Mafia
+3050314 | [ex]
+3050315 | [ex]
+3050316 | [ex]
+3050317 | [ex]
+3050318 | [ex]
+3050319 | [ex]
+305040 | Mặc định
+305041 | Thế chiến
+305042 | [ex][DNT]
+305043 | [ex][DNT]
+305044 | [ex][DNT]
+305045 | [ex][DNT]
+305046 | [ex][DNT]
+305047 | [ex][DNT]
+305048 | [ex][DNT]
+305049 | [ex][DNT]
+305050 | Mặc định
+305051 | Chú thợ ống nước
+305052 | Liệt hỏa dung nham
+305053 | Thần thoại Hy Lạp
+305054 | Thế giới kẹo ngọt
+305055 | Đồ chơi
+305056 | Sói Quàng Khăn Đỏ
+305057 | Thẩm Phán Lời Thề
+305058 | [ex][DNT]
+305059 | [ex][DNT]
+3050510 | [ex]
+3050511 | [ex]
+3050512 | [ex]
+3050513 | [ex]
+3050514 | [ex]
+3050515 | [ex]
+305060 | Mặc định
+305061 | Sĩ quan viễn chinh
+305062 | Ám tử đao
+305063 | Quỷ nguyệt tướng
+305064 | Đao phủ tận thế
+305065 | Chiến binh trăng khuyết
+305066 | Thuyền trưởng hải tặc
+305067 | Nhạc sĩ huyền thoại
+305068 | Quái Kiệt Guitar
+305069 | [ex][DNT]
+3050610 | Huyết ảnh Tà thần
+3050611 | Chiến xa hắc ám
+3050612 | Chiến xa quang minh
+3050613 | Liệt Hỏa Thiên Cang
+3050614 | Thủy triều thịnh nộ
+3050615 | [ex]
+3050616 | [ex]
+3050617 | [ex]
+3050618 | [ex]
+3050619 | [ex]
+305070 | Mặc định
+305071 | Tia chớp tương lai
+305072 | [ex][DNT]
+305073 | [ex][DNT]
+305074 | [ex][DNT]
+305075 | [ex][DNT]
+305076 | [ex][DNT]
+305077 | [ex][DNT]
+305078 | [ex][DNT]
+305079 | [ex][DNT]
+305080 | Mặc định
+305081 | Hải tặc nhí
+305082 | Thỏ siêu quậy
+305083 | Ếch nhồi bông
+305084 | [ex]未命名
+305085 | Máy phát quà
+305086 | Rồng đi bộ
+305087 | Cô bé bút chì
+305088 | Bé hề
+305089 | Tiểu Ronin
+3050810 | Hành trình kỳ ảo
+3050811 | Te Tò He
+3050812 | [ex]
+3050813 | [ex]
+3050814 | [ex]
+3050815 | [ex]
+3050816 | [ex]
+3050817 | [ex]
+305090 | Mặc định
+305091 | Hạt trưởng kiểm lâm
+305092 | Chiến binh lục bảo
+305093 | Động cơ vĩnh cửu
+305094 | Mộc quỷ
+305095 | Titan Băng giá
+305096 | Candy Bear
+305097 | Đại Thụ Âm Nhạc
+305098 | [ex][DNT]
+305099 | [ex][DNT]
+3050910 | [ex]
+3050911 | [ex]
+3050912 | [ex]
+3050913 | [ex]
+3050914 | [ex]
+3050915 | [ex]
+3050916 | [ex]
+305100 | Mặc định
+305101 | Hồ quý phi
+305102 | Thần tượng âm nhạc
+305103 | Nguyệt mị ly
+305104 | Tiểu thơ anh đào
+305105 | Tân nguyệt mị ly
+305106 | Nữ thần F1
+305107 | Tiệc bãi biển
+305108 | Thủy thủ hồ ly
+305109 | WaVe
+3051010 | [ex][DNT]
+3051011 | [ex][DNT]
+3051012 | [ex][DNT]
+3051013 | Lưu thủy Thần long
+3051014 | Thần hổ Xiêm La
+3051015 | Ma Pháp Tối Thượng
+3051016 | [ex]
+3051017 | [ex]
+3051018 | [ex]
+3051019 | [ex]
+305110 | Mặc định
+305111 | Tân thủy thủ
+305112 | Cao bồi
+305113 | Quang vinh
+305114 | Mèo đi mưa
+305115 | Chiến binh hải tộc
+305116 | [ex][DNT]
+305117 | [ex][DNT]
+305118 | Gà mờ
+305119 | Giao long
+3051110 | Sushi Master
+3051111 | Thủy triều phá lãng
+3051112 | [ex]
+3051113 | [ex]
+3051114 | [ex]
+305120 | Mặc định
+305121 | Pháo thủ tuộc neo
+305122 | Biệt đội siêu hùng
+305123 | Cuồng tặc
+305124 | Thợ cơ khí
+305125 | [ex][DNT]
+305126 | [ex][DNT]
+305127 | Cảnh sát trưởng
+305128 | Bách tướng Lão đại
+305129 | Thánh Vệ
+305130 | Mặc định
+305131 | Tư lệnh viễn chinh
+305132 | Sứ giả tinh hệ
+305133 | Thần mặt trời
+305134 | Khiêu chiến
+305135 | Tác gia đương đại
+305136 | Chí tôn Tà phượng
+305137 | Xích Huyết Bá Tước
+305138 | Idol Giáng Sinh
+305139 | [ex][DNT]
+305140 | Mặc định
+305141 | Thám tử tập sự
+305142 | Kèn ái tình
+305143 | Hầu gái
+305144 | Tiệc bánh kẹo
+305145 | Cháy phố
+305146 | Lễ hội hoa
+305147 | [ex][DNT]
+305148 | Hỏa thuật sư
+305149 | "Bạch Tuyết" Kỳ Lạ
+3051410 | Đông Ấm Áp
+305150 | Mặc định
+305151 | Bá tước
+305152 | Thống soái kháng chiến
+305153 | Dạ hội
+305154 | Thần kiếm Susanoo
+305155 | Quang vinh 2.0
+305156 | Nguyệt loan đao
+305157 | [ex][DNT]
+305158 | Cứu hộ
+305159 | Tổng Lãnh thiên thần
+305180 | Mặc định
+305181 | Trưởng ngoại khoa
+305182 | Đặc công mãng xà
+305183 | Thống soái đế chế
+305184 | Huyết thủ nguyệt tộc
+305185 | Sao đỏ học đường
+305186 | Tà linh ma đao
+305187 | Hoàng kim soái vương
+305188 | Nghịch Thiên long đế
+305189 | Người gác đền
+3051810 | Giám đốc âm nhạc
+3051811 | [ex]
+3051812 | Huyết phong
+3051813 | Đảo thiên đường
+3051814 | Thẩm phán Trăng khuyết
+305190 | Mặc định
+305191 | Nữ quản ga
+305192 | Xứ sở thần tiên
+305193 | Thần tượng âm nhạc
+305194 | Tiệc bãi biển
+305195 | Phi hành gia
+305196 | Vân Mộng tiên tử
+305197 | Nữ sinh Trung học
+305198 | Chị ong bay thấp
+305199 | Tiên tri tập sự
+3051910 | [ex]
+3051911 | Băng kỳ lâm
+3051912 | Doombot Thơ ngây
+3051913 | Thiên sứ may mắn
+3051914 | [ex]
+305200 | Mặc định
+305201 | Đạo tặc
+305202 | Gián điệp tinh hệ
+305203 | Thần thoại Hy Lạp
+305204 | Chị đại học đường
+305205 | [ex][DNT]
+305206 | Thuỷ thần kiều diễm
+305207 | Kimono
+305208 | Phù thủy trang điểm
+305209 | Tiệc bãi biển
+3052010 | Men Lam Hồn Gốm
+3052011 | Lưu Ly Long Mẫu
+3052012 | Vũ điệu dân gian
+3052013 | Thỏ may mắn
+3052014 | Idol Giáng Sinh
+3052015 | Hoa Khôi Khán Đài
+3052016 | ECHO
+305210 | Mặc định
+305211 | Vũ kiếm sư
+305212 | Giám sát tinh Hệ
+305213 | Kiếm sĩ Olympic
+305214 | Thần thoại Hy Lạp
+305215 | Seven
+305216 | Tà long kiếm sĩ
+305217 | Xứ sở thần tiên
+305218 | Bá vương Âm nhạc
+305219 | [ex][DNT]
+3052110 | Hisoka
+3052111 | Hỏa diệm Thần long
+3052112 | S - Quang vinh
+3052113 | Kỷ Nguyên Hổ Phách
+3052114 | Quán Quân
+3052115 | [KHÔNG TÌM THẤY TÊN]
+305220 | Mặc định
+305221 | Vượt ngục
+305222 | Diệt nguyệt tiên phong
+305223 | Đêm ác mộng
+305224 | Genos
+305225 | Huyết thủ Tu La
+305226 | [ex][DNT]
+305227 | Stream đến bao giờ
+305228 | Sát thủ Mafia
+305229 | Dị nhân tinh hệ
+3052210 | Dũng Sĩ Pixel
+3052211 | [KHÔNG TÌM THẤY TÊN]
+3052212 | [KHÔNG TÌM THẤY TÊN]
+3052213 | [KHÔNG TÌM THẤY TÊN]
+3052214 | [KHÔNG TÌM THẤY TÊN]
+305230 | Mặc định
+305231 | Nam tước
+305232 | Đô đốc tinh Hệ
+305233 | Pháp sư hỏa long
+305234 | Tiến sĩ thiên tài
+305235 | Chân nhân
+305236 | Tông đồ Chân lý
+305237 | Bác sĩ thú y
+305238 | Thuyền trưởng
+305239 | [ex][DNT]
+305240 | Mặc định
+305241 | Hầu gái
+305242 | Thần tượng âm nhạc
+305243 | Toán Hóa Sinh
+305244 | Kimono
+305245 | Siêu cấp tin tặc
+305246 | Phi hành gia
+305247 | Harley Quinn
+305248 | Quân nhạc Mildar
+305249 | [ex][DNT]
+3052410 | Tử đinh hương
+3052411 | Vua trò chơi
+3052412 | S - Quang vinh
+3052413 | Huyết phong
+3052414 | Càn Nguyên Điện Chủ
+3052415 | Bugcat Assemble
+3052416 | Hoa Linh Lan
+3052417 | ECHO
+305250 | Mặc định
+305251 | Gà siêu quậy
+305252 | Tiểu đệ hổ báo
+305253 | Cá siêu quậy
+305254 | Gà siêu cấp
+305255 | Vua sân cỏ
+305256 | Ông trùm Giáng sinh
+305257 | Duyên tơ hồng
+305258 | Tiểu quái gánh xiếc
+305259 | [ex][DNT]
+305260 | Mặc định
+305261 | Giấc mơ ngọt ngào
+305262 | Tiểu thư kẹo ngọt
+305263 | Tiểu thư gấu trúc
+305264 | Lễ hội ma quái
+305265 | Gián điệp hacker
+305266 | Lễ hội ma quái
+305267 | Tiểu thư
+305268 | Rồng bé bự
+305269 | Quận chúa sông Nile
+3052610 | Capoo Boom
+3052611 | Đoàn trưởng tạp kỹ
+3052612 | Thuật Sư Săn Thẻ
+3052613 | [ex][DNT]
+3052614 | [ex][DNT]
+305270 | Mặc định
+305271 | Quý tiểu thư
+305272 | Chiêm tinh gia
+305273 | Thần tượng âm nhạc
+305274 | Phi vụ thế kỷ
+305275 | Thần thoại Hy Lạp
+305276 | Lam Hải phu nhân
+305277 | Thủy liên hoa
+305278 | Cô thủ thư
+305279 | Bách nhạn Ngân linh
+3052710 | Nova Stardust
+3052711 | Tây Vực phong tình
+3052712 | S - Quang vinh
+3052713 | [KHÔNG TÌM THẤY TÊN]
+3052714 | [KHÔNG TÌM THẤY TÊN]
+3052715 | [KHÔNG TÌM THẤY TÊN]
+305280 | Mặc định
+305281 | Tiểu long
+305282 | Đặc vụ cáo tuyết
+305283 | Quán quân
+305284 | Thiếu nữ pháo hoa
+305285 | Blogger Ẩm thực
+305286 | Búp bê Daruma
+305287 | [ex][DNT]
+305288 | Thần phong Hiệp nữ
+305289 | Milim Nava
+3052810 | Annie Leonhart
+3052811 | [KHÔNG TÌM THẤY TÊN]
+3052812 | [KHÔNG TÌM THẤY TÊN]
+3052813 | [KHÔNG TÌM THẤY TÊN]
+3052814 | [KHÔNG TÌM THẤY TÊN]
+305290 | Mặc định
+305291 | Dạ huyết tộc
+305292 | Ma kỵ tử sĩ
+305293 | Xung thiên thần tướng
+305294 | Tư lệnh viễn chinh
+305295 | Chiến thần Ai Cập
+305296 | Hắc kỵ thời không
+305297 | S - Quang vinh
+305298 | Ma Ảnh Thần Đao
+305299 | [ex][DNT]
+305300 | Mặc định
+305301 | Cảnh vệ bầu trời
+305302 | Pháp sư trăng khuyết
+305303 | Quý tộc Norman
+305304 | [ex][DNT]
+305305 | Ông bầu Showbiz
+305306 | [ex][DNT]
+305307 | Đường chủ yêu giới
+305308 | Snack giòn tan
+305309 | Lốp trưởng
+305310 | Mặc định
+305311 | Y tá lạ
+305312 | Học viện Carano
+305313 | Sát thủ bí ngô
+305314 | Thủy thủ
+305315 | Tiệc bãi biển
+305316 | [ex][DNT]
+305317 | Nezuko Kamado
+305318 | [ex][DNT]
+305319 | Nghệ sĩ Graffiti
+3053110 | Hồ điệp
+3053111 | Môn đồ Xảo quyệt
+3053112 | Quán quân
+3053113 | Yêu Thần Nekomata
+3053114 | [KHÔNG TÌM THẤY TÊN]
+3053115 | [KHÔNG TÌM THẤY TÊN]
+305320 | Mặc định
+305321 | Cận vệ hoàng gia
+305322 | Giả kim thuật sư
+305323 | Quán quân
+305324 | Tiệc bãi biển
+305325 | Ước nguyện Giáng sinh
+305326 | Thủy thủ
+305327 | Thám tử trung học
+305328 | [ex][DNT]
+305329 | [ex][DNT]
+305330 | Mặc định
+305331 | Tay đua đường phố
+305332 | Tay súng diệt thần
+305333 | Tay súng vô địch
+305334 | Xạ thần Tinh Vệ
+305335 | Kim Quy thần vương
+305336 | Tiệc bãi biển
+305337 | Sắc màu Holi
+305338 | Chiến thần MOBA
+305339 | Vệ binh Giáng sinh
+3053310 | Thám tử học đường
+3053311 | Thợ Săn Truy Ảnh
+3053312 | S - Quang vinh
+3053313 | Cơn Lốc Đường Biên
+3053314 | [KHÔNG TÌM THẤY TÊN]
+3053315 | [KHÔNG TÌM THẤY TÊN]
+305340 | Mặc định
+305341 | Chiến binh quyến rũ
+305342 | Quận chúa Tuyết
+305343 | [ex][DNT]
+305344 | Quý cô tuổi Dần
+305345 | Băng Sa công chúa
+305346 | Lữ khách cao nguyên
+305347 | Đảo thiên đường
+305348 | Nữ hoàng tốc độ
+305349 | Địa ngục chiến nữ
+305350 | Mặc định
+305351 | Giấc mơ trưa
+305352 | Tiểu thư Băng giá
+305353 | WaVe
+305354 | Điệp viên cánh cụt
+305355 | [ex][DNT]
+305356 | [ex][DNT]
+305357 | Đại tiểu thư
+305358 | Tiểu thư bóng đêm
+305359 | Lữ khách sa mạc
+3053510 | Giấc mộng biển xanh
+3053511 | S - Quang vinh
+3053512 | Nữ quỷ say ngủ
+3053513 | Định Vị Tuyệt Đối
+3053514 | [KHÔNG TÌM THẤY TÊN]
+3053515 | [KHÔNG TÌM THẤY TÊN]
+305360 | Mặc định
+305361 | Sát thủ đô thị
+305362 | Hoàng kim công chúa
+305363 | [ex][DNT]
+305364 | Tiệc bãi biển
+305365 | Lam Hải quận chúa
+305366 | Tiểu thư Mafia
+305367 | [ex][DNT]
+305368 | Sát thủ Dạ Ưng
+305369 | Quán Quân
+3053610 | [KHÔNG TÌM THẤY TÊN]
+3053611 | Bách thú triều Long
+3053612 | Mikasa Ackermann
+3053613 | Đại chiến đỉnh cao
+3053614 | [KHÔNG TÌM THẤY TÊN]
+305370 | Mặc định
+305371 | Hắc kiếm sĩ Kirito
+305372 | Kirito
+305373 | Tuyết sơn song kiếm
+305374 | Thần mặt trời
+305375 | Bạch kiếm sĩ
+305376 | Hạo Thiên Khuyển
+305377 | Tình yêu nổi loạn
+305378 | Lân sư Vũ thần
+305379 | Cẩm y vệ - Xích Hổ
+305380 | Mặc định
+305381 | Tiểu hoàng đế
+305382 | Thần Miêu thiếu chủ
+305383 | Bạch hồ ly
+305384 | Yêu nhân học viện
+305385 | Tiếng thét Hỗn mang
+305386 | Rimuru Tempest
+305387 | Đại chiến bùng nổ
+305388 | [ex][DNT]
+305389 | [ex][DNT]
+305390 | Mặc định
+305391 | Chiến giáp hắc ám
+305392 | Hỏa vân tà thần
+305393 | Quân vương bóng tối
+305394 | Quân vương ánh sáng
+305395 | Giáo chủ tinh hệ
+305396 | [ex][DNT]
+305397 | [ex][DNT]
+305398 | [ex][DNT]
+305399 | [ex][DNT]
+305400 | Mặc định
+305401 | Soái ca thánh điện
+305402 | Toshiro Hitsugaya
+305403 | Khiêu chiến
+305404 | Mật vụ hacker
+305405 | Nhà thám hiểm
+305406 | Kỳ Lân soái
+305407 | Vua về nhì
+305408 | [ex][DNT]
+305409 | [ex][DNT]
+305410 | Mặc định
+305411 | Thỏ ma quái
+305412 | Cô bé sợ ma
+305413 | Hoa hướng dương
+305414 | S - Quang vinh
+305415 | Tân Binh Pixel
+305416 | [ex][DNT]
+305417 | [ex][DNT]
+305418 | [ex][DNT]
+305419 | [ex][DNT]
+305420 | Mặc định
+305421 | Lãng khách
+305422 | Đao khách vô tình
+305423 | Xích long hỏa diệm
+305424 | S - Quang vinh
+305425 | Thần phong Hộ vệ
+305426 | Hỗn mang đao
+305427 | [ex][DNT]
+305428 | Thần thoại Hy Lạp
+305429 | Cần Thủ Cyborg
+3054210 | Đao khách trừ yêu
+3054211 | Benimaru
+3054212 | [KHÔNG TÌM THẤY TÊN]
+3054213 | [KHÔNG TÌM THẤY TÊN]
+3054214 | [KHÔNG TÌM THẤY TÊN]
+3054215 | [KHÔNG TÌM THẤY TÊN]
+305430 | Mặc định
+305431 | Hoạt náo viên
+305432 | Điệp viên ký ức
+305433 | MC Sóc nhỏ
+305434 | Thủy thủ
+305435 | [ex][DNT]
+305436 | [ex][DNT]
+305437 | Công chúa Cầu Vồng
+305438 | Hỏa Hồ Tiên Ngư
+305439 | Cinnamoroll's Dream
+3054310 | Thời khắc ngọt ngào
+305440 | Mặc định
+305441 | Nhà chế tác
+305442 | Tanjiro Kamado
+305443 | Công tước Norman
+305444 | Giấc mơ sao
+305445 | Bích Hạc Phiên Vân
+305446 | Nghệ nhân Trung Thu
+305447 | Dạ hội
+305448 | [ex][DNT]
+305449 | [ex][DNT]
+305450 | Mặc định
+305451 | Tiểu công chúa
+305452 | [ex][DNT]
+305453 | Chiêm tinh gia
+305454 | Vũ phiến hỏa diệm
+305455 | Nữ hoàng Băng giá
+305456 | Nàng tiên Gạo
+305457 | Hỗn Độn Thần Ma
+305458 | ECHO
+305459 | [ex][DNT]
+305460 | Mặc định
+305461 | Tiểu kỳ lân
+305462 | Minh tinh ảo thuật
+305463 | Thuyền trưởng song luân
+305464 | 54604
+305465 | Ốc quế ngọt ngào
+305466 | Lễ hội té nước
+305467 | Vân Y Cẩm Tú
+305468 | Kỳ ngộ sắc màu
+305469 | [ex][DNT]
+305480 | Mặc định
+305481 | Chiến binh sa mạc
+305482 | Hoàng Kim cơ giáp
+305483 | Đập vỡ Cây đàn
+305484 | Kình thiên Long Kỵ
+305485 | Lữ Hành Thời Không
+305486 | Giai điệu Giáng Sinh
+305487 | Hẹn Ước Tình Yêu
+305488 | [ex]
+305489 | [ex][DNT]
+305630 | Mặc định
+305631 | Nhật Ký Tình Yêu
+305632 | Scout Regiment
+305633 | [KHÔNG TÌM THẤY TÊN]
+305634 | [KHÔNG TÌM THẤY TÊN]
+305635 | [KHÔNG TÌM THẤY TÊN]
+305636 | [KHÔNG TÌM THẤY TÊN]
+305637 | [KHÔNG TÌM THẤY TÊN]
+305638 | [KHÔNG TÌM THẤY TÊN]
+305639 | [KHÔNG TÌM THẤY TÊN]
+305670 | Mặc định
+305671 | Mộc tinh linh
+305672 | Cực địa tinh linh
+305673 | Tình yêu cổ tích
+305674 | Huyễn Ảnh Mị Điệp
+305675 | Nhạc Công Phiêu Du
+305676 | [KHÔNG TÌM THẤY TÊN]
+305677 | [KHÔNG TÌM THẤY TÊN]
+305678 | [KHÔNG TÌM THẤY TÊN]
+305679 | [KHÔNG TÌM THẤY TÊN]
+305680 | Mặc định
+305681 | Thầy tướng
+305682 | 56802
+305683 | Đại học giả
+305684 | [KHÔNG TÌM THẤY TÊN]
+305685 | [KHÔNG TÌM THẤY TÊN]
+305686 | [KHÔNG TÌM THẤY TÊN]
+305687 | [KHÔNG TÌM THẤY TÊN]
+305688 | [KHÔNG TÌM THẤY TÊN]
+305689 | [KHÔNG TÌM THẤY TÊN]
+305770 | Mặc định
+305771 | [KHÔNG TÌM THẤY TÊN]
+305772 | [KHÔNG TÌM THẤY TÊN]
+305773 | [KHÔNG TÌM THẤY TÊN]
+305774 | [KHÔNG TÌM THẤY TÊN]
+305775 | [KHÔNG TÌM THẤY TÊN]
+305776 | [KHÔNG TÌM THẤY TÊN]
+305777 | [KHÔNG TÌM THẤY TÊN]
+305778 | [KHÔNG TÌM THẤY TÊN]
+305779 | [KHÔNG TÌM THẤY TÊN]
+305890 | Mặc định
+305891 | [KHÔNG TÌM THẤY TÊN]
+305892 | [KHÔNG TÌM THẤY TÊN]
+305893 | [KHÔNG TÌM THẤY TÊN]
+305894 | [KHÔNG TÌM THẤY TÊN]
+305895 | [KHÔNG TÌM THẤY TÊN]
+305896 | [KHÔNG TÌM THẤY TÊN]
+305897 | [KHÔNG TÌM THẤY TÊN]
+305898 | [KHÔNG TÌM THẤY TÊN]
+305899 | [KHÔNG TÌM THẤY TÊN]
+305930 | Mặc định
+305931 | 59301
+305932 | [KHÔNG TÌM THẤY TÊN]
+305933 | [KHÔNG TÌM THẤY TÊN]
+305934 | [KHÔNG TÌM THẤY TÊN]
+305935 | [KHÔNG TÌM THẤY TÊN]
+305936 | [KHÔNG TÌM THẤY TÊN]
+305937 | [KHÔNG TÌM THẤY TÊN]
+305938 | [KHÔNG TÌM THẤY TÊN]
+305939 | [KHÔNG TÌM THẤY TÊN]
+305950 | Mặc định
+305951 | Xích Hỏa Huyền Sương
+305952 | [KHÔNG TÌM THẤY TÊN]
+305953 | [KHÔNG TÌM THẤY TÊN]
+305954 | [KHÔNG TÌM THẤY TÊN]
+305955 | [KHÔNG TÌM THẤY TÊN]
+305956 | [KHÔNG TÌM THẤY TÊN]
+305957 | [KHÔNG TÌM THẤY TÊN]
+305958 | [KHÔNG TÌM THẤY TÊN]
+305959 | [KHÔNG TÌM THẤY TÊN]
+305960 | Mặc định
+305961 | Kỳ Nghỉ Hoàn Mỹ
+305962 | Swampseer
+305963 | Đông Lạnh Giá
+305964 | [KHÔNG TÌM THẤY TÊN]
+305965 | [KHÔNG TÌM THẤY TÊN]
+305966 | [KHÔNG TÌM THẤY TÊN]
+305967 | [KHÔNG TÌM THẤY TÊN]
+305968 | [KHÔNG TÌM THẤY TÊN]
+305969 | [KHÔNG TÌM THẤY TÊN]
+305970 | Mặc định
+305971 | Võ sĩ Giác đấu
+305972 | Yuji Itadori
+305973 | Deathmerc
+305974 | Tay đua siêu tốc
+305975 | [KHÔNG TÌM THẤY TÊN]
+305976 | [KHÔNG TÌM THẤY TÊN]
+305977 | [KHÔNG TÌM THẤY TÊN]
+305978 | [KHÔNG TÌM THẤY TÊN]
+305979 | [KHÔNG TÌM THẤY TÊN]
+305980 | Mặc định
+305981 | Lôi vệ
+305982 | Thiên Phủ - Tư Mệnh
+305983 | Thống lĩnh tinh hệ
+305984 | Veldora Tempest
+305985 | Chúa Tể Sấm Sét
+305986 | [KHÔNG TÌM THẤY TÊN]
+305987 | [KHÔNG TÌM THẤY TÊN]
+305988 | [KHÔNG TÌM THẤY TÊN]
+305989 | [KHÔNG TÌM THẤY TÊN]
+305990 | Mặc định
+305991 | Thiên Tướng - Độ Ách
+305992 | T-Rex Bất Bại
+305993 | Okarun
+305994 | [KHÔNG TÌM THẤY TÊN]
+305995 | [KHÔNG TÌM THẤY TÊN]
+305996 | [KHÔNG TÌM THẤY TÊN]
+305997 | [KHÔNG TÌM THẤY TÊN]
+305998 | [KHÔNG TÌM THẤY TÊN]
+305999 | [KHÔNG TÌM THẤY TÊN]
+
+# CANH BAO: ID TRUNG NHUNG CO TEN KHAC NHAU
+# 301050: Mặc định / Kinh điển
+# 305961: Kỳ Nghỉ Hoàn Mỹ / Âm hiệu thư giãn dạt dào
