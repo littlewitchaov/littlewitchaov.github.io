@@ -18,6 +18,44 @@ const roleFilters = document.getElementById("roleFilters");
 let selectedRole = "all";
 let activeDetailToken = 0;
 
+// =====================================================
+// ĐỌC TÊN SKIN TỪ FILE TXT
+// =====================================================
+
+const skinNameMapPromise = fetch("assets/data/tenskin.txt")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Không tải được tenskin.txt");
+        }
+        return response.text();
+    })
+    .then(text => {
+        const map = new Map();
+
+        text.split(/\r?\n/).forEach(line => {
+            line = line.trim();
+
+            if (!line || line.startsWith("#")) return;
+
+            const separator = line.indexOf("|");
+            if (separator === -1) return;
+
+            const id = line.slice(0, separator).trim();
+            const name = line.slice(separator + 1).trim();
+
+            if (id && name) {
+                map.set(id, name);
+            }
+        });
+
+        return map;
+    })
+    .catch(error => {
+        console.warn("Lỗi tải tên skin:", error);
+        return new Map();
+    });
+
+
 function getHeroById(id) {
     return window.HEROES?.find(hero => String(hero.id) === String(id));
 }
@@ -374,8 +412,20 @@ function initializeHeroDetail(hero, token) {
 // THÔNG TIN TƯỚNG + SPLASH ART
 // =====================================================
 
-    heroName.textContent = hero.name;
-    heroIdText.textContent = `ID ${hero.id}`;
+    
+let selectedThumbId = `30${hero.id}0`;
+
+heroName.textContent = hero.name;
+heroIdText.textContent = `ID ${hero.id}`;
+
+// Tên mặc định của skin đầu tiên
+skinNameMapPromise.then(map => {
+    if (!isCurrent()) return;
+
+    heroName.textContent =
+        map.get(selectedThumbId) || hero.name;
+});
+
 
     mainImage.alt = `${hero.name} Splash Art`;
     mainImage.loading = "eager";
@@ -514,10 +564,15 @@ function initializeHeroDetail(hero, token) {
 
         card.appendChild(img);
 
-        card.addEventListener("click", () => {
-            if (!isCurrent()) return;
+        selectedThumbId = thumbId;
 
-            loadMainImage(artId);
+skinNameMapPromise.then(map => {
+    if (!isCurrent()) return;
+    if (selectedThumbId !== thumbId) return;
+
+    heroName.textContent =
+        map.get(thumbId) || hero.name;
+});
 
             mainImage.alt = `${hero.name} Skin ${skinId}`;
 
