@@ -562,28 +562,43 @@ skinNameMapPromise.then(map => {
             updateThumbnailCount();
         });
 
-        card.appendChild(img);
+        
+card.appendChild(img);
 
-        selectedThumbId = thumbId;
-
-skinNameMapPromise.then(map => {
+// Khi bấm vào icon skin
+card.addEventListener("click", () => {
     if (!isCurrent()) return;
-    if (selectedThumbId !== thumbId) return;
 
-    heroName.textContent =
-        map.get(thumbId) || hero.name;
+    // Cập nhật ảnh Splash Art
+    loadMainImage(artId);
+
+    // Cập nhật ID skin đang chọn
+    selectedThumbId = thumbId;
+
+    // Cập nhật tên skin từ tenskin.txt
+    skinNameMapPromise.then(map => {
+        if (!isCurrent()) return;
+
+        if (selectedThumbId !== thumbId) return;
+
+        heroName.textContent =
+            map.get(thumbId) || hero.name;
+    });
+
+    // Cập nhật alt ảnh
+    mainImage.alt = `${hero.name} Skin ${skinId}`;
+
+    // Bỏ trạng thái active ở các skin khác
+    skinStrip.querySelectorAll(".skin-card").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    // Đánh dấu skin đang chọn
+    card.classList.add("active");
 });
 
-            mainImage.alt = `${hero.name} Skin ${skinId}`;
+fragment.appendChild(card);
 
-            skinStrip.querySelectorAll(".skin-card").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            card.classList.add("active");
-        });
-
-        fragment.appendChild(card);
     }
 
     skinStrip.appendChild(fragment);
