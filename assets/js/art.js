@@ -18,42 +18,50 @@ const roleFilters = document.getElementById("roleFilters");
 let selectedRole = "all";
 let activeDetailToken = 0;
 
+
 // =====================================================
 // ĐỌC TÊN SKIN TỪ FILE TXT
 // =====================================================
 
-const skinNameMapPromise = fetch("assets/data/tenskin.txt")
+const skinNameMapPromise = fetch("assets/data/tenskin.txt?v=1")
     .then(response => {
         if (!response.ok) {
             throw new Error("Không tải được tenskin.txt");
         }
+
         return response.text();
     })
     .then(text => {
         const map = new Map();
 
-        text.split(/\r?\n/).forEach(line => {
-            line = line.trim();
+        text.replace(/^\uFEFF/, "")
+            .split(/\r?\n/)
+            .forEach(line => {
+                line = line.trim();
 
-            if (!line || line.startsWith("#")) return;
+                if (!line || line.startsWith("#")) return;
 
-            const separator = line.indexOf("|");
-            if (separator === -1) return;
+                const separator = line.indexOf("|");
 
-            const id = line.slice(0, separator).trim();
-            const name = line.slice(separator + 1).trim();
+                if (separator === -1) return;
 
-            if (id && name) {
-                map.set(id, name);
-            }
-        });
+                const id = line.slice(0, separator).trim();
+                const name = line.slice(separator + 1).trim();
+
+                if (id && name) {
+                    map.set(id, name);
+                }
+            });
+
+        console.log("Đã tải tên skin:", map.size);
 
         return map;
     })
     .catch(error => {
-        console.warn("Lỗi tải tên skin:", error);
+        console.error("Lỗi tải tên skin:", error);
         return new Map();
     });
+
 
 
 function getHeroById(id) {
@@ -413,18 +421,20 @@ function initializeHeroDetail(hero, token) {
 // =====================================================
 
     
+
 let selectedThumbId = `30${hero.id}0`;
 
 heroName.textContent = hero.name;
 heroIdText.textContent = `ID ${hero.id}`;
 
-// Tên mặc định của skin đầu tiên
+// Hiển thị tên skin mặc định
 skinNameMapPromise.then(map => {
     if (!isCurrent()) return;
 
     heroName.textContent =
         map.get(selectedThumbId) || hero.name;
 });
+
 
 
     mainImage.alt = `${hero.name} Splash Art`;
@@ -566,36 +576,34 @@ skinNameMapPromise.then(map => {
 card.appendChild(img);
 
 // Khi bấm vào icon skin
+
 card.addEventListener("click", () => {
     if (!isCurrent()) return;
 
-    // Cập nhật ảnh Splash Art
+    // Đổi Splash Art
     loadMainImage(artId);
 
-    // Cập nhật ID skin đang chọn
+    // Lưu ID icon đang chọn
     selectedThumbId = thumbId;
 
-    // Cập nhật tên skin từ tenskin.txt
+    // Đổi tên theo tenskin.txt
     skinNameMapPromise.then(map => {
         if (!isCurrent()) return;
-
         if (selectedThumbId !== thumbId) return;
 
         heroName.textContent =
             map.get(thumbId) || hero.name;
     });
 
-    // Cập nhật alt ảnh
     mainImage.alt = `${hero.name} Skin ${skinId}`;
 
-    // Bỏ trạng thái active ở các skin khác
     skinStrip.querySelectorAll(".skin-card").forEach(item => {
         item.classList.remove("active");
     });
 
-    // Đánh dấu skin đang chọn
     card.classList.add("active");
 });
+
 
 fragment.appendChild(card);
 
