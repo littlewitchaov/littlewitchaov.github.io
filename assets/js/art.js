@@ -23,7 +23,7 @@ let activeDetailToken = 0;
 // ĐỌC TÊN SKIN TỪ FILE TXT
 // =====================================================
 
-const skinNameMapPromise = fetch("data/tenskin.txt?v=1")
+const skinNameMapPromise = fetch("data/tenskin.txt?v=20261215")
     .then(response => {
         if (!response.ok) {
             throw new Error("Không tải được tenskin.txt");
