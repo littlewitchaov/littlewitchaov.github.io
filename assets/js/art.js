@@ -425,7 +425,7 @@ function initializeHeroDetail(hero, token) {
 let selectedThumbId = `30${hero.id}0`;
 
 heroName.textContent = hero.name;
-heroIdText.textContent = `ID ${hero.id}`;
+heroIdText.textContent = `ID ${hero.id}00`;
 
 // Hiển thị tên skin mặc định
 skinNameMapPromise.then(map => {
@@ -593,6 +593,7 @@ card.addEventListener("click", () => {
 
         heroName.textContent =
             map.get(thumbId) || hero.name;
+        heroIdText.textContent = `ID ${artId}`;
     });
 
     mainImage.alt = `${hero.name} Skin ${skinId}`;
