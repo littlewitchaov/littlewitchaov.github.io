@@ -246,7 +246,7 @@ function initializeHeroDetail(hero, token) {
     skinButtonsSection.hidden = true;
     danceSection.hidden = true;
 
-    skinArtCount.textContent = "Đang đếm...";
+    skinArtCount.textContent = "0 skin";
 
 
 // =====================================================
@@ -454,32 +454,24 @@ skinNameMapPromise.then(map => {
 
     let thumbnailCount = 0;
     let resolvedCount = 0;
-    let unknownCount = 0;
+    
+    skinArtCount.textContent = "0 skin";
 
-    skinArtCount.textContent = countableTotal > 0
-        ? "Đang đếm..."
-        : "0 skin";
+function updateThumbnailCount() {
+    if (!isCurrent()) return;
 
-    function updateThumbnailCount() {
-        if (!isCurrent()) return;
+    // Luôn hiển thị số skin tìm thấy
+    skinArtCount.textContent = `${thumbnailCount} skin`;
 
-        if (resolvedCount < countableTotal) {
-            skinArtCount.textContent = thumbnailCount > 0
-                ? `${thumbnailCount} skin · Đang đếm...`
-                : "Đang đếm...";
-
-            return;
-        }
-
-        if (unknownCount > 0) {
-            skinArtCount.textContent = `${thumbnailCount}+ skin`;
-            return;
-        }
-
-        skinArtCount.textContent = `${thumbnailCount} skin`;
-
-        saveThumbnailSkinCount(hero.id, totalSlots, thumbnailCount);
+    // Chỉ lưu cache khi đã kiểm tra xong
+    if (resolvedCount >= countableTotal) {
+        saveThumbnailSkinCount(
+            hero.id,
+            totalSlots,
+            thumbnailCount
+        );
     }
+}
 
     function loadSkinThumb(image, thumbId) {
         const urls = skinIconServers.map(server => server(thumbId));
@@ -564,10 +556,8 @@ skinNameMapPromise.then(map => {
 
             if (found === true) {
                 thumbnailCount++;
-            } else if (found === undefined) {
-                unknownCount++;
             }
-
+            
             resolvedCount++;
             updateThumbnailCount();
         });
