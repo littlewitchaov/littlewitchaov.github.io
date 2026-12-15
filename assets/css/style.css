@@ -3998,3 +3998,70 @@ body {
     position: relative;
     right: 0;
 }
+
+/* ==========================================
+   LITTLE WITCH - STICKY SKIN NAME & ID
+   CỐ ĐỊNH TÊN SKIN KHI CUỘN TRANG
+========================================== */
+
+.character-heading {
+    position: -webkit-sticky;
+    position: sticky;
+
+    /* Header chính của website cao 64px */
+    top: 64px;
+
+    z-index: 100;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 !important;
+    padding: 9px 12px 10px !important;
+
+    background: rgba(17, 17, 31, 0.96);
+
+    border-bottom: 1px solid rgba(217, 189, 131, 0.25);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+/* Tên skin */
+.character-heading h1 {
+    font-size: 21px !important;
+    line-height: 1.25;
+    margin: 0 !important;
+}
+
+/* ID skin */
+.character-heading p {
+    font-size: 9px;
+    margin-top: 3px !important;
+    letter-spacing: 2px;
+}
+
+/* Ẩn biểu tượng trang trí để thanh gọn hơn */
+.character-heading .ornament {
+    display: none;
+}
+
+/* Chế độ sáng */
+body.light-theme .character-heading {
+    background: rgba(245, 242, 250, 0.97);
+    border-bottom-color: rgba(169, 139, 79, 0.3);
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+    .character-heading {
+        top: 64px;
+        padding: 8px 10px !important;
+    }
+
+    .character-heading h1 {
+        font-size: 19px !important;
+    }
+}
