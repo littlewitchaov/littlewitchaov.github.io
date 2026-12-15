@@ -4065,3 +4065,60 @@ body.light-theme .character-heading {
         font-size: 19px !important;
     }
 }
+
+/* ==========================================
+   FIX STICKY TÊN SKIN - IPHONE SAFARI
+========================================== */
+
+#heroDetailView .character-heading {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+
+    top: 64px !important;
+    z-index: 19 !important;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    background: #11111f !important;
+    background: rgba(17, 17, 31, 0.98) !important;
+
+    padding: 10px 8px !important;
+    margin: 8px 0 0 !important;
+
+    border-bottom: 1px solid rgba(217, 189, 131, 0.3);
+
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* Tên skin */
+#heroDetailView .character-heading h1 {
+    font-size: 23px !important;
+    line-height: 1.2;
+    margin: 0 !important;
+}
+
+/* ID skin */
+#heroDetailView .character-heading p {
+    margin: 4px 0 0 !important;
+    font-size: 9px !important;
+}
+
+/* Trang trí */
+#heroDetailView .character-heading .ornament {
+    display: none;
+}
+
+/* Chế độ sáng */
+body.light-theme #heroDetailView .character-heading {
+    background: rgba(245, 243, 249, 0.98) !important;
+    border-bottom-color: #d9d2e2;
+}
+
+/* Giữ topbar luôn nằm phía trên */
+.topbar {
+    z-index: 20;
+}
