@@ -3970,3 +3970,31 @@ body {
         letter-spacing: 1.5px;
     }
 }
+
+/* ==========================================
+   FIX MENU BUTTON - IPHONE
+========================================== */
+
+.topbar {
+    box-sizing: border-box !important;
+
+    padding-left: max(12px, env(safe-area-inset-left)) !important;
+    padding-right: max(12px, env(safe-area-inset-right)) !important;
+}
+
+.header-tools {
+    width: auto !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+.menu-button {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+
+    position: relative;
+    right: 0;
+}
